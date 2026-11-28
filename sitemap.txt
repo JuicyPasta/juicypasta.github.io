@@ -29,10 +29,10 @@ https://juicypasta.github.io/latecup/nyc/arden-heights/
 https://juicypasta.github.io/latecup/nyc/astoria/
 https://juicypasta.github.io/latecup/nyc/auburndale/
 https://juicypasta.github.io/latecup/nyc/bay-ridge/
+https://juicypasta.github.io/latecup/nyc/bayside/
 https://juicypasta.github.io/latecup/nyc/bedford-stuyvesant/
 https://juicypasta.github.io/latecup/nyc/bensonhurst/
 https://juicypasta.github.io/latecup/nyc/briarwood/
-https://juicypasta.github.io/latecup/nyc/brooklyn-heights/
 https://juicypasta.github.io/latecup/nyc/bushwick/
 https://juicypasta.github.io/latecup/nyc/carroll-gardens/
 https://juicypasta.github.io/latecup/nyc/chelsea/
