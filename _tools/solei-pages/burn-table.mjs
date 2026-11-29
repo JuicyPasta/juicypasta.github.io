@@ -5,6 +5,7 @@
 //   <span data-list="8">            "11 minutes for type I, 13 for type II, …" at UV 8
 //   <span data-range="3,8">         "29 to 11 minutes for type I, …" from UV 3 to UV 8
 //   <span data-t="8,3,30">          formatDuration of the safe time (UV, skin type, SPF)
+//   <span data-cat="6">             the WHO category of that UV index, in lower case ("high")
 //   FAQPage JSON-LD                 from the visible <section id="faq" class="faq">
 // Run after editing the page: node _tools/solei-pages/burn-table.mjs
 // The test (solei/uv-tanning-calculator/test/page.test.mjs) fails if the page
@@ -32,6 +33,7 @@ export const tableRows = () => Array.from({ length: 11 }, (_, i) => {
 const series = (parts) => `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}`;
 export const listAt = (uv) => series(SKINS.map((skin, i) => `${burnMinutes(uv, skin)}${i === 0 ? ' minutes' : ''} for type ${ROMAN[skin]}`));
 export const rangeOf = (lo, hi) => series(SKINS.map((skin, i) => `${burnMinutes(lo, skin)} to ${burnMinutes(hi, skin)}${i === 0 ? ' minutes' : ''} for type ${ROMAN[skin]}`));
+export const categoryOf = (uv) => CATEGORY[S.uvCategory(uv)].toLowerCase();
 export function timeOf(uv, skin, spf) {
   const s = S.safeTime(uv, skin, spf);
   if (s.sunDown || s.minutes === null || s.capped) throw new Error(`data-t="${uv},${skin},${spf}" isn't a plain time (${JSON.stringify(s)})`);
@@ -46,6 +48,7 @@ export function build(html) {
   let out = html.replace(/(<tbody id="burn-body">)[\s\S]*?(<\/tbody>)/, (_, a, b) => `${a}\n${tableRows()}\n${b}`);
   out = out.replace(/(<span data-list="(\d+)">)[^<]*(<\/span>)/g, (_, a, uv, b) => a + listAt(Number(uv)) + b);
   out = out.replace(/(<span data-range="(\d+),(\d+)">)[^<]*(<\/span>)/g, (_, a, lo, hi, b) => a + rangeOf(Number(lo), Number(hi)) + b);
+  out = out.replace(/(<span data-cat="(\d+)">)[^<]*(<\/span>)/g, (_, a, uv, b) => a + categoryOf(Number(uv)) + b);
   out = out.replace(/(<span data-t="(\d+),(\d),(\d+)">)[^<]*(<\/span>)/g, (_, a, uv, skin, spf, b) => a + timeOf(Number(uv), Number(skin), Number(spf)) + b);
   return withFaqLd(out, ANCHOR);
 }
