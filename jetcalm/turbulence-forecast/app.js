@@ -2,24 +2,16 @@
 // (and flights.js for the flight-number box).
 import * as F from './forecast.js';
 import * as Fl from './flights.js';
+import { EN } from './strings.js';
 
 const DATA_BASE = 'https://juicypasta.github.io/jetcalm-data/v1/';
-const LEVEL_NAMES = ['Calm', 'Light', 'Moderate', 'Strong', 'Severe'];
-const LEVEL_INLINE = ['calm', 'light', 'moderate', 'strong', 'severe'];
-const HEADLINES = ['A calm flight', 'Light bumps', 'Some moderate bumps', 'Strong bumps in places', 'Severe turbulence in places'];
-const DESCRIPTIONS = [
-  'Nothing to notice, or an occasional gentle wobble.',
-  'Small bumps, like a car on a gravel road. Drinks stay in the cup. Very common.',
-  'Clear bumps and some jolts. Drinks can spill and walking is awkward. The seatbelt sign is usually on.',
-  'Firm jolts that press you against the belt. Loose items move. Service stops. Uncommon.',
-  'Abrupt, large movements. Rare, and pilots plan routes to stay away from areas where it is forecast.',
-];
-const NO_DATA_DESCRIPTION = 'The forecast does not cover this stretch. A gap means no data, not calm.';
-const CONFIDENCE = {
-  high: 'High confidence: your flight is less than a day away.',
-  good: 'Good confidence: your flight is one to two days away.',
-  outlook: 'Early outlook: expect changes as your flight gets closer.',
-};
+
+// The words: English (strings.js), or the translated page's own block.
+const pageStrings = document.getElementById('forecast-strings');
+const PAGE = pageStrings ? JSON.parse(pageStrings.textContent) : {};
+const T = { ...EN, ...PAGE, flight: { ...EN.flight, ...PAGE.flight } };
+const LOCALE = T.locale;
+const fill = (s, vars = {}) => s.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : `{${k}}`));
 const STALE_MS = 18 * 3600e3;
 
 const $ = (id) => document.getElementById(id);
@@ -39,12 +31,17 @@ const el = (tag, attrs = {}, ...children) => {
 let airports = [];
 const byIata = new Map();
 const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+// "Londres", "Múnich": the page's own names for cities the list has in English. Typed, they find
+// the English one; a city whose English name is one of them is shown with the page's (the first).
+const PLACES = Object.entries(T.places).map(([local, english]) => [fold(local), fold(english)]);
+const LOCAL_NAME = new Map();
+for (const [local, english] of Object.entries(T.places)) if (!LOCAL_NAME.has(fold(english))) LOCAL_NAME.set(fold(english), local);
 
 async function loadAirports() {
-  const res = await fetch('airports.json');
+  const res = await fetch(new URL('airports.json', import.meta.url));
   const json = await res.json();
   airports = json.a.map(([iata, name, city, country, lat, lon, tz, size]) => {
-    const a = { iata, name, city, country, lat, lon, tz, size, place: city || name };
+    const a = { iata, name, city, country, lat, lon, tz, size, place: LOCAL_NAME.get(fold(city)) ?? (city || name) };
     a.key = { iata: iata.toLowerCase(), city: fold(city), name: fold(name) };
     byIata.set(iata, a);
     return a;
@@ -54,6 +51,7 @@ async function loadAirports() {
 function search(query) {
   const q = fold(query.trim());
   if (!q) return [];
+  const english = q.length >= 3 ? PLACES.filter(([local]) => local.startsWith(q)).map(([, en]) => en) : [];
   const scored = [];
   for (const a of airports) {
     const k = a.key;
@@ -61,6 +59,7 @@ function search(query) {
     if (k.iata === q) score = 0;
     else if (q.length <= 3 && k.iata.startsWith(q)) score = 2;
     else if (k.city.startsWith(q)) score = 1;
+    else if (english.some((en) => k.city.startsWith(en) || k.name.startsWith(en))) score = 1;
     else if (k.name.startsWith(q)) score = 3;
     else if (k.city.includes(` ${q}`) || k.name.includes(` ${q}`)) score = 4;
     else if (q.length >= 3 && (k.name.includes(q) || k.city.includes(q))) score = 5;
@@ -192,7 +191,7 @@ function flightBox(from, to) {
     find.removeAttribute('aria-busy');
   };
   const answer = (o) => {
-    const d = Fl.describe(o, label);
+    const d = Fl.describe(o, label, T.flight);
     status.className = `flight-status ${d.found ? 'found' : 'miss'}`;
     status.textContent = d.text;
     if (o.kind === 'one') fill(o.param, ...o.legs[0]);
@@ -308,17 +307,25 @@ async function compute(origin, destination, departure) {
 }
 
 // ---------- formatting ----------
-const fmtWhen = (ms, tz) => new Intl.DateTimeFormat('en-US', {
+const fmtWhen = (ms, tz) => new Intl.DateTimeFormat(LOCALE, {
   timeZone: tz, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
 }).format(new Date(ms));
-const fmtClock = (ms, tz) => new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(new Date(ms));
-const fmtDay = (ms, tz) => new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(ms));
-const fmtUtc = (ms) => `${new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms))} UTC`;
+const fmtClock = (ms, tz) => new Intl.DateTimeFormat(LOCALE, { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(new Date(ms));
+const fmtDay = (ms, tz) => new Intl.DateTimeFormat(LOCALE, { timeZone: tz, weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(ms));
+const fmtUtc = (ms) => `${new Intl.DateTimeFormat(LOCALE, { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms))} UTC`;
 const runLabel = (run) => (run && /^\d{10}$/.test(run)
   ? fmtUtc(Date.UTC(+run.slice(0, 4), +run.slice(4, 6) - 1, +run.slice(6, 8), +run.slice(8, 10)))
   : null);
-const dur = (m) => F.formatDuration(F.roundToFive(m));
-const km = (d) => `${Math.round(d).toLocaleString('en-US')} km (${Math.round(d / 1.609344).toLocaleString('en-US')} mi)`;
+// F.formatDuration's rule (forecast.js, from the app) with the page's words.
+const formatDuration = (minutes) => {
+  const total = F.dartRound(minutes);
+  const h = Math.trunc(total / 60);
+  const m = total % 60;
+  return fill(h === 0 ? T.durMin : m === 0 ? T.durH : T.durHm, { h, m });
+};
+const dur = (m) => formatDuration(F.roundToFive(m));
+const num = (n) => n.toLocaleString(LOCALE);
+const km = (d) => fill(T.distance, { km: num(Math.round(d)), mi: num(Math.round(d / 1.609344)) });
 
 // ---------- rendering ----------
 const result = () => $('result');
@@ -334,13 +341,13 @@ function routeHeader(plan) {
   return el('div', { class: 'route' },
     el('p', { class: 'route-line' }, `${o.place} (${o.iata}) → ${d.place} (${d.iata})`),
     el('p', { class: 'route-times' },
-      `Takeoff ${fmtWhen(plan.departure, o.tz)}, ${o.place} time · Landing about ${fmtWhen(plan.arrival, d.tz)}, ${d.place} time`),
-    el('p', { class: 'muted small' }, `${km(plan.distanceKm)} · ${F.formatDuration(plan.durationMinutes)} flight. The landing time is our estimate from the distance.`));
+      fill(T.times, { takeoff: fmtWhen(plan.departure, o.tz), from: o.place, landing: fmtWhen(plan.arrival, d.tz), to: d.place })),
+    el('p', { class: 'muted small' }, fill(T.facts, { distance: km(plan.distanceKm), duration: formatDuration(plan.durationMinutes) })));
 }
 
 function renderMessage(plan, title, body, extra = null) {
   show(el('div', { class: 'card', id: 'message' }, routeHeader(plan), el('h2', { class: 'msg-title' }, title), el('p', {}, body),
-    extra ? el('p', { class: 'pro-note' }, extra, ' ', el('a', { href: '../' }, 'About the app')) : null));
+    extra ? el('p', { class: 'pro-note' }, extra, ' ', el('a', { href: T.aboutHref }, T.about)) : null));
 }
 
 function bar(segments, duration, { tall, onPick }) {
@@ -348,13 +355,13 @@ function bar(segments, duration, { tall, onPick }) {
   segments.forEach((s, i) => {
     const cls = s.level === null ? 'gap' : `l${s.level}`;
     const width = ((s.end - s.start) / duration) * 100;
-    const name = s.level === null ? 'No data' : LEVEL_NAMES[s.level];
+    const name = s.level === null ? T.noData : T.levels[s.level];
     // Overlap neighbours by a pixel so no hairline shows between them.
     const w = i < segments.length - 1 ? `calc(${width}% + 1px)` : `${width}%`;
     const seg = el(onPick ? 'button' : 'span', {
       class: `seg ${cls}`, style: `left:${(s.start / duration) * 100}%;width:${w}`,
-      title: `${name}: ${dur(s.start)} to ${dur(s.end)} after takeoff`,
-      'aria-label': `${name}, ${F.formatDuration(s.start)} to ${F.formatDuration(s.end)} after takeoff`,
+      title: fill(T.segTitle, { level: name, start: dur(s.start), end: dur(s.end) }),
+      'aria-label': fill(T.segTitle, { level: name, start: formatDuration(s.start), end: formatDuration(s.end) }).replace(': ', ', '),
     });
     if (onPick) {
       seg.type = 'button';
@@ -371,7 +378,7 @@ function outlookRow(outlook, duration) {
   for (const o of outlook) {
     const width = ((o.end - o.start) / duration) * 100;
     row.append(el('span', { class: 'outlook-mark', style: `left:${(o.start / duration) * 100}%;width:${width}%` },
-      width >= 22 ? 'early outlook' : ''));
+      width >= 22 ? T.earlyOutlook : ''));
   }
   return row;
 }
@@ -383,7 +390,7 @@ function ticks(duration) {
   for (let h = 0; h <= hours + 1e-9; h += every) {
     const left = ((h * 60) / duration) * 100;
     if (left > 96 && h > 0) break;
-    out.append(el('span', { style: `left:${left}%` }, h === 0 ? '0' : `${Number.isInteger(h) ? h : h.toFixed(1)} h`));
+    out.append(el('span', { style: `left:${left}%` }, h === 0 ? '0' : fill(T.tick, { h: Number.isInteger(h) ? h : num(Math.round(h * 10) / 10) })));
   }
   return out;
 }
@@ -401,48 +408,47 @@ function renderForecast(r) {
   const notes = [];
 
   if (headline !== null && summary.worst === null && summary.noDataShare < 0.5) {
-    notes.push(['ok', 'No bumps worth mentioning are forecast along your route.']);
+    notes.push(['ok', T.noteOk]);
   }
   if (summary.worst) {
-    notes.push(['waves', `Bumpiest part: about ${dur(summary.worst.start)} after takeoff, for around ${dur(summary.worst.end - summary.worst.start)}, ${LEVEL_INLINE[summary.worst.level]}.`]);
+    notes.push(['waves', fill(T.noteWorst, { start: dur(summary.worst.start), duration: dur(summary.worst.end - summary.worst.start), level: T.levelsInline[summary.worst.level] })]);
   }
   if (summary.stronger) {
-    notes.push(['up', `Some stronger bumps (${LEVEL_INLINE[summary.stronger.level]}) are possible about ${dur(summary.stronger.start)} after takeoff.`]);
+    notes.push(['up', fill(T.noteStronger, { level: T.levelsInline[summary.stronger.level], start: dur(summary.stronger.start) })]);
   }
   if (summary.stormAt !== null) {
-    notes.push(['storm', `Thunderstorms are forecast near the route about ${dur(summary.stormAt)} after takeoff. Pilots route around them, which can add a few minutes.`]);
+    notes.push(['storm', fill(T.noteStorm, { start: dur(summary.stormAt) })]);
   }
   const polar = samples.filter((s) => s.expected === null && Math.abs(s.lat) > 75.25);
   if (polar.length) {
-    const side = polar[0].lat > 0 ? 'northern' : 'southern';
-    notes.push(['gap', `The far-${side} stretch of this route, beyond 75° latitude, is outside the published forecast maps. It is shown as a gap, not as calm.`]);
+    notes.push(['gap', polar[0].lat > 0 ? T.notePolarNorth : T.notePolarSouth]);
   } else if (summary.noDataShare > 0.01 && headline !== null) {
-    notes.push(['gap', 'Part of this route has no forecast data. It is shown as a gap, not as calm.']);
+    notes.push(['gap', T.noteGap]);
   }
   if (plan.arrival > lastValid + F.MAX_STEP_DISTANCE_MS) {
-    notes.push(['gap', `The forecast doesn't reach the end of this flight yet (it runs to ${fmtWhen(lastValid, plan.destination.tz)}, ${plan.destination.place} time). It fills in as new runs arrive, about every six hours.`]);
+    notes.push(['gap', fill(T.noteBeyond, { when: fmtWhen(lastValid, plan.destination.tz), place: plan.destination.place })]);
   }
 
   const shares = summary.shares
     .map((s, i) => [s, i])
     .filter(([s]) => s >= 0.005)
-    .map(([s, i]) => `${Math.round(s * 100)}% ${LEVEL_INLINE[i]}`);
-  if (summary.noDataShare >= 0.005) shares.push(`${Math.round(summary.noDataShare * 100)}% no data`);
+    .map(([s, i]) => fill(T.share, { pct: Math.round(s * 100), level: T.levelsShare[i] }));
+  if (summary.noDataShare >= 0.005) shares.push(fill(T.shareNoData, { pct: Math.round(summary.noDataShare * 100) }));
 
-  const detail = el('p', { class: 'seg-detail', id: 'seg-detail' }, 'Tap any part of the bar to see what it means.');
+  const detail = el('p', { class: 'seg-detail', id: 'seg-detail' }, T.tapHint);
   const pick = (s) => {
-    const name = s.level === null ? 'No data' : LEVEL_NAMES[s.level];
-    const desc = s.level === null ? NO_DATA_DESCRIPTION : DESCRIPTIONS[s.level];
+    const name = s.level === null ? T.noData : T.levels[s.level];
+    const desc = s.level === null ? T.noDataDescription : T.descriptions[s.level];
     const from = plan.departure + s.start * 60e3;
     const to = plan.departure + s.end * 60e3;
-    const range = s.start < 0.5 ? `From takeoff to ${dur(s.end)}` : `${dur(s.start)} to ${dur(s.end)} after takeoff`;
+    const range = s.start < 0.5 ? fill(T.segFromTakeoff, { end: dur(s.end) }) : fill(T.segRange, { start: dur(s.start), end: dur(s.end) });
     const reach = could.filter((c) => c.level !== null && c.start < s.end && c.end > s.start)
       .reduce((m, c) => Math.max(m, c.level), -1);
     const isOutlook = outlook.some((o) => o.start < s.end && o.end > s.start);
     detail.replaceChildren(
-      el('strong', {}, `${name}. `), `${range} (${fmtClock(from, plan.origin.tz)} to ${fmtClock(to, plan.origin.tz)}, ${plan.origin.place} time). ${desc}`,
-      s.level !== null && reach > s.level ? ` Could reach here: ${LEVEL_INLINE[reach]}.` : '',
-      isOutlook ? ' Early outlook, less exact.' : '',
+      el('strong', {}, `${name}. `), fill(T.segDetail, { range, from: fmtClock(from, plan.origin.tz), to: fmtClock(to, plan.origin.tz), place: plan.origin.place, description: desc }),
+      s.level !== null && reach > s.level ? fill(T.segCouldReach, { level: T.levelsInline[reach] }) : '',
+      isOutlook ? T.segOutlook : '',
     );
   };
 
@@ -450,29 +456,29 @@ function renderForecast(r) {
   const card = el('div', { class: 'card forecast' },
     el('div', { class: `headline ${headColor}` },
       el('p', { class: 'route-line' }, `${plan.origin.iata} → ${plan.destination.iata} · ${fmtDay(plan.departure, plan.origin.tz)}`),
-      el('h2', { id: 'headline' }, headline === null ? 'No forecast data for this flight' : HEADLINES[headline]),
+      el('h2', { id: 'headline' }, headline === null ? T.headlineNoData : T.headlines[headline]),
       shares.length ? el('p', { class: 'shares' }, shares.join(' · ')) : null),
     el('div', { class: 'body' },
       el('ul', { class: 'notes', id: 'notes' }, notes.map(([icon, text]) => el('li', { class: `note-${icon}` }, text))),
-      el('h3', {}, 'Your flight, minute by minute'),
-      el('div', { class: 'timeline', role: 'group', 'aria-label': 'Turbulence timeline from takeoff to landing' },
-        el('p', { class: 'bar-label' }, 'Expected'),
+      el('h3', {}, T.timelineTitle),
+      el('div', { class: 'timeline', role: 'group', 'aria-label': T.timelineLabel },
+        el('p', { class: 'bar-label' }, T.expected),
         outlook.length ? outlookRow(outlook, duration) : null,
         bar(summary.expected, duration, { tall: true, onPick: pick }),
-        el('p', { class: 'bar-label' }, 'Could reach'),
+        el('p', { class: 'bar-label' }, T.couldReach),
         bar(could, duration, { tall: false }),
         ticks(duration),
-        el('div', { class: 'ends' }, el('span', {}, `Takeoff ${fmtClock(plan.departure, plan.origin.tz)}`), el('span', {}, `Landing ~${fmtClock(plan.arrival, plan.destination.tz)}`))),
-      outlook.length ? el('p', { class: 'outlook-note' }, el('span', { class: 'outlook-key', 'aria-hidden': 'true' }), 'Early outlook, less exact: this stretch comes from the GFS-based estimate, not the official 48-hour forecast.') : null,
+        el('div', { class: 'ends' }, el('span', {}, fill(T.takeoffAt, { time: fmtClock(plan.departure, plan.origin.tz) })), el('span', {}, fill(T.landingAt, { time: fmtClock(plan.arrival, plan.destination.tz) })))),
+      outlook.length ? el('p', { class: 'outlook-note' }, el('span', { class: 'outlook-key', 'aria-hidden': 'true' }), T.outlookNote) : null,
       detail,
-      el('p', { class: 'muted small' }, 'Could reach is the strongest forecast nearby and at other cruise altitudes. Real flights don\'t follow the line exactly.'),
-      el('p', { class: `confidence ${confidence}` }, CONFIDENCE[confidence]),
+      el('p', { class: 'muted small' }, T.couldReachExplain),
+      el('p', { class: `confidence ${confidence}` }, T.confidence[confidence]),
       routeHeader(plan),
       el('p', { class: 'asof muted small', id: 'asof' },
-        `As of the ${runLabel(manifest.wafsRun) ?? runLabel(manifest.gfsRun) ?? 'latest'} forecast run, published ${fmtWhen(manifest.generated)} your time. Next update about ${fmtClock(manifest.generated + 6 * 3600e3)}.`),
-      now - manifest.generated > STALE_MS ? el('p', { class: 'warn' }, `Forecast data is delayed. This is the latest we have, from ${fmtWhen(manifest.generated)}.`) : null,
+        fill(T.asOf, { run: runLabel(manifest.wafsRun) ?? runLabel(manifest.gfsRun) ?? T.latestRun, published: fmtWhen(manifest.generated), next: fmtClock(manifest.generated + 6 * 3600e3) })),
+      now - manifest.generated > STALE_MS ? el('p', { class: 'warn' }, fill(T.stale, { when: fmtWhen(manifest.generated) })) : null,
       manifest.notice ? el('p', { class: 'warn' }, manifest.notice) : null,
-      el('p', { class: 'muted small' }, 'A forecast, not a promise. Forecasts can be wrong. Always follow the crew\'s instructions.')));
+      el('p', { class: 'muted small' }, T.notPromise)));
   show(card);
 }
 
@@ -494,11 +500,11 @@ function setError(msg) {
 async function run(from, to, push = true) {
   const origin = from.value;
   const destination = to.value;
-  if (!origin || !destination) return setError('Choose where you are flying from and to.');
-  if (origin.iata === destination.iata) return setError('Choose two different airports.');
+  if (!origin || !destination) return setError(T.errAirports);
+  if (origin.iata === destination.iata) return setError(T.errSame);
   const date = /^(\d{4})-(\d{2})-(\d{2})$/.exec($('date').value);
   const time = /^(\d{1,2}):(\d{2})/.exec($('time').value);
-  if (!date || !time) return setError('Choose the departure date and time.');
+  if (!date || !time) return setError(T.errTime);
   setError(null);
   const departure = F.zonedToUtc(origin.tz, +date[1], +date[2], +date[3], +time[1], +time[2]);
   if (push) {
@@ -509,34 +515,31 @@ async function run(from, to, push = true) {
   }
   const btn = $('go');
   btn.disabled = true;
-  btn.textContent = 'Loading the forecast…';
+  btn.textContent = T.loading;
   try {
     const r = await compute(origin, destination, departure);
     const kind = r.outcome.kind;
     if (kind === 'past') {
-      renderMessage(r.plan, 'This flight has already flown', 'The free forecast covers flights from now to 48 hours ahead.');
+      renderMessage(r.plan, T.pastTitle, T.pastBody);
     } else if (kind === 'needsPro' || kind === 'opensLater') {
       const opens = r.outcome.opensAt;
-      const when = `${fmtWhen(opens)} your time`;
-      renderMessage(r.plan, `Your forecast opens on ${fmtWhen(opens)}`,
-        `The free forecast reaches 48 hours ahead, so it opens for this flight on ${when}. Come back then.`,
-        'An early outlook for flights 2 to 5 days ahead is part of Jetcalm Pro in the app, coming soon to the App Store and Google Play.');
+      renderMessage(r.plan, fill(T.opensTitle, { when: fmtWhen(opens) }), fill(T.opensBody, { when: fmtWhen(opens) }), T.opensPro);
     } else {
       renderForecast(r);
     }
     if (push) result().scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (e) {
     console.error(e);
-    show(el('div', { class: 'card note' }, el('h2', { class: 'msg-title' }, "Can't reach the forecast"), el('p', {}, 'Check your connection and try again.')));
+    show(el('div', { class: 'card note' }, el('h2', { class: 'msg-title' }, T.offlineTitle), el('p', {}, T.offlineBody)));
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Show my forecast';
+    btn.textContent = T.submit;
   }
 }
 
 async function main() {
   defaults();
-  const from = combo('from', (a) => { $('time-hint').textContent = `Local time at ${a.place} (${a.iata}), as on your ticket.`; });
+  const from = combo('from', (a) => { $('time-hint').textContent = fill(T.timeHint, { place: a.place, iata: a.iata }); });
   const to = combo('to');
   airportsReady = loadAirports();
   const flight = flightBox(from, to);
@@ -548,7 +551,7 @@ async function main() {
   try {
     await airportsReady;
   } catch (e) {
-    setError('The airport list did not load. Reload the page to try again.');
+    setError(T.errAirportList);
     return;
   }
   const q = new URLSearchParams(location.search);

@@ -96,28 +96,41 @@ export async function lookup(text, { index, airline, known }) {
   return { kind: legs.length === 1 ? 'one' : 'legs', flight, param: `${code}${parsed.number}`, airline: entry.name, legs, stops };
 }
 
+/** The English words; a translated page passes its own (app.js, "flight" in its strings). */
+export const WORDS = {
+  one: '{flight} ({airline}) usually flies {route}. Check it matches your ticket.',
+  legs: '{flight} ({airline}) usually flies {route}. Which part are you on?',
+  leg: '{from} → {to}',
+  unknown: "We don't know {flight}. Pick your airports below.",
+  invalid: "That doesn't look like a flight number. Try one like BA 117.",
+  failed: "Flight numbers can't be looked up right now. Pick your airports below.",
+};
+
+const fill = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : `{${k}}`));
+
 /**
  * The words for a lookup: {text, found, legs: [{text, from, to}]} (legs: one
  * button each, only for a flight with stops). label(airport) is how the page's
- * airport pickers name an airport.
+ * airport pickers name an airport; words defaults to WORDS.
  */
-export function describe(o, label) {
+export function describe(o, label, words = WORDS) {
+  const w = { ...WORDS, ...words };
   const name = (s) => (typeof s === 'string' ? s : label(s));
-  const leg = ([a, b]) => `${label(a)} → ${label(b)}`;
+  const leg = ([a, b]) => fill(w.leg, { from: label(a), to: label(b) });
   switch (o.kind) {
     case 'one':
-      return { found: true, legs: [], text: `${o.flight} (${o.airline}) usually flies ${leg(o.legs[0])}. Check it matches your ticket.` };
+      return { found: true, legs: [], text: fill(w.one, { flight: o.flight, airline: o.airline, route: leg(o.legs[0]) }) };
     case 'legs':
       return {
         found: true,
         legs: o.legs.map(([a, b]) => ({ text: leg([a, b]), from: a, to: b })),
-        text: `${o.flight} (${o.airline}) usually flies ${o.stops.map(name).join(' → ')}. Which part are you on?`,
+        text: fill(w.legs, { flight: o.flight, airline: o.airline, route: o.stops.map(name).join(' → ') }),
       };
     case 'unknown':
-      return { found: false, legs: [], text: `We don't know ${o.flight}. Pick your airports below.` };
+      return { found: false, legs: [], text: fill(w.unknown, { flight: o.flight }) };
     case 'invalid':
-      return { found: false, legs: [], text: "That doesn't look like a flight number. Try one like BA 117." };
+      return { found: false, legs: [], text: w.invalid };
     default:
-      return { found: false, legs: [], text: "Flight numbers can't be looked up right now. Pick your airports below." };
+      return { found: false, legs: [], text: w.failed };
   }
 }

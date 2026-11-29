@@ -4,7 +4,7 @@ Apps and free tools by Jackson Darrow.
 
 ## Free tools
 
-- [Turbulence forecast for your flight](https://juicypasta.github.io/jetcalm/turbulence-forecast/): pick two airports and a departure time and see where bumps are expected, from the official World Area Forecast System.
+- [Turbulence forecast for your flight](https://juicypasta.github.io/jetcalm/turbulence-forecast/): pick two airports and a departure time and see where bumps are expected, from the official World Area Forecast System. Also in [Spanish](https://juicypasta.github.io/jetcalm/es/turbulencias-vuelo/), [Portuguese](https://juicypasta.github.io/jetcalm/pt/turbulencia-voo/), [German](https://juicypasta.github.io/jetcalm/de/turbulenzen-vorhersage/) and [French](https://juicypasta.github.io/jetcalm/fr/turbulences-avion/) (same code, words from each page's `forecast-strings` block; list in `_tools/jetcalm-pages/pages.mjs`).
 - [Turbulence map](https://juicypasta.github.io/jetcalm/turbulence-map/): today's forecast at cruise altitude, for the world, the USA and the North Atlantic.
 - [Turbulence tracker](https://juicypasta.github.io/jetcalm/turbulence-tracker/): the latest pilot turbulence reports from the last 3 hours on a map, smooth to severe.
 - [UV tanning calculator](https://juicypasta.github.io/solei/uv-tanning-calculator/): enter the UV index, your skin type and your sunscreen to estimate how long you can stay in the sun before your safe limit, and when to reapply.

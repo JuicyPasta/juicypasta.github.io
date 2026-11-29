@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turbulencias en tu vuelo: pronóstico gratis para hoy y mañana | Jetcalm</title>
+<meta name="description" content="¿Habrá turbulencias en mi vuelo? Escribe tu número de vuelo o elige dos aeropuertos y la hora de salida, y mira dónde se prevén sacudidas del despegue al aterrizaje, en palabras sencillas. Gratis, con el World Area Forecast System, para vuelos de las próximas 48 horas.">
+<link rel="canonical" href="https://juicypasta.github.io/jetcalm/es/turbulencias-vuelo/">
+<link rel="alternate" hreflang="en" href="https://juicypasta.github.io/jetcalm/turbulence-forecast/">
+<link rel="alternate" hreflang="es" href="https://juicypasta.github.io/jetcalm/es/turbulencias-vuelo/">
+<link rel="alternate" hreflang="pt" href="https://juicypasta.github.io/jetcalm/pt/turbulencia-voo/">
+<link rel="alternate" hreflang="de" href="https://juicypasta.github.io/jetcalm/de/turbulenzen-vorhersage/">
+<link rel="alternate" hreflang="fr" href="https://juicypasta.github.io/jetcalm/fr/turbulences-avion/">
+<link rel="alternate" hreflang="x-default" href="https://juicypasta.github.io/jetcalm/turbulence-forecast/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jetcalm">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Turbulencias en tu vuelo: pronóstico gratis">
+<meta property="og:description" content="Tu número de vuelo o dos aeropuertos y la hora de salida: mira dónde se prevén sacudidas del despegue al aterrizaje, en palabras sencillas.">
+<meta property="og:url" content="https://juicypasta.github.io/jetcalm/es/turbulencias-vuelo/">
+<meta property="og:image" content="https://juicypasta.github.io/jetcalm/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#17695c">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../turbulence-forecast/page.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Jetcalm: pronóstico de turbulencias","inLanguage":"es","url":"https://juicypasta.github.io/jetcalm/es/turbulencias-vuelo/","applicationCategory":"TravelApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Pronóstico de turbulencias gratis para un vuelo entre dos aeropuertos, con el World Area Forecast System."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Habrá turbulencias en mi vuelo?","acceptedAnswer":{"@type":"Answer","text":"Escribe tu número de vuelo, o elige tus dos aeropuertos, y la hora de salida arriba. La línea de tiempo muestra el nivel previsto en cada tramo del vuelo y el más fuerte al que podría llegar cerca, con un resumen corto en palabras sencillas."}},{"@type":"Question","name":"¿Cuánto acierta un pronóstico de turbulencias?","acceptedAnswer":{"@type":"Answer","text":"Lo comprobamos cada día. Desde el 2026-11-23 este pronóstico se ha comparado con 11.359 reportes de pilotos, casi todos sobre Estados Unidos: el nivel previsto coincidió con lo que informó el piloto el 52% de las veces, y el reporte cayó dentro del rango que muestra la página (de «previsto» a «podría llegar a») el 69% de las veces. De los reportes de turbulencia moderada o peor, el pronóstico mostró moderada o más el 50% de las veces en el nivel previsto y el 79% en «podría llegar a». Donde más falla es con los reportes de aire tranquilo: el pronóstico dijo calma solo en el 35% de ellos, así que tiende a avisarte de más. El método y las cifras diarias son públicos (en inglés)."}},{"@type":"Question","name":"¿Son peligrosas las turbulencias?","acceptedAnswer":{"@type":"Answer","text":"Para el avión, no: los aviones de línea están construidos para aguantar un aire mucho más fuerte del que encuentran en servicio, y los pilotos rodean las peores zonas. Casi todas las lesiones por turbulencias les pasan a personas que no llevaban el cinturón abrochado, por eso conviene llevarlo puesto siempre que estés sentado."}},{"@type":"Question","name":"¿Dónde hay más turbulencias?","acceptedAnswer":{"@type":"Answer","text":"Cerca de la corriente en chorro (más fuerte sobre el Atlántico Norte, el Pacífico Norte y el este de Asia en invierno), sobre cordilleras como los Andes, los Alpes o las Montañas Rocosas cuando las cruzan vientos fuertes, y cerca de las tormentas. El ascenso y el descenso entre nubes también suelen tener alguna sacudida."}},{"@type":"Question","name":"¿Qué usan los pilotos?","acceptedAnswer":{"@type":"Answer","text":"Las aerolíneas planifican con el mismo World Area Forecast System que lee esta página, más los reportes que los pilotos envían desde el aire. Los últimos reportes de pilotos están en el mapa de reportes (en inglés)."}},{"@type":"Question","name":"¿Hay una app de pronóstico de turbulencias?","acceptedAnswer":{"@type":"Answer","text":"Sí: Jetcalm para iPhone y iPad muestra este mismo pronóstico para tus viajes guardados, lo deja leer en modo avión, enseña la ruta con el tiempo en los dos aeropuertos y tiene un medidor de sacudidas para el propio vuelo. Se descarga gratis, sin cuenta y sin anuncios, y está en español."}}]}
+</script>
+<script type="application/json" id="forecast-strings">
+{
+  "locale": "es-ES",
+  "levels": ["Calma", "Leve", "Moderada", "Fuerte", "Severa"],
+  "levelsInline": ["calma", "leves", "moderadas", "fuertes", "severas"],
+  "levelsShare": ["calma", "leve", "moderada", "fuerte", "severa"],
+  "headlines": ["Un vuelo en calma", "Sacudidas leves", "Algunas sacudidas moderadas", "Sacudidas fuertes en algunos tramos", "Turbulencia severa en algunos tramos"],
+  "headlineNoData": "No hay datos de pronóstico para este vuelo",
+  "descriptions": [
+    "Nada que notar, o algún vaivén suave de vez en cuando.",
+    "Sacudidas pequeñas, como un coche en un camino de grava. La bebida sigue en el vaso. Es muy habitual.",
+    "Sacudidas claras y algún tirón. Las bebidas pueden derramarse y cuesta caminar. La señal del cinturón suele estar encendida.",
+    "Tirones firmes que te aprietan contra el cinturón. Los objetos sueltos se mueven. El servicio se interrumpe. Es poco habitual.",
+    "Movimientos bruscos y amplios. Es muy poco frecuente, y los pilotos planifican las rutas para mantenerse lejos de las zonas donde se prevé."
+  ],
+  "noData": "Sin datos",
+  "noDataDescription": "El pronóstico no cubre este tramo. Un hueco significa que no hay datos, no que haya calma.",
+  "confidence": {
+    "high": "Confianza alta: falta menos de un día para tu vuelo.",
+    "good": "Confianza buena: faltan uno o dos días para tu vuelo.",
+    "outlook": "Avance anticipado: es normal que cambie a medida que se acerque tu vuelo."
+  },
+  "distance": "{km} km",
+  "times": "Despegue: {takeoff}, hora de {from} · Aterrizaje hacia {landing}, hora de {to}",
+  "facts": "{distance} · {duration} de vuelo. La hora de aterrizaje es una estimación nuestra a partir de la distancia.",
+  "about": "Sobre la app",
+  "aboutHref": "../../",
+  "segTitle": "{level}: de {start} a {end} después del despegue",
+  "earlyOutlook": "avance anticipado",
+  "noteOk": "No se prevén sacudidas dignas de mención en tu ruta.",
+  "noteWorst": "Tramo más movido: aproximadamente {start} después del despegue, durante cerca de {duration}, con sacudidas {level}.",
+  "noteStronger": "Puede haber sacudidas más intensas ({level}) aproximadamente {start} después del despegue.",
+  "noteStorm": "Se prevén tormentas eléctricas cerca de la ruta aproximadamente {start} después del despegue. Los pilotos las rodean, lo que puede añadir unos minutos.",
+  "notePolarNorth": "El tramo más al norte de esta ruta, más allá de los 75° de latitud, queda fuera de los mapas de pronóstico publicados. Se muestra como un hueco, no como calma.",
+  "notePolarSouth": "El tramo más al sur de esta ruta, más allá de los 75° de latitud, queda fuera de los mapas de pronóstico publicados. Se muestra como un hueco, no como calma.",
+  "noteGap": "Parte de esta ruta no tiene datos de pronóstico. Se muestra como un hueco, no como calma.",
+  "noteBeyond": "El pronóstico todavía no llega al final de este vuelo (llega hasta {when}, hora de {place}). Se va completando con cada nueva actualización, más o menos cada seis horas.",
+  "share": "{pct}% {level}",
+  "shareNoData": "{pct}% sin datos",
+  "tapHint": "Toca cualquier parte de la barra para ver qué significa.",
+  "segFromTakeoff": "Del despegue a {end}",
+  "segRange": "De {start} a {end} después del despegue",
+  "segDetail": "{range} (de {from} a {to}, hora de {place}). {description}",
+  "segCouldReach": " Aquí podría llegar a: {level}.",
+  "segOutlook": " Avance anticipado, menos firme.",
+  "timelineTitle": "Tu vuelo, minuto a minuto",
+  "timelineLabel": "Turbulencias del despegue al aterrizaje",
+  "expected": "Previsto",
+  "couldReach": "Podría llegar a",
+  "takeoffAt": "Despegue {time}",
+  "landingAt": "Aterrizaje ~{time}",
+  "outlookNote": "Avance anticipado, menos firme: este tramo sale de la estimación basada en el modelo GFS, no del pronóstico oficial a 48 horas.",
+  "couldReachExplain": "«Podría llegar a» es el pronóstico más intenso en las cercanías y en otras altitudes de crucero. Los vuelos reales no siguen la línea al pie de la letra.",
+  "asOf": "Con datos del pronóstico de {run}, publicado el {published} en tu hora. Próxima actualización hacia las {next}.",
+  "latestRun": "hoy",
+  "stale": "Los datos del pronóstico llegan con retraso. Esto es lo último que tenemos, del {when}.",
+  "notPromise": "Un pronóstico, no una promesa. Los pronósticos pueden fallar. Sigue siempre las instrucciones de la tripulación.",
+  "errAirports": "Elige desde dónde y hacia dónde vuelas.",
+  "errSame": "Elige dos aeropuertos distintos.",
+  "errTime": "Elige la fecha y la hora de salida.",
+  "errAirportList": "La lista de aeropuertos no se cargó. Recarga la página para intentarlo de nuevo.",
+  "loading": "Cargando el pronóstico…",
+  "submit": "Ver mi pronóstico",
+  "pastTitle": "Este vuelo ya se realizó",
+  "pastBody": "El pronóstico gratuito cubre los vuelos de ahora a 48 horas vista.",
+  "opensTitle": "Tu pronóstico se abre el {when}",
+  "opensBody": "El pronóstico gratuito llega a 48 horas vista, así que para este vuelo se abre el {when} en tu hora. Vuelve entonces.",
+  "opensPro": "Un avance anticipado para vuelos de 2 a 5 días vista forma parte de Jetcalm Pro, en la app para iPhone y iPad.",
+  "offlineTitle": "No se puede cargar el pronóstico",
+  "offlineBody": "Revisa tu conexión y vuelve a intentarlo.",
+  "timeHint": "Hora local en {place} ({iata}), como en tu billete.",
+  "flight": {
+    "one": "{flight} ({airline}) suele volar {route}. Comprueba que coincide con tu reserva.",
+    "legs": "{flight} ({airline}) suele volar {route}. ¿En qué tramo vas?",
+    "unknown": "{flight} no está en nuestra lista. Elige tus aeropuertos abajo.",
+    "invalid": "Eso no parece un número de vuelo. Prueba con uno como BA 117.",
+    "failed": "Ahora no se pueden buscar números de vuelo. Elige tus aeropuertos abajo."
+  },
+  "places": {"Londres": "London", "Nueva York": "New York", "Lisboa": "Lisbon", "Roma": "Rome", "Fráncfort": "Frankfurt", "Ginebra": "Geneva", "Bruselas": "Brussels", "Atenas": "Athens", "Estambul": "Istanbul", "Viena": "Vienna", "Praga": "Prague", "Varsovia": "Warsaw", "Copenhague": "Copenhagen", "Estocolmo": "Stockholm", "Moscú": "Moscow", "El Cairo": "Cairo", "Pekín": "Beijing", "Tokio": "Tokyo", "Seúl": "Seoul", "Ciudad de México": "Mexico City", "Nueva Delhi": "New Delhi", "Filadelfia": "Philadelphia", "Nueva Orleans": "New Orleans", "Múnich": "Munich", "Berlín": "Berlin", "París": "Paris", "Río de Janeiro": "Rio de Janeiro", "Zúrich": "Zurich", "Milán": "Milan", "Ámsterdam": "Amsterdam"}
+}
+</script>
+<script type="module" src="../../turbulence-forecast/app.js"></script>
+</head>
+<body>
+<main>
+<header>
+<a href="../../"><img src="../../icon.png" alt="Jetcalm" width="64" height="64"></a>
+<div><p class="brand"><a href="../../">Jetcalm</a></p><p>Gratis, sin anuncios, sin registro</p></div>
+</header>
+
+<h1>Turbulencias en tu vuelo: el pronóstico</h1>
+<p class="lead">¿Habrá turbulencias en tu vuelo? Escribe tu número de vuelo o elige los dos aeropuertos, añade la hora de salida y verás una línea de tiempo del despegue al aterrizaje con dónde se prevén sacudidas, en palabras sencillas. Sale del mismo World Area Forecast System con el que las aerolíneas planifican sus vuelos.</p>
+<p class="langs">También en: <a href="../../turbulence-forecast/" hreflang="en" lang="en">English</a> · <a href="../../pt/turbulencia-voo/" hreflang="pt" lang="pt-BR">Português</a> · <a href="../../de/turbulenzen-vorhersage/" hreflang="de" lang="de">Deutsch</a> · <a href="../../fr/turbulences-avion/" hreflang="fr" lang="fr">Français</a></p>
+
+<form id="flight" class="card" autocomplete="off" novalidate>
+  <div class="field flight-field">
+    <label for="flight-no">Número de vuelo <span class="opt">(opcional)</span></label>
+    <div class="flight-row">
+      <input id="flight-no" name="flight" type="text" placeholder="p. ej. IB 6841" spellcheck="false" autocapitalize="characters" autocorrect="off" enterkeyhint="search">
+      <button type="button" id="flight-find" class="find">Buscar</button>
+    </div>
+    <div id="flight-status" class="flight-status" role="status" aria-live="polite"></div>
+    <div id="flight-legs" class="legs" role="group" aria-label="¿En qué tramo vas?"></div>
+  </div>
+  <div class="field combo">
+    <label for="from">Desde</label>
+    <input id="from" name="from" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="from-list" placeholder="Ciudad, aeropuerto o código" spellcheck="false" autocapitalize="characters" required>
+    <ul id="from-list" role="listbox" class="options" hidden></ul>
+  </div>
+  <div class="field combo">
+    <label for="to">Hasta</label>
+    <input id="to" name="to" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="to-list" placeholder="Ciudad, aeropuerto o código" spellcheck="false" autocapitalize="characters" required>
+    <ul id="to-list" role="listbox" class="options" hidden></ul>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label for="date">Fecha de salida</label>
+      <input id="date" name="date" type="date" required>
+    </div>
+    <div class="field">
+      <label for="time">Hora</label>
+      <input id="time" name="time" type="time" required>
+    </div>
+  </div>
+  <p class="hint" id="time-hint">Hora local del aeropuerto de salida, como en tu billete.</p>
+  <p class="error" id="form-error" role="alert" hidden></p>
+  <button type="submit" id="go">Ver mi pronóstico</button>
+</form>
+<noscript><p class="card note">El pronóstico se calcula en tu navegador y necesita JavaScript.</p></noscript>
+
+<section id="result" aria-live="polite" hidden></section>
+<p class="map-link">¿Buscas el mapa de turbulencias? Mira el <a href="../../turbulence-map/" hreflang="en">mapa de turbulencias de hoy</a> para el mundo, Estados Unidos y el Atlántico Norte, o el <a href="../../turbulence-tracker/" hreflang="en">mapa de reportes de pilotos</a> con lo que están notando ahora (los dos en inglés).</p>
+
+<section class="app-cta card">
+<h2>Llévatelo en el avión: Jetcalm para iPhone</h2>
+<p>La app Jetcalm guarda tu pronóstico para leerlo en modo avión, guarda tu viaje, muestra la ruta en un mapa con el tiempo en los dos aeropuertos y trae un medidor de sacudidas para el propio vuelo. El mismo pronóstico, las mismas palabras sencillas, sin cuenta y sin anuncios. La app está en español.</p>
+<p class="store-row"><a class="store-btn" href="https://apps.apple.com/app/id6838153728?ct=web-es&amp;mt=8" rel="noopener">Descargar Jetcalm en el App Store</a> <span class="store-note">iPhone y iPad. Android llegará pronto a Google Play.</span> <a href="../../">Sobre la app</a></p>
+</section>
+
+<h2>Qué significa cada nivel</h2>
+<table>
+<tr><th>Nivel</th><th>Cómo se nota en la cabina</th></tr>
+<tr><td><span class="lvl l0"></span>Calma</td><td>Nada que notar, o algún vaivén suave de vez en cuando.</td></tr>
+<tr><td><span class="lvl l1"></span>Leve</td><td>Sacudidas pequeñas, como un coche en un camino de grava. La bebida sigue en el vaso. Es muy habitual.</td></tr>
+<tr><td><span class="lvl l2"></span>Moderada</td><td>Sacudidas claras y algún tirón. Las bebidas pueden derramarse y cuesta caminar. La señal del cinturón suele estar encendida.</td></tr>
+<tr><td><span class="lvl l3"></span>Fuerte</td><td>Tirones firmes que te aprietan contra el cinturón. Los objetos sueltos se mueven. El servicio se interrumpe. Es poco habitual.</td></tr>
+<tr><td><span class="lvl l4"></span>Severa</td><td>Movimientos bruscos y amplios. Es muy poco frecuente, y los pilotos planifican las rutas para mantenerse lejos de las zonas donde se prevé.</td></tr>
+<tr><td><span class="lvl gap"></span>Sin datos</td><td>El pronóstico no cubre este tramo. Un hueco significa que no hay datos, no que haya calma.</td></tr>
+</table>
+<p>Los niveles salen del EDR (tasa de disipación de remolinos), la medida estándar de aire turbulento que usan los pronósticos de aviación, agrupada en franjas para un avión de pasajeros mediano: leve desde un EDR de 0,15, moderada desde 0,22, fuerte desde 0,34 y severa desde 0,45.</p>
+
+<h2>Cómo funciona este pronóstico de turbulencias</h2>
+<p>Cuatro veces al día, los centros mundiales de pronóstico aeronáutico publican el World Area Forecast System (WAFS): un pronóstico global de turbulencias y nubes de tormenta a las alturas a las que vuelan los aviones de línea, en pasos de tres horas. Esta página traza el camino más corto (el círculo máximo) entre tus dos aeropuertos, calcula dónde debería estar el avión en cada minuto a partir de tu hora de salida y lee el pronóstico en ese lugar, a esa hora y a esa altura.</p>
+<ul>
+<li><strong>Ascenso y descenso</strong> (los primeros 20 y los últimos 25 minutos, o el 15% de un vuelo corto en cada extremo) usan los niveles de vuelo más bajos, de FL140 a FL270.</li>
+<li><strong>Crucero</strong> usa una altura de crucero típica, FL340. «Podría llegar a» es el valor más fuerte en las cercanías y en las otras alturas de crucero (de FL300 a FL390), porque los vuelos reales no siguen la línea al pie de la letra.</li>
+<li><strong>Tormentas:</strong> cuando se prevén grandes nubes de tormenta cerca de tu ruta en crucero, el pronóstico lo dice. Los pilotos las rodean, lo que puede añadir unos minutos.</li>
+<li><strong>El tiempo de vuelo</strong> se estima a partir de la distancia (unos 830 km/h más 30 minutos de rodaje, ascenso y aproximación).</li>
+</ul>
+
+<h2>¿Con cuánta antelación puedo mirarlo?</h2>
+<p>El pronóstico gratuito cubre los vuelos que despegan en las próximas 48 horas: hasta ahí llega el World Area Forecast System oficial. Si tu vuelo es más adelante, la página te dice la fecha y la hora en que se abre tu pronóstico. Llega una actualización cada seis horas más o menos, así que el pronóstico para esta noche es más firme que el de pasado mañana.</p>
+<p>El nivel Pro de la app Jetcalm añade un <strong>avance anticipado</strong> de 2 a 5 días vista, estimado con el modelo meteorológico GFS de Estados Unidos y marcado como menos firme, porque cambia más. En un vuelo largo que despega dentro de las 48 horas pero aterriza después, el último tramo puede salir de esa estimación; en la línea de tiempo aparece como «avance anticipado».</p>
+<p>Los mapas de pronóstico llegan hasta los 75° norte y sur, así que el tramo más al norte de una ruta polar (Nueva York a Hong Kong, por ejemplo) aparece como un hueco: sin datos, no calma.</p>
+
+<section id="faq" class="faq">
+<h2>Preguntas frecuentes</h2>
+<h3>¿Habrá turbulencias en mi vuelo?</h3>
+<p>Escribe tu número de vuelo, o elige tus dos aeropuertos, y la hora de salida arriba. La línea de tiempo muestra el nivel previsto en cada tramo del vuelo y el más fuerte al que podría llegar cerca, con un resumen corto en palabras sencillas.</p>
+<h3>¿Cuánto acierta un pronóstico de turbulencias?</h3>
+<p>Lo comprobamos cada día. Desde el 2026-11-23 este pronóstico se ha comparado con 11.359 reportes de pilotos, casi todos sobre Estados Unidos: el nivel previsto coincidió con lo que informó el piloto el 52% de las veces, y el reporte cayó dentro del rango que muestra la página (de «previsto» a «podría llegar a») el 69% de las veces. De los reportes de turbulencia moderada o peor, el pronóstico mostró moderada o más el 50% de las veces en el nivel previsto y el 79% en «podría llegar a». Donde más falla es con los reportes de aire tranquilo: el pronóstico dijo calma solo en el 35% de ellos, así que tiende a avisarte de más. El <a href="https://github.com/JuicyPasta/jetcalm-data/blob/main/docs/verification.md" hreflang="en">método y las cifras diarias</a> son públicos (en inglés).</p>
+<h3>¿Son peligrosas las turbulencias?</h3>
+<p>Para el avión, no: los aviones de línea están construidos para aguantar un aire mucho más fuerte del que encuentran en servicio, y los pilotos rodean las peores zonas. Casi todas las lesiones por turbulencias les pasan a personas que no llevaban el cinturón abrochado, por eso conviene llevarlo puesto siempre que estés sentado.</p>
+<h3>¿Dónde hay más turbulencias?</h3>
+<p>Cerca de la corriente en chorro (más fuerte sobre el Atlántico Norte, el Pacífico Norte y el este de Asia en invierno), sobre cordilleras como los Andes, los Alpes o las Montañas Rocosas cuando las cruzan vientos fuertes, y cerca de las tormentas. El ascenso y el descenso entre nubes también suelen tener alguna sacudida.</p>
+<h3>¿Qué usan los pilotos?</h3>
+<p>Las aerolíneas planifican con el mismo World Area Forecast System que lee esta página, más los reportes que los pilotos envían desde el aire. Los últimos reportes de pilotos están en el <a href="../../turbulence-tracker/" hreflang="en">mapa de reportes</a> (en inglés).</p>
+<h3>¿Hay una app de pronóstico de turbulencias?</h3>
+<p>Sí: <a href="https://apps.apple.com/app/id6838153728?ct=web-es-faq&amp;mt=8">Jetcalm para iPhone y iPad</a> muestra este mismo pronóstico para tus viajes guardados, lo deja leer en modo avión, enseña la ruta con el tiempo en los dos aeropuertos y tiene un medidor de sacudidas para el propio vuelo. Se descarga gratis, sin cuenta y sin anuncios, y está en español.</p>
+</section>
+
+<div class="card note">
+<p><strong>Un pronóstico, no una promesa.</strong> Las turbulencias son incómodas, pero no son peligrosas para el avión: los aviones de línea están construidos para mucho más de lo que encuentran en vuelo. Los pronósticos pueden fallar y los pilotos cambian de rumbo y de altitud el mismo día, con los reportes de los aviones que van delante. Lleva el cinturón abrochado siempre que estés sentado y sigue siempre las instrucciones de la tripulación. Esta página es para pasajeros; no es una herramienta de planificación de vuelos, y Jetcalm no tiene relación con ninguna aerolínea.</p>
+</div>
+
+<footer>
+<p>Datos del pronóstico: NOAA/NWS (WAFS), NCEP GFS. Productos del World Area Forecast System del Aviation Weather Center de NOAA/NWS y del Global Forecast System de NOAA/NCEP, obras del gobierno de Estados Unidos de dominio público. Jetcalm no está afiliada a NOAA ni al National Weather Service, ni cuenta con su respaldo. Aeropuertos: <a href="https://github.com/davidmegginson/ourairports-data">OurAirports</a> (dominio público). Números de vuelo: <a href="https://github.com/vradarserver/standing-data">Virtual Radar Server standing data</a> (CC0).</p>
+<p>Sin anuncios, sin cookies, sin rastreo: el pronóstico se calcula en tu navegador a partir de archivos públicos. Un número de vuelo solo descarga la lista pública de vuelos de esa aerolínea, y el número nunca se envía. <a href="../../">Jetcalm</a> · <a href="../../privacy.html" hreflang="en">Privacidad</a></p>
+<p>Jetcalm lo hace Jackson Darrow en Nueva York.</p>
+</footer>
+</main>
+</body>
+</html>
