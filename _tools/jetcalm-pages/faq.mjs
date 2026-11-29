@@ -10,10 +10,13 @@ import { PAGES } from './pages.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const ANCHOR = '<script type="application/json" id="forecast-strings">';
 
-for (const page of PAGES) {
-  const file = join(ROOT, page.path, 'index.html');
+// English question pages (no forecast script): the block goes at the end of <head>.
+export const QUESTION_PAGES = ['/jetcalm/is-turbulence-dangerous/'];
+
+for (const [path, anchor] of [...PAGES.map((p) => [p.path, ANCHOR]), ...QUESTION_PAGES.map((p) => [p, '</head>'])]) {
+  const file = join(ROOT, path, 'index.html');
   const html = readFileSync(file, 'utf8');
-  const out = withFaqLd(html, ANCHOR);
+  const out = withFaqLd(html, anchor);
   writeFileSync(file, out);
-  console.log(`${page.path}: ${out === html ? 'unchanged' : 'written'}, ${faqOf(out).length} questions`);
+  console.log(`${path}: ${out === html ? 'unchanged' : 'written'}, ${faqOf(out).length} questions`);
 }
