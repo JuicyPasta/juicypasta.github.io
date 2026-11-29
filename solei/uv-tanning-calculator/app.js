@@ -1,17 +1,15 @@
-// The page: inputs and rendering. The maths lives in sun.js (a port of the app's).
+// The page: inputs and rendering. The maths lives in sun.js (a port of the
+// app's); the words in strings.js, picked by the page's <html lang>, so the
+// Spanish and Portuguese calculators run this same file.
 import * as S from './sun.js';
+import { stringsFor, fill } from './strings.js';
 
-const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
-const CATEGORY = { low: 'Low', moderate: 'Moderate', high: 'High', veryHigh: 'Very high', extreme: 'Extreme' };
-// The app's advice line for each WHO category (uvAdvice* in app_en.arb).
-const ADVICE = {
-  low: 'Most people need no protection.',
-  moderate: 'Wear sunscreen and seek shade around midday.',
-  high: 'Protection needed: shade, clothing and sunscreen.',
-  veryHigh: 'Extra protection needed. Avoid the midday sun.',
-  extreme: 'Stay out of the midday sun. Full protection is essential.',
-};
-const SPF_NAME = { 0: 'No sunscreen', 15: 'SPF 15', 30: 'SPF 30', 50: 'SPF 50', 60: 'SPF 50+' };
+const T = stringsFor(document.documentElement.lang);
+const ROMAN = T.roman;
+const CATEGORY = T.cat;
+// The app's advice line for each WHO category (uvAdvice* in app_<lang>.arb).
+const ADVICE = T.advice;
+const SPF_NAME = T.spfName;
 const MAX_UV = 15;
 
 const $ = (id) => document.getElementById(id);
@@ -47,31 +45,31 @@ const state = () => ({
   swim: $('swim').checked,
 });
 
-const fmtUv = (uv) => (Number.isInteger(uv) ? String(uv) : uv.toFixed(1));
+const fmtUv = (uv) => (Number.isInteger(uv) ? String(uv) : uv.toFixed(1).replace('.', T.decimal));
 const timeText = (s) => {
-  if (s.sunDown) return 'No UV to speak of';
-  if (s.minutes === null) return 'More than a day';
+  if (s.sunDown) return T.noUv;
+  if (s.minutes === null) return T.moreThanDay;
   return S.formatDuration(s.minutes);
 };
 
 function headline(st, safe, cat) {
-  const kicker = `Safe sun time at UV ${fmtUv(st.uv)} · ${CATEGORY[cat]}`;
+  const kicker = fill(T.kicker, { uv: fmtUv(st.uv), cat: CATEGORY[cat] });
   const big = el('p', { class: 'big', id: 'big' }, timeText(safe));
-  if (safe.capped) big.append(el('span', { class: 'then' }, ', then reapply'));
-  const who = `Type ${ROMAN[st.skin]} skin · ${SPF_NAME[st.spf]}${st.spf && st.swim ? ' · swimming or sweating' : ''}`;
+  if (safe.capped) big.append(el('span', { class: 'then' }, T.thenReapplyBig));
+  const who = fill(T.who, { type: ROMAN[st.skin], spf: SPF_NAME[st.spf] }) + (st.spf && st.swim ? T.whoSwim : '');
   return el('div', { class: `headline c-${cat}` }, el('p', { class: 'kicker' }, kicker), big, el('p', { class: 'who' }, who));
 }
 
 function pair(st) {
-  const items = [[0, 'No sunscreen']];
+  const items = [[0, SPF_NAME[0]]];
   const other = st.spf || 30;
-  items.push([other, st.spf ? SPF_NAME[st.spf] : 'With SPF 30']);
+  items.push([other, st.spf ? SPF_NAME[st.spf] : T.withSpf30]);
   return el('div', { class: 'pair' }, items.map(([spf, label]) => {
     const s = S.safeTime(st.uv, st.skin, spf, st.swim);
     return el('div', { class: 'pair-item' + (spf === st.spf ? ' on' : '') },
       el('span', { class: 'pair-label' }, label),
       el('span', { class: 'pair-value' }, timeText(s)),
-      s.capped ? el('span', { class: 'pair-sub' }, 'then reapply') : null);
+      s.capped ? el('span', { class: 'pair-sub' }, T.thenReapply) : null);
   }));
 }
 
@@ -81,34 +79,34 @@ const dur = (m) => S.formatDuration(m).replace(/ /g, '\u00a0');
 function notes(st, safe, cat) {
   const out = [];
   const add = (cls, ...text) => out.push(el('li', { class: cls }, ...text));
-  const skin = `type ${ROMAN[st.skin]} skin`;
+  const skin = fill(T.skin, { type: ROMAN[st.skin] });
   const interval = S.reapplyEvery(st.swim);
   const intervalText = dur(interval);
-  const uvText = `UV ${fmtUv(st.uv)}`;
+  const uvText = fill(T.uvAt, { uv: fmtUv(st.uv) });
 
   if (safe.sunDown) {
-    add('n-sun', 'Below a UV index of 0.1 the sun counts as down: there is no UV to speak of.');
+    add('n-sun', T.sunDown);
   } else if (safe.minutes === null) {
-    add('n-sun', `At ${uvText}, ${skin} doesn't reach its limit within a day of steady sun.`);
+    add('n-sun', fill(T.noLimit, { uv: uvText, skin }));
   } else if (st.spf === 0) {
-    add('n-sun', `At ${uvText}, ${skin} without sunscreen reaches its estimated safe limit after about ${dur(safe.minutes)}. Then get into the shade or cover up.`);
+    add('n-sun', fill(T.noSpf, { uv: uvText, skin, time: dur(safe.minutes) }));
   } else if (!safe.capped) {
-    add('n-sun', `With ${SPF_NAME[st.spf]} applied generously, ${skin} reaches its estimated safe limit after about ${dur(safe.minutes)} at ${uvText}, before the sunscreen needs reapplying. Then get into the shade or cover up.`);
+    add('n-sun', fill(T.withSpf, { spf: SPF_NAME[st.spf], skin, time: dur(safe.minutes), uv: uvText }));
   } else {
     const onTime = S.limitReapplyingOnTime(st.uv, st.skin, st.spf);
-    add('n-sun', `With ${SPF_NAME[st.spf]}, the sunscreen wears off before your limit: reapply after ${intervalText}. `
+    add('n-sun', fill(T.capped, { spf: SPF_NAME[st.spf], interval: intervalText })
       + (onTime === null
-        ? `If you reapply on time, the limit isn't reached within a day at ${uvText}.`
-        : `If you reapply on time, ${skin} reaches its estimated limit after about ${dur(onTime)} at ${uvText}.`));
+        ? fill(T.cappedNoLimit, { uv: uvText })
+        : fill(T.cappedOnTime, { skin, time: dur(onTime), uv: uvText })));
   }
-  if (!safe.sunDown) add('n-advice', `${CATEGORY[cat]} UV: ${ADVICE[cat]}`);
+  if (!safe.sunDown) add('n-advice', fill(T.adviceLine, { cat: CATEGORY[cat], catLower: CATEGORY[cat].toLowerCase(), advice: ADVICE[cat] }));
   add('n-reapply', st.spf
-    ? `Reapply every ${intervalText}${st.swim ? ' while swimming or sweating' : ''}, and right after a swim. Reapplying keeps the protection going; it doesn't reset the limit, which counts for the whole day.`
-    : 'Sunscreen counts as the square root of its SPF and only until it\'s time to reapply: every 2 hours, or every 80 minutes when you swim or sweat.');
+    ? fill(T.reapply, { interval: intervalText, swim: st.swim ? T.reapplySwim : '' })
+    : T.reapplyNone);
   if (!safe.sunDown && safe.minutes !== null) {
-    add('n-flip', `Turning over doesn't add time: Solei's tan mode splits this time between front, back and sides, about ${S.autoFlipMinutes(safe.minutes)} min per side.`);
+    add('n-flip', fill(T.flip, { n: S.autoFlipMinutes(safe.minutes) }));
   }
-  add('n-curve', 'This assumes the UV index stays the same. Real UV rises toward midday and falls after it; the Solei app adds up the dose along the day\'s forecast curve.');
+  add('n-curve', T.curve);
   return el('ul', { class: 'notes' }, out);
 }
 
@@ -116,8 +114,8 @@ function table(st) {
   const cols = [0];
   if (st.spf) cols.push(st.spf);
   const now = S.roundUvi(st.uv);
-  const head = el('tr', {}, el('th', { scope: 'col' }, 'UV index'),
-    cols.map((spf) => el('th', { scope: 'col' }, spf ? `${SPF_NAME[spf]}${st.swim ? ', wet' : ''}` : 'No sunscreen')));
+  const head = el('tr', {}, el('th', { scope: 'col' }, T.colUv),
+    cols.map((spf) => el('th', { scope: 'col' }, spf ? `${SPF_NAME[spf]}${st.swim ? T.colWet : ''}` : SPF_NAME[0])));
   const rows = [];
   for (let uv = 1; uv <= 11; uv++) {
     const cat = S.uvCategory(uv);
@@ -125,11 +123,11 @@ function table(st) {
       el('th', { scope: 'row' }, el('span', { class: `dot c-${cat}` }), `${uv} `, el('small', {}, CATEGORY[cat])),
       cols.map((spf) => {
         const s = S.safeTime(uv, st.skin, spf, st.swim);
-        return el('td', {}, el('span', { class: 't' }, timeText(s)), s.capped ? el('small', { class: 'then-cell' }, 'then reapply') : null);
+        return el('td', {}, el('span', { class: 't' }, timeText(s)), s.capped ? el('small', { class: 'then-cell' }, T.thenReapply) : null);
       })));
   }
   return el('div', { class: 'table-wrap' }, el('table', { class: 'mine' },
-    el('caption', {}, `Safe sun time at UV 1–11 for type ${ROMAN[st.skin]} skin`),
+    el('caption', {}, fill(T.caption, { type: ROMAN[st.skin] })),
     el('thead', {}, head), el('tbody', {}, rows)));
 }
 
@@ -139,7 +137,7 @@ function render() {
   const chip = $('uv-cat');
   if (st.uv === null) {
     chip.hidden = true;
-    result.replaceChildren(el('p', { class: 'card error', role: 'alert' }, 'Enter a UV index from 0 to 15.'));
+    result.replaceChildren(el('p', { class: 'card error', role: 'alert' }, T.error));
     result.hidden = false;
     return;
   }
@@ -153,7 +151,7 @@ function render() {
     el('div', { class: 'body' },
       pair(st),
       notes(st, safe, cat),
-      el('p', { class: 'disclaimer' }, el('strong', {}, 'Estimates only, not medical advice.'), ' Apply sunscreen generously. Some medicines make skin more sensitive to the sun.'),
+      el('p', { class: 'disclaimer' }, el('strong', {}, T.disclaimerStrong), T.disclaimer),
       table(st))));
   result.hidden = false;
   const q = new URLSearchParams({ uv: fmtUv(st.uv), skin: st.skin, spf: st.spf });
@@ -193,7 +191,7 @@ form.addEventListener('change', (e) => {
     if (answers.every((a) => a !== '')) {
       const type = S.skinTypeFromQuiz(...answers.map(Number));
       setRadio('skin', type);
-      out.textContent = `Your skin is probably type ${ROMAN[type]}. It's selected above.`;
+      out.textContent = fill(T.quizResult, { type: ROMAN[type] });
       out.hidden = false;
     } else {
       out.hidden = true;
