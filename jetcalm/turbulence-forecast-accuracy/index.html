@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How accurate is a turbulence forecast? Scored against pilot reports</title>
+<meta name="description" content="Jetcalm's turbulence forecast, checked against 14,036 pilot reports since 2026-11-23: how often it matched, where it misses, and how it is scored. Updated daily.">
+<link rel="canonical" href="https://juicypasta.github.io/jetcalm/turbulence-forecast-accuracy/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Jetcalm">
+<meta property="og:title" content="How accurate is a turbulence forecast? Scored against pilot reports">
+<meta property="og:description" content="Jetcalm's turbulence forecast, checked against 14,036 pilot reports since 2026-11-23: how often it matched, where it misses, and how it is scored. Updated daily.">
+<meta property="og:url" content="https://juicypasta.github.io/jetcalm/turbulence-forecast-accuracy/">
+<meta property="og:image" content="https://juicypasta.github.io/jetcalm/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#17695c">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../turbulence-forecast/page.css">
+<style>.scroll{overflow-x:auto}.scroll table{min-width:520px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}.big div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.big b{display:block;font-size:30px;line-height:1.1}.big span{color:var(--muted);font-size:15px}</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How accurate is a turbulence forecast?","acceptedAnswer":{"@type":"Answer","text":"Since 2026-11-23 I have scored this one against 14,036 pilot reports, mostly over the United States. The expected level matched what the pilot reported 52% of the time, and the report fell inside the range the forecast shows (expected to could reach) 69% of the time. Of the reports of moderate or worse turbulence, the forecast showed moderate or more 49% of the time on the expected level and 78% on could reach."}},{"@type":"Question","name":"Why did the forecast show bumps that never came?","acceptedAnswer":{"@type":"Answer","text":"It errs toward warning you. Of 2,264 reports of smooth air, the forecast said calm for only 36% and calm or light for 82%. A forecast describes a patch of sky about 55 km across over a three-hour step, and pilots climb, descend or go around rough air using reports from the aircraft ahead, so your flight is often smoother than the patch it flew through."}},{"@type":"Question","name":"Can it be bumpy where the forecast says calm?","acceptedAnswer":{"@type":"Answer","text":"Yes. Of the 2,631 pilot reports from places where the forecast said calm, 20% were of moderate or worse turbulence. Pilots mostly report when there are bumps, so the real share is lower than that, but it is not zero. The forecast maps also draw nothing below a set strength, so the lightest bumps show as calm. Keep your seatbelt fastened whenever you are seated."}},{"@type":"Question","name":"Where do the pilot reports come from?","acceptedAnswer":{"@type":"Answer","text":"From the NOAA/NWS Aviation Weather Center, which publishes the reports pilots radio in (PIREPs and AIREPs). Most of the ones with a turbulence note are over North America, so these scores say more about flights there than anywhere else."}}]}
+</script>
+</head>
+<body>
+<main>
+<header>
+<a href="../"><img src="../icon.png" alt="Jetcalm" width="64" height="64"></a>
+<div><p class="brand"><a href="../">Jetcalm</a></p><p>Free, no ads, no sign-up</p></div>
+</header>
+
+<h1>How accurate is a turbulence forecast?</h1>
+<p class="lead">I make Jetcalm, a turbulence forecast for passengers. Four times a day a script compares what the forecast showed with what pilots reported from the air, and this page prints the result, the misses included. Numbers as of 2026-11-30, from 14,036 pilot reports since 2026-11-23.</p>
+
+<div class="big">
+<div><b>52%</b><span>of reports matched the expected level</span></div>
+<div><b>69%</b><span>fell inside the range the forecast shows</span></div>
+<div><b>78%</b><span>of moderate-or-worse reports had "could reach" at moderate or more</span></div>
+<div><b>36%</b><span>of smooth reports had a calm forecast</span></div>
+</div>
+
+<div class="card">
+<p><strong>Flying soon?</strong> The <a href="../turbulence-forecast/">free turbulence forecast</a> shows where bumps are expected on your route, from takeoff to landing. This page is how often that forecast has been right.</p>
+</div>
+
+<h2 id="short">The short version</h2>
+<ul>
+<li><strong>Rough air is usually inside the range.</strong> Of 4,771 reports of moderate or worse turbulence, the forecast showed moderate or more 49% of the time on the expected level and 78% on could reach. Counting any turbulence at all, the forecast showed light or more for 85% of the reports.</li>
+<li><strong>It warns too often.</strong> Of 2,264 reports of smooth air, the forecast said calm for 36%, and calm or light for 82%. When the forecast showed moderate or more, 8% of the 5,035 reports from those places said the air was smooth.</li>
+<li><strong>Calm is not a promise.</strong> Of the 2,631 reports from places where the forecast said calm, 69% were smooth or light and 20% were moderate or worse. Pilots mostly report when there are bumps, so the real share of rough air under a calm forecast is lower than that.</li>
+<li><strong>Strong and severe are rare, and uncertain.</strong> The forecast showed strong or severe for 597 of the 14,036 reports. In 58% of those the pilot reported moderate or worse.</li>
+</ul>
+
+<h2 id="flight">What that means for your flight</h2>
+<p>Read the timeline as where bumps are more likely, not as a schedule. A stretch marked moderate often turns out lighter, because the forecast covers a wide patch of sky and the crew will look for a smoother height. A stretch marked calm can still have a bump or two. The seatbelt is the part that works either way: keep it fastened whenever you are seated and follow the crew's instructions.</p>
+
+<h2 id="reported">By what the pilot reported</h2>
+<p>How often the expected level agreed with the report, for each strength of turbulence the pilot gave.</p>
+<div class="scroll"><table>
+<tr><th>Pilot reported</th><th class="num">Reports</th><th class="num">Forecast agreed</th></tr>
+<tr><td>Smooth</td><td class="num">2,264</td><td class="num">36%</td></tr>
+<tr><td>Light</td><td class="num">4,787</td><td class="num">50%</td></tr>
+<tr><td>Light to moderate</td><td class="num">2,214</td><td class="num">82%</td></tr>
+<tr><td>Moderate</td><td class="num">4,675</td><td class="num">48%</td></tr>
+<tr><td>Severe</td><td class="num">96</td><td class="num">25%</td></tr>
+</table></div>
+<p class="small muted">"Agreed" allows the neighbouring word where two scales overlap: a calm forecast agrees with a smooth report, light with light or light to moderate, moderate with light to moderate or moderate, strong with moderate or severe, severe with severe.</p>
+
+<h2 id="table">Forecast level against the report</h2>
+<p>Each row is what the forecast expected at that place, time and height. Each column is what the pilot said.</p>
+<div class="scroll"><table>
+<tr><th>Forecast</th><th class="num">Smooth</th><th class="num">Light</th><th class="num">Light to moderate</th><th class="num">Moderate</th><th class="num">Severe</th><th class="num">All</th></tr>
+<tr><td><span class="lvl" style="background:#6fbf9b"></span>Calm</td><td class="num">803</td><td class="num">1,015</td><td class="num">297</td><td class="num">509</td><td class="num">7</td><td class="num">2,631</td></tr>
+<tr><td><span class="lvl" style="background:#cfe36a"></span>Light</td><td class="num">1,046</td><td class="num">2,389</td><td class="num">1,007</td><td class="num">1,907</td><td class="num">21</td><td class="num">6,370</td></tr>
+<tr><td><span class="lvl" style="background:#f2c14e"></span>Moderate</td><td class="num">370</td><td class="num">1,285</td><td class="num">801</td><td class="num">1,938</td><td class="num">44</td><td class="num">4,438</td></tr>
+<tr><td><span class="lvl" style="background:#ee8a3c"></span>Strong</td><td class="num">43</td><td class="num">92</td><td class="num">105</td><td class="num">297</td><td class="num">22</td><td class="num">559</td></tr>
+<tr><td><span class="lvl" style="background:#c9503c"></span>Severe</td><td class="num">2</td><td class="num">6</td><td class="num">4</td><td class="num">24</td><td class="num">2</td><td class="num">38</td></tr>
+</table></div>
+
+<h2 id="days">By day</h2>
+<p>The last 8 days with reports, newest first. Days are UTC.</p>
+<div class="scroll"><table>
+<tr><th>Day</th><th class="num">Reports</th><th class="num">Agreed</th><th class="num">In range</th><th class="num">Moderate or worse: expected / could reach</th><th class="num">Smooth: forecast calm</th></tr>
+<tr><td>2026-11-30</td><td class="num">1,259</td><td class="num">54%</td><td class="num">70%</td><td class="num">55% / 82%</td><td class="num">45%</td></tr>
+<tr><td>2026-11-29</td><td class="num">1,772</td><td class="num">47%</td><td class="num">67%</td><td class="num">31% / 66%</td><td class="num">35%</td></tr>
+<tr><td>2026-11-28</td><td class="num">2,227</td><td class="num">50%</td><td class="num">67%</td><td class="num">48% / 78%</td><td class="num">27%</td></tr>
+<tr><td>2026-11-27</td><td class="num">1,818</td><td class="num">50%</td><td class="num">69%</td><td class="num">46% / 75%</td><td class="num">36%</td></tr>
+<tr><td>2026-11-26</td><td class="num">2,249</td><td class="num">55%</td><td class="num">71%</td><td class="num">52% / 81%</td><td class="num">38%</td></tr>
+<tr><td>2026-11-25</td><td class="num">2,694</td><td class="num">53%</td><td class="num">68%</td><td class="num">55% / 84%</td><td class="num">27%</td></tr>
+<tr><td>2026-11-24</td><td class="num">1,905</td><td class="num">54%</td><td class="num">70%</td><td class="num">48% / 76%</td><td class="num">43%</td></tr>
+<tr><td>2026-11-23</td><td class="num">112</td><td class="num">48%</td><td class="num">64%</td><td class="num">55% / 73%</td><td class="num">58%</td></tr>
+</table></div>
+
+<h2 id="method">How it is scored</h2>
+<ol>
+<li><strong>Reports.</strong> Every six hours the script reads the pilot reports the NOAA/NWS Aviation Weather Center publishes, and keeps the ones that give a turbulence strength and a height between 13,000 and 45,000 feet. If a report gives two strengths, the worse one counts.</li>
+<li><strong>What the forecast showed.</strong> Each report is matched to the published forecast step nearest in time (within 90 minutes) at the nearest point on the forecast's half-degree grid. "Expected" and "could reach" are read the same way the forecast page and the app read them. Half of the reports were matched to a forecast made at least 6 hours earlier.</li>
+<li><strong>The score.</strong> The forecast level is compared with the pilot's word, as in the note under the first table. "In range" means the report agrees with some level from expected up to could reach.</li>
+<li><strong>Kept.</strong> Every match is stored the first time it is made, with the forecast values it was scored against, so the numbers can be recomputed later.</li>
+</ol>
+<p>The <a href="https://github.com/JuicyPasta/jetcalm-data/blob/main/docs/verification.md">full method</a> and <a href="https://github.com/JuicyPasta/jetcalm-data/tree/main/verification">every matched report</a> are public. If you find a mistake in the scoring, I'd like to hear about it: <a href="mailto:dangochains@googlegroups.com?subject=Jetcalm%20scorecard">dangochains@googlegroups.com</a>.</p>
+
+<h2 id="limits">Limits, before you quote a number</h2>
+<ul>
+<li><strong>Pilots mostly report bumps.</strong> Smooth reports are rare, so false alarms can't be measured well. A forecast that showed turbulence everywhere would catch every rough report and be useless, which is why the smooth-report number sits next to the others.</li>
+<li><strong>Mostly the United States.</strong> Nearly all the matched reports are over North America. Reports from elsewhere rarely carry a turbulence note.</li>
+<li><strong>A report is a point and the forecast is a patch.</strong> The forecast grid is about 55 km across and steps three hours at a time, so an exact match is a strict test.</li>
+<li><strong>The lightest bumps are invisible.</strong> The forecast maps draw nothing below a set strength, so some light turbulence shows as calm.</li>
+<li><strong>Aircraft differ.</strong> The same air is a light report from a large jet and a moderate one from a small turboprop.</li>
+<li><strong>It started on 2026-11-23.</strong> 7 days of reports is a short record, and one season. 71% of the reports are from cruising heights; the rest are from climb and descent.</li>
+</ul>
+
+<section id="faq" class="faq">
+<h2>Questions people ask</h2>
+<h3>How accurate is a turbulence forecast?</h3>
+<p>Since 2026-11-23 I have scored this one against 14,036 pilot reports, mostly over the United States. The expected level matched what the pilot reported 52% of the time, and the report fell inside the range the forecast shows (expected to could reach) 69% of the time. Of the reports of moderate or worse turbulence, the forecast showed moderate or more 49% of the time on the expected level and 78% on could reach.</p>
+<h3>Why did the forecast show bumps that never came?</h3>
+<p>It errs toward warning you. Of 2,264 reports of smooth air, the forecast said calm for only 36% and calm or light for 82%. A forecast describes a patch of sky about 55 km across over a three-hour step, and pilots climb, descend or go around rough air using reports from the aircraft ahead, so your flight is often smoother than the patch it flew through.</p>
+<h3>Can it be bumpy where the forecast says calm?</h3>
+<p>Yes. Of the 2,631 pilot reports from places where the forecast said calm, 20% were of moderate or worse turbulence. Pilots mostly report when there are bumps, so the real share is lower than that, but it is not zero. The forecast maps also draw nothing below a set strength, so the lightest bumps show as calm. Keep your seatbelt fastened whenever you are seated.</p>
+<h3>Where do the pilot reports come from?</h3>
+<p>From the NOAA/NWS Aviation Weather Center, which publishes the reports pilots radio in (PIREPs and AIREPs). Most of the ones with a turbulence note are over North America, so these scores say more about flights there than anywhere else.</p>
+</section>
+
+<section class="app-cta card">
+<h2>The forecast for your flight: Jetcalm</h2>
+<p>Jetcalm shows this forecast for your own flight, minute by minute, and keeps it readable in airplane mode. Free to download, no account and no ads.</p>
+<p class="store-row"><a class="store-btn" href="https://apps.apple.com/app/id6838153728?ct=web-scorecard&amp;mt=8" rel="noopener">Download Jetcalm on the App Store</a> <span class="store-note">iPhone and iPad. Android is coming to Google Play.</span> <a href="../">About the app</a></p>
+</section>
+
+<h2 id="sources">Sources</h2>
+<ul class="sources">
+<li>Pilot reports: <a href="https://aviationweather.gov/data/api/">NOAA/NWS Aviation Weather Center Data API</a> (public domain).</li>
+<li>Forecast: World Area Forecast System products published by the NOAA/NWS Aviation Weather Center.</li>
+<li>Scores: <a href="https://github.com/JuicyPasta/jetcalm-data/tree/main/verification">jetcalm-data/verification</a>, rewritten every six hours. Method: <a href="https://github.com/JuicyPasta/jetcalm-data/blob/main/docs/verification.md">verification.md</a>.</li>
+</ul>
+
+<div class="card note">
+<p><strong>A forecast, not a promise.</strong> Turbulence forecasts can be wrong, and pilots change route and altitude in flight. Keep your seatbelt fastened whenever you are seated and always follow the crew's instructions. Jetcalm is for passengers; it is not a flight-planning tool, and it is not affiliated with NOAA or the National Weather Service.</p>
+</div>
+
+<footer>
+<p>No ads, no cookies, no tracking. <a href="../turbulence-forecast/">Turbulence forecast</a> · <a href="../turbulence-map/">Turbulence map</a> · <a href="../turbulence-tracker/">Turbulence tracker</a> · <a href="../is-turbulence-dangerous/">Is turbulence dangerous?</a> · <a href="../press/">Press</a> · <a href="../">Jetcalm</a> · <a href="../privacy.html">Privacy</a></p>
+<p>Jetcalm is made by Jackson Darrow in New York City.</p>
+</footer>
+</main>
+</body>
+</html>

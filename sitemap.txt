@@ -6,6 +6,8 @@ https://juicypasta.github.io/jetcalm/pt/turbulencia-voo/
 https://juicypasta.github.io/jetcalm/de/turbulenzen-vorhersage/
 https://juicypasta.github.io/jetcalm/fr/turbulences-avion/
 https://juicypasta.github.io/jetcalm/it/turbolenze-aereo/
+https://juicypasta.github.io/jetcalm/turbulence-forecast-accuracy/
+https://juicypasta.github.io/jetcalm/press/
 https://juicypasta.github.io/jetcalm/is-turbulence-dangerous/
 https://juicypasta.github.io/jetcalm/turbulence-anxiety/
 https://juicypasta.github.io/jetcalm/it/paura-di-volare/

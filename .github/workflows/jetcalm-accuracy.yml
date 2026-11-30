@@ -1,5 +1,6 @@
 # Refreshes the accuracy numbers in the Jetcalm forecast page's FAQ (and its es/pt/de/fr/it copies) from jetcalm-data's
 # verification summary (verification/latest.json, rescored every 6 hours), once a day.
+# Also rewrites the scorecard page (/jetcalm/turbulence-forecast-accuracy/) from the same summary (scorecard.mjs).
 # Pages is deployed from this branch, so the commit this makes publishes by itself.
 # If the summary can't be read or the sentence isn't found, fill.mjs exits 1 before it writes,
 # and the job fails without a commit.
@@ -27,18 +28,20 @@ jobs:
         with:
           node-version: 22
       - name: Tests
-        run: node --test _tools/jetcalm-accuracy/test.mjs
+        run: node --test _tools/jetcalm-accuracy/test.mjs _tools/jetcalm-accuracy/scorecard.test.mjs
       - name: Fill the numbers
         run: node _tools/jetcalm-accuracy/fill.mjs
+      - name: Rewrite the scorecard page
+        run: node _tools/jetcalm-accuracy/scorecard.mjs
       - name: Commit if they changed
         run: |
-          git add jetcalm/turbulence-forecast/index.html jetcalm/es jetcalm/pt jetcalm/de jetcalm/fr jetcalm/it
+          git add jetcalm/turbulence-forecast/index.html jetcalm/es jetcalm/pt jetcalm/de jetcalm/fr jetcalm/it jetcalm/turbulence-forecast-accuracy
           if git diff --cached --quiet; then
             echo "The numbers already match. No commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -q -m "Jetcalm forecast page: accuracy numbers from today's verification summary"
+          git commit -q -m "Jetcalm forecast page and scorecard: accuracy numbers from today's verification summary"
           git pull -q --rebase origin "${GITHUB_REF_NAME}"
           git push -q origin "HEAD:${GITHUB_REF_NAME}"
