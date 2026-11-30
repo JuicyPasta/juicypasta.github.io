@@ -16,12 +16,21 @@ const PAGES = [
   ['pt-BR', 'pt/onde-aplicar-ozempic/index.html', 'Ozempic', 'semaglutida', 'ozempic-injection-sites/'],
   ['es', 'es/donde-aplicar-ozempic/index.html', 'Ozempic', 'semaglutida', 'ozempic-injection-sites/'],
 ];
-// German and French: one page for all three pens, in the same hreflang set as the generic English page.
+// German, French, Dutch and Italian: one page for all three pens, in the same hreflang set as the generic English page.
 // [lang, file, active ingredients as the page writes them, the other page of the pair].
 const MULTI = [
   ['de', 'de/wo-spritzt-man-mounjaro-wegovy-ozempic/index.html', ['Tirzepatid', 'Semaglutid'], 'fr/comment-injecter-mounjaro-wegovy-ozempic/'],
   ['fr', 'fr/comment-injecter-mounjaro-wegovy-ozempic/index.html', ['tirzépatide', 'sémaglutide'], 'de/wo-spritzt-man-mounjaro-wegovy-ozempic/'],
+  ['nl', 'nl/ozempic-injecteren-waar-en-hoe/index.html', ['tirzepatide', 'semaglutide'], 'it/dove-iniettare-mounjaro-ozempic-wegovy/'],
+  ['it', 'it/dove-iniettare-mounjaro-ozempic-wegovy/index.html', ['tirzepatide', 'semaglutide'], 'nl/ozempic-injecteren-waar-en-hoe/'],
 ];
+// What each of those pages must say: the app is coming soon (no store link), no affiliation, no single best site.
+const MUST_SAY = {
+  de: [/Bald im App Store für iPhone\./, /nicht mit Eli Lilly noch mit Novo Nordisk verbunden|weder mit Eli Lilly noch mit Novo Nordisk verbunden/, /Keine Packungsbeilage nennt eine einzelne beste Stelle/],
+  fr: [/Bientôt sur l'App Store pour iPhone\./, /n'est affiliée ni à Eli Lilly ni à Novo Nordisk/, /Aucune notice ne désigne un seul meilleur site/],
+  nl: [/Binnenkort in de App Store voor iPhone\./, /Rotinia is niet verbonden aan Eli Lilly of Novo Nordisk/, /Geen enkele bijsluiter noemt één beste plek/],
+  it: [/Presto sull'App Store per iPhone\./, /Rotinia non è affiliata né a Eli Lilly né a Novo Nordisk/, /Nessun foglio illustrativo indica un unico punto migliore/],
+};
 // English pages per medicine: same planner, strings in their own block.
 const DRUG_PAGES = ['zepbound', 'mounjaro', 'wegovy', 'ozempic'].map((d) => `${d}-injection-sites/index.html`);
 
@@ -120,11 +129,12 @@ for (const [lang, rel, generics, other] of MULTI) {
     }
     const visible = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
     for (const g of generics) assert.ok(visible.includes(g), `${rel} names ${g}`);
-    // One hreflang set: the generic English page, pt/es Mounjaro, de, fr; each lists the others.
+    // One hreflang set: the generic English page, pt/es Mounjaro, de, fr, nl, it; each lists the others.
     const self = SITE + rel.replace('index.html', '');
     assert.ok(html.includes(`<link rel="canonical" href="${self}">`), `${rel} canonical`);
     const set = [['en', 'glp-1-injection-sites/'], ['pt-BR', 'pt/onde-aplicar-mounjaro/'], ['es', 'es/donde-aplicar-mounjaro/'],
-      ['de', 'de/wo-spritzt-man-mounjaro-wegovy-ozempic/'], ['fr', 'fr/comment-injecter-mounjaro-wegovy-ozempic/']];
+      ['de', 'de/wo-spritzt-man-mounjaro-wegovy-ozempic/'], ['fr', 'fr/comment-injecter-mounjaro-wegovy-ozempic/'],
+      ['nl', 'nl/ozempic-injecteren-waar-en-hoe/'], ['it', 'it/dove-iniettare-mounjaro-ozempic-wegovy/']];
     for (const [l, path] of set) {
       assert.ok(html.includes(`<link rel="alternate" hreflang="${l}" href="${SITE}${path}">`), `${rel} lists ${l}`);
       assert.ok(readFileSync(rotinia + path + 'index.html', 'utf8').includes(`<link rel="alternate" hreflang="${lang}" href="${self}">`), `${path} lists ${rel}`);
@@ -144,9 +154,9 @@ for (const [lang, rel, generics, other] of MULTI) {
     assert.doesNotMatch(visible, /\d\s?mg\b/i, `${rel}: no doses`);
     assert.doesNotMatch(html, /\u2014/, `${rel}: no em dashes`);
     assert.doesNotMatch(html, /googletagmanager|google-analytics|gtag\(|apps\.apple\.com|play\.google\.com/);
-    assert.match(visible, lang === 'de' ? /Bald im App Store für iPhone\./ : /Bientôt sur l'App Store pour iPhone\./);
-    assert.match(visible, lang === 'de' ? /nicht mit Eli Lilly noch mit Novo Nordisk verbunden|weder mit Eli Lilly noch mit Novo Nordisk verbunden/ : /n'est affiliée ni à Eli Lilly ni à Novo Nordisk/);
-    assert.match(visible, lang === 'de' ? /Keine Packungsbeilage nennt eine einzelne beste Stelle/ : /Aucune notice ne désigne un seul meilleur site/);
+    for (const re of MUST_SAY[lang]) assert.match(visible, re);
+    // No dosing words beyond the leaflet's own (a dose is never stated, titrated or made up).
+    assert.doesNotMatch(visible, /titr|ophogen|aumentare la dose|verhoog|dosis verhogen|missed|vergeten|dimenticat/i, `${rel}: no titration or missed-dose advice`);
   });
 }
 

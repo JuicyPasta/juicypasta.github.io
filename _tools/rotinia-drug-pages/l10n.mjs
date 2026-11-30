@@ -1,4 +1,4 @@
-// The injection-sites diagram on the Portuguese, Spanish, German and French pages. Those pages are
+// The injection-sites diagram on the Portuguese, Spanish, German, French, Dutch and Italian pages. Those pages are
 // hand-written; this writes each one's injection-sites-diagram.svg (diagram.mjs, in the page's language)
 // and puts the <figure> and the JSON-LD image into its index.html. Rerunning replaces both.
 // Each diagram shades only the sites the label quoted on that page names, with the page's own words;
@@ -89,6 +89,32 @@ export const PAGES = [
     head: `Comment injecter Mounjaro, Wegovy ou Ozempic${N}: schéma des zones d'injection`,
     alt: `Comment injecter Mounjaro, Wegovy ou Ozempic${N}: schéma des zones d'injection. Silhouette de face et de dos avec le ventre, les cuisses et le haut des bras marqués${N}; pour Mounjaro et Wegovy, à 5 cm du nombril${N}; pour Mounjaro, l’arrière du haut du bras, injection faite par une autre personne${N}; pour Wegovy, le devant du haut du bras.`,
     rest: `, selon les notices européennes. Mounjaro${N}: «${N}Mounjaro doit être injecté sous la peau (injection sous-cutanée) du ventre (abdomen) à au moins 5 cm du nombril ou du haut de la jambe (cuisse) ou de l’arrière du haut du bras.${N}» et «${N}Une autre personne doit vous aider si vous optez pour des injections dans l’arrière du haut du bras.${N}» Wegovy${N}: «${N}Les meilleurs endroits pour réaliser l’injection sont le devant du haut du bras, la cuisse ou le ventre.${N}» Ses instructions ajoutent${N}: «${N}à une distance de 5 cm du nombril${N}». Ozempic${N}: «${N}Les meilleurs endroits pour réaliser vos injections sont le dessus de la cuisse, le ventre (abdomen) ou le haut du bras.${N}»`,
+  },
+  {
+    path: 'nl/ozempic-injecteren-waar-en-hoe/', lang: 'nl',
+    at: { before: '<table class="sum">' },
+    title: 'Injectieplaatsen', subtitle: 'Ozempic, Wegovy, Mounjaro (EU-bijsluiters)',
+    // Wegovy names the front of the upper arm, Mounjaro the back: both are shaded.
+    armFront: true,
+    abdomen: ['Buik', 'Wegovy, Mounjaro: 5 cm', 'van de navel'],
+    thigh: ['Bovenbeen (dij)'],
+    arm: ['Bovenarm', 'Wegovy: voorzijde', 'Mounjaro: achterkant,', 'iemand anders injecteert'],
+    head: 'Waar je Ozempic, Wegovy en Mounjaro injecteert: schema van de injectieplaatsen',
+    alt: 'Waar je Ozempic, Wegovy en Mounjaro injecteert: schema van de injectieplaatsen. Silhouet van voren en van achteren met buik, bovenbenen en bovenarmen gemarkeerd; bij Wegovy en Mounjaro 5 cm van de navel; bij Mounjaro de achterkant van de bovenarm, waar iemand anders injecteert; bij Wegovy de voorzijde van de bovenarm.',
+    rest: ', volgens de EU-bijsluiters. Ozempic: "De beste plaatsen om te injecteren zijn aan de voorzijde van uw dijen, de voorzijde van uw middel (buik) of uw bovenarm." Wegovy: "De beste plaatsen om de injectie te geven zijn de voorzijde van uw bovenarm, bovenbenen of buik." De gebruiksaanwijzing zegt erbij: "houd een afstand van 5 cm tot uw navel". Mounjaro: "Mounjaro wordt geïnjecteerd onder de huid (subcutane injectie) van uw buik – op minimaal 5 cm afstand van de navel – of onder de huid van uw bovenbeen (dij) of de achterkant van uw bovenarm." en "Iemand anders moet u helpen als u in de achterkant van uw bovenarm wilt injecteren."',
+  },
+  {
+    path: 'it/dove-iniettare-mounjaro-ozempic-wegovy/', lang: 'it',
+    at: { before: '<table class="sum">' },
+    title: 'Punti di iniezione', subtitle: 'Mounjaro, Ozempic, Wegovy (fogli illustrativi UE)',
+    // Wegovy names the front of the upper arm, Mounjaro the back: both are shaded.
+    armFront: true,
+    abdomen: ['Addome (pancia)', 'Mounjaro, Wegovy:', 'a 5 cm dall’ombelico'],
+    thigh: ['Coscia'],
+    arm: ['Braccio', 'Wegovy: davanti', 'Mounjaro: dietro,', 'la fa un’altra persona'],
+    head: 'Dove iniettare Mounjaro, Ozempic e Wegovy: schema dei punti di iniezione',
+    alt: "Dove iniettare Mounjaro, Ozempic e Wegovy: schema dei punti di iniezione. Sagoma del corpo di fronte e di schiena con addome, cosce e parte superiore delle braccia segnati; per Mounjaro e Wegovy a 5 cm dall'ombelico; per Mounjaro la parte posteriore del braccio, dove l'iniezione la fa un'altra persona; per Wegovy la parte anteriore del braccio.",
+    rest: ", secondo i fogli illustrativi europei. Mounjaro: «Mounjaro viene iniettato sotto la cute (iniezione sottocutanea) della zona della pancia (addome) ad almeno 5 cm dall’ombelico o della coscia o della parte posteriore (alta) del braccio.» e «Qualcun altro deve aiutarla se vuole fare l’iniezione nella parte posteriore (alta) del braccio.» Ozempic: «I punti migliori per praticare l’iniezione sono la parte anteriore delle cosce, l’addome (pancia) o la parte superiore del braccio.» Wegovy: «I punti migliori per praticare l’iniezione sono la parte anteriore della parte superiore del braccio, la parte superiore delle gambe o l’addome.» Le istruzioni per l'uso aggiungono: «mantenendo una distanza di 5 cm dall’ombelico».",
   },
 ];
 
