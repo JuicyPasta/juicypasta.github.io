@@ -25,6 +25,7 @@ const VERSIONS = [
   ['pt-BR', 'https://juicypasta.github.io/jetcalm/pt/medo-de-voar/', 'jetcalm/pt/medo-de-voar/index.html'],
   ['de', 'https://juicypasta.github.io/jetcalm/de/flugangst/', 'jetcalm/de/flugangst/index.html'],
   ['fr', URL_, 'jetcalm/fr/peur-de-l-avion/index.html'],
+  ['es', 'https://juicypasta.github.io/jetcalm/es/miedo-a-volar/', 'jetcalm/es/miedo-a-volar/index.html'],
 ];
 const visible = (h) => h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
 const ldBlocks = () => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);

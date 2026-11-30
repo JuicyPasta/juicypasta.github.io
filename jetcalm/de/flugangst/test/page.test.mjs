@@ -123,8 +123,8 @@ test('German page: lang, title in 60 characters leading with the search, descrip
 
 test('this page: hreflang en, it, pt-BR, de and x-default (English), and a link to each other language', () => {
   const alternates = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => [m[1], m[2]]);
-  assert.deepEqual(alternates, [['en', EN_URL], ['it', IT_URL], ['pt-BR', PT_URL], ['de', URL_], ['fr', 'https://juicypasta.github.io/jetcalm/fr/peur-de-l-avion/'], ['x-default', EN_URL]]);
-  assert.ok(html.includes('<p class="langs">Auch auf: <a href="../../turbulence-anxiety/" hreflang="en" lang="en">English</a> · <a href="../../it/paura-di-volare/" hreflang="it" lang="it">Italiano</a> · <a href="../../pt/medo-de-voar/" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="../../fr/peur-de-l-avion/" hreflang="fr" lang="fr">Français</a></p>'));
+  assert.deepEqual(alternates, [['en', EN_URL], ['it', IT_URL], ['pt-BR', PT_URL], ['de', URL_], ['fr', 'https://juicypasta.github.io/jetcalm/fr/peur-de-l-avion/'], ['es', 'https://juicypasta.github.io/jetcalm/es/miedo-a-volar/'], ['x-default', EN_URL]]);
+  assert.ok(html.includes('<p class="langs">Auch auf: <a href="../../turbulence-anxiety/" hreflang="en" lang="en">English</a> · <a href="../../it/paura-di-volare/" hreflang="it" lang="it">Italiano</a> · <a href="../../pt/medo-de-voar/" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="../../fr/peur-de-l-avion/" hreflang="fr" lang="fr">Français</a> · <a href="../../es/miedo-a-volar/" hreflang="es" lang="es">Español</a></p>'));
 });
 
 test('hreflang both ways: the English, Italian and Portuguese pages list all five and link to Deutsch', () => {
