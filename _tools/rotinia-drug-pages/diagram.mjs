@@ -22,6 +22,7 @@ function block(x, y, anchor, lines) {
 const VIEWS = {
   en: ['Front', 'Back'], 'pt-BR': ['Frente', 'Costas'], es: ['De frente', 'De espaldas'],
   de: ['Vorne', 'Hinten'], fr: ['Face', 'Dos'], nl: ['Voorkant', 'Achterkant'], it: ['Davanti', 'Dietro'],
+  tr: ['Ön', 'Arka'],
 };
 
 // spec: { title, subtitle, abdomen: [lines], thigh: [lines], arm: [lines], desc,

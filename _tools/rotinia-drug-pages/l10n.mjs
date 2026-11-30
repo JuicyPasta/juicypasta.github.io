@@ -1,4 +1,4 @@
-// The injection-sites diagram on the Portuguese, Spanish, German, French, Dutch and Italian pages. Those pages are
+// The injection-sites diagram on the Portuguese, Spanish, German, French, Dutch, Italian and Turkish pages. Those pages are
 // hand-written; this writes each one's injection-sites-diagram.svg (diagram.mjs, in the page's language)
 // and puts the <figure> and the JSON-LD image into its index.html. Rerunning replaces both.
 // Each diagram shades only the sites the label quoted on that page names, with the page's own words;
@@ -115,6 +115,19 @@ export const PAGES = [
     head: 'Dove iniettare Mounjaro, Ozempic e Wegovy: schema dei punti di iniezione',
     alt: "Dove iniettare Mounjaro, Ozempic e Wegovy: schema dei punti di iniezione. Sagoma del corpo di fronte e di schiena con addome, cosce e parte superiore delle braccia segnati; per Mounjaro e Wegovy a 5 cm dall'ombelico; per Mounjaro la parte posteriore del braccio, dove l'iniezione la fa un'altra persona; per Wegovy la parte anteriore del braccio.",
     rest: ", secondo i fogli illustrativi europei. Mounjaro: «Mounjaro viene iniettato sotto la cute (iniezione sottocutanea) della zona della pancia (addome) ad almeno 5 cm dall’ombelico o della coscia o della parte posteriore (alta) del braccio.» e «Qualcun altro deve aiutarla se vuole fare l’iniezione nella parte posteriore (alta) del braccio.» Ozempic: «I punti migliori per praticare l’iniezione sono la parte anteriore delle cosce, l’addome (pancia) o la parte superiore del braccio.» Wegovy: «I punti migliori per praticare l’iniezione sono la parte anteriore della parte superiore del braccio, la parte superiore delle gambe o l’addome.» Le istruzioni per l'uso aggiungono: «mantenendo una distanza di 5 cm dall’ombelico».",
+  },
+  {
+    path: 'tr/mounjaro-nasil-yapilir/', lang: 'tr',
+    at: { before: '<table class="sum">' },
+    title: 'Enjeksiyon yerleri', subtitle: 'Mounjaro, Ozempic, Wegovy (Türkiye KT)',
+    // Wegovy names the front of the upper arm, Mounjaro's pen instructions the back: both are shaded.
+    armFront: true,
+    abdomen: ['Karın', 'Mounjaro, Wegovy:', 'göbekten 5 cm uzakta'],
+    thigh: ['Uyluk'],
+    arm: ['Üst kol', 'Wegovy: ön kısmı', 'Mounjaro: arkası,', 'başka biri yapar'],
+    head: 'Mounjaro, Ozempic ve Wegovy nereye yapılır: enjeksiyon yerleri şeması',
+    alt: 'Mounjaro, Ozempic ve Wegovy nereye yapılır: enjeksiyon yerleri şeması. Önden ve arkadan bir vücut silueti; karın, uyluklar ve üst kollar işaretli; Mounjaro ve Wegovy için göbekten 5 cm uzakta; Mounjaro için kolun arkası, enjeksiyonu başka biri yapar; Wegovy için üst kolun ön kısmı.',
+    rest: ', Türkiye\'deki kullanma talimatlarına göre. Mounjaro: "MOUNJARO KWIKPEN, karın bölgesi (abdomen) veya göbek deliğinden en az 5 cm uzağa, üst bacakta (uyluk) veya üst kolunuzda deri altına enjekte edilerek (subkutan enjeksiyon) kullanılır." ve "Enjeksiyon kolunuzun arkasına yapılacaksa, bunu başka biri yapmalıdır." Ozempic: "Enjeksiyon yapılabilecek en iyi yerler, uyluklarınızın ön kısmı, belinizin önü (karın) veya üst kolunuzdur." Wegovy: "Enjeksiyon için en iyi yerler üst kolunuzun ön kısmı, uyluk bölgenizin ön kısmı veya karın bölgenizdir." Kullanım talimatları ekliyor: "göbek deliğinizden 5 cm mesafeyi koruyunuz".',
   },
 ];
 

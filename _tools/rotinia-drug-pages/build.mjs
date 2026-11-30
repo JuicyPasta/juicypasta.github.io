@@ -54,6 +54,7 @@ for (const d of DRUGS) {
     '<li><a href="../pt/onde-aplicar-ozempic/" hreflang="pt-BR" lang="pt-BR">Onde aplicar Ozempic</a> (português) · <a href="../es/donde-aplicar-ozempic/" hreflang="es" lang="es">Dónde aplicar Ozempic</a> (español)</li>',
     '<li><a href="../de/wo-spritzt-man-mounjaro-wegovy-ozempic/" hreflang="de" lang="de">Wo spritzt man Mounjaro, Wegovy, Ozempic?</a> (Deutsch) · <a href="../fr/comment-injecter-mounjaro-wegovy-ozempic/" hreflang="fr" lang="fr">Comment injecter Mounjaro, Wegovy ou Ozempic</a> (français)</li>',
     '<li><a href="../nl/ozempic-injecteren-waar-en-hoe/" hreflang="nl" lang="nl">Ozempic injecteren: waar en hoe</a> (Nederlands) · <a href="../it/dove-iniettare-mounjaro-ozempic-wegovy/" hreflang="it" lang="it">Dove iniettare Mounjaro (e Ozempic, Wegovy)</a> (italiano)</li>',
+    '<li><a href="../tr/mounjaro-nasil-yapilir/" hreflang="tr" lang="tr">Mounjaro nasıl yapılır, nereye yapılır?</a> (Türkçe)</li>',
   ].join('\n');
   // A page with translations lists them, itself and x-default; the others have no alternates.
   const alternates = d.alternates
@@ -147,6 +148,6 @@ ${d.sources.trim()}
 writeFileSync(root + 'glp-1-injection-sites/' + DIAGRAM, diagramSvg({ title: 'GLP-1 injection sites', desc: GENERIC_DIAGRAM.alt, ...GENERIC_DIAGRAM }));
 console.log('wrote glp-1-injection-sites/' + DIAGRAM);
 
-// The pt, es, de, fr, nl and it pages are hand-written; l10n.mjs adds their diagram and figure.
+// The pt, es, de, fr, nl, it and tr pages are hand-written; l10n.mjs adds their diagram and figure.
 const { buildLocalized } = await import(new URL('./l10n.mjs', import.meta.url));
 buildLocalized(root);

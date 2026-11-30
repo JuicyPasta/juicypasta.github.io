@@ -1,4 +1,4 @@
-// Every Portuguese, Spanish, German, French, Dutch and Italian page has its own injection-sites diagram, in its language,
+// Every Portuguese, Spanish, German, French, Dutch, Italian and Turkish page has its own injection-sites diagram, in its language,
 // shading only what the label quoted on that page says (built by _tools/rotinia-drug-pages/l10n.mjs).
 // Run: node --test rotinia/glp-1-injection-sites/test/
 import { test } from 'node:test';
@@ -15,13 +15,14 @@ const WORDS = {
   fr: /schéma des zones d'injection/,
   nl: /schema van de injectieplaatsen/,
   it: /schema dei punti di iniezione/,
+  tr: /enjeksiyon yerleri şeması/,
 };
-const LANG_OF_DIR = { pt: 'pt-BR', es: 'es', de: 'de', fr: 'fr', nl: 'nl', it: 'it' };
+const LANG_OF_DIR = { pt: 'pt-BR', es: 'es', de: 'de', fr: 'fr', nl: 'nl', it: 'it', tr: 'tr' };
 
 const pages = Object.keys(LANG_OF_DIR).flatMap((dir) =>
   readdirSync(rotinia + dir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => `${dir}/${e.name}/`));
 
-test('there are eight localized pages', () => assert.equal(pages.length, 8, pages.join(', ')));
+test('there are nine localized pages', () => assert.equal(pages.length, 9, pages.join(', ')));
 
 for (const path of pages) {
   const lang = LANG_OF_DIR[path.split('/')[0]];
@@ -68,7 +69,7 @@ for (const path of pages) {
     // The front of the upper arm is shaded only when a quoted label names it.
     const frontView = svg.split('<g transform')[1];
     assert.equal(/class="site"[^>]*rotate\(-7 124 58\)/.test(frontView),
-      /Vorderseite des Oberarms|devant du haut du bras|voorzijde van uw bovenarm|parte anteriore della parte superiore del braccio/.test(caption), 'front arm iff a label names it');
+      /Vorderseite des Oberarms|devant du haut du bras|voorzijde van uw bovenarm|parte anteriore della parte superiore del braccio|üst kolunuzun ön kısmı/.test(caption), 'front arm iff a label names it');
   });
 
   test(`${path}: JSON-LD parses and carries the image`, () => {
