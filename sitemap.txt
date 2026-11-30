@@ -44,6 +44,7 @@ https://juicypasta.github.io/latecup/nyc/
 https://juicypasta.github.io/latecup/nyc/arden-heights/
 https://juicypasta.github.io/latecup/nyc/astoria/
 https://juicypasta.github.io/latecup/nyc/auburndale/
+https://juicypasta.github.io/latecup/nyc/battery-park-city/
 https://juicypasta.github.io/latecup/nyc/bay-ridge/
 https://juicypasta.github.io/latecup/nyc/bayside/
 https://juicypasta.github.io/latecup/nyc/bedford-stuyvesant/
