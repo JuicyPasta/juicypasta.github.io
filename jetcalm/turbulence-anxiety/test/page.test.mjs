@@ -160,3 +160,13 @@ test('both sitemaps list it; /jetcalm/, the questions page and the FAQ writer li
   assert.ok(read('_tools/jetcalm-pages/faq.mjs').includes("'/jetcalm/turbulence-anxiety/'"));
   assert.ok(read('README.md').includes(URL_));
 });
+
+test('the Italian version (/jetcalm/it/paura-di-volare/): hreflang en, it and x-default, and an Italiano link', () => {
+  // The Italian page's own checks, and the same tags from its side: jetcalm/it/paura-di-volare/test/.
+  const it = 'https://juicypasta.github.io/jetcalm/it/paura-di-volare/';
+  assert.ok(html.includes(`<link rel="alternate" hreflang="en" href="${URL_}">`));
+  assert.ok(html.includes(`<link rel="alternate" hreflang="it" href="${it}">`));
+  assert.ok(html.includes(`<link rel="alternate" hreflang="x-default" href="${URL_}">`));
+  assert.ok(html.includes('<a href="../it/paura-di-volare/" hreflang="it" lang="it">Italiano</a>'));
+  assert.ok(read('jetcalm/it/paura-di-volare/index.html').includes(`<link rel="alternate" hreflang="en" href="${URL_}">`));
+});

@@ -10,8 +10,8 @@ import { PAGES } from './pages.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const ANCHOR = '<script type="application/json" id="forecast-strings">';
 
-// English question pages (no forecast script): the block goes at the end of <head>.
-export const QUESTION_PAGES = ['/jetcalm/is-turbulence-dangerous/', '/jetcalm/turbulence-anxiety/'];
+// Question pages (no forecast script; English and the Italian anxiety page): the block goes at the end of <head>.
+export const QUESTION_PAGES = ['/jetcalm/is-turbulence-dangerous/', '/jetcalm/turbulence-anxiety/', '/jetcalm/it/paura-di-volare/'];
 
 for (const [path, anchor] of [...PAGES.map((p) => [p.path, ANCHOR]), ...QUESTION_PAGES.map((p) => [p, '</head>'])]) {
   const file = join(ROOT, path, 'index.html');
