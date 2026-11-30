@@ -39,6 +39,8 @@ https://juicypasta.github.io/latecup/nyc/bayside/
 https://juicypasta.github.io/latecup/nyc/bedford-stuyvesant/
 https://juicypasta.github.io/latecup/nyc/bensonhurst/
 https://juicypasta.github.io/latecup/nyc/briarwood/
+https://juicypasta.github.io/latecup/nyc/brighton-beach/
+https://juicypasta.github.io/latecup/nyc/brooklyn-heights/
 https://juicypasta.github.io/latecup/nyc/bushwick/
 https://juicypasta.github.io/latecup/nyc/carroll-gardens/
 https://juicypasta.github.io/latecup/nyc/chelsea/
@@ -50,6 +52,7 @@ https://juicypasta.github.io/latecup/nyc/crown-heights/
 https://juicypasta.github.io/latecup/nyc/ditmars/
 https://juicypasta.github.io/latecup/nyc/ditmas-park/
 https://juicypasta.github.io/latecup/nyc/downtown-brooklyn/
+https://juicypasta.github.io/latecup/nyc/dumbo/
 https://juicypasta.github.io/latecup/nyc/dutch-kills/
 https://juicypasta.github.io/latecup/nyc/east-elmhurst/
 https://juicypasta.github.io/latecup/nyc/east-harlem/
@@ -87,6 +90,7 @@ https://juicypasta.github.io/latecup/nyc/manhattan-valley/
 https://juicypasta.github.io/latecup/nyc/mariners-harbor/
 https://juicypasta.github.io/latecup/nyc/midtown/
 https://juicypasta.github.io/latecup/nyc/midtown-east/
+https://juicypasta.github.io/latecup/nyc/midwood/
 https://juicypasta.github.io/latecup/nyc/morningside-heights/
 https://juicypasta.github.io/latecup/nyc/murray-hill/
 https://juicypasta.github.io/latecup/nyc/murray-hill-queens/
@@ -98,17 +102,21 @@ https://juicypasta.github.io/latecup/nyc/oakland-gardens/
 https://juicypasta.github.io/latecup/nyc/park-slope/
 https://juicypasta.github.io/latecup/nyc/prospect-heights/
 https://juicypasta.github.io/latecup/nyc/queens-village/
+https://juicypasta.github.io/latecup/nyc/rego-park/
 https://juicypasta.github.io/latecup/nyc/ridgewood/
 https://juicypasta.github.io/latecup/nyc/sheepshead-bay/
 https://juicypasta.github.io/latecup/nyc/soho/
 https://juicypasta.github.io/latecup/nyc/st-albans/
+https://juicypasta.github.io/latecup/nyc/stuyvesant-town/
 https://juicypasta.github.io/latecup/nyc/sunnyside/
 https://juicypasta.github.io/latecup/nyc/sunset-park/
 https://juicypasta.github.io/latecup/nyc/times-square/
+https://juicypasta.github.io/latecup/nyc/todt-hill/
 https://juicypasta.github.io/latecup/nyc/tribeca/
 https://juicypasta.github.io/latecup/nyc/upper-east-side/
 https://juicypasta.github.io/latecup/nyc/upper-west-side/
 https://juicypasta.github.io/latecup/nyc/washington-heights/
+https://juicypasta.github.io/latecup/nyc/west-brighton/
 https://juicypasta.github.io/latecup/nyc/west-village/
 https://juicypasta.github.io/latecup/nyc/westerleigh/
 https://juicypasta.github.io/latecup/nyc/williamsburg/
