@@ -14,6 +14,8 @@ const generic = readFileSync(root + 'glp-1-injection-sites/index.html', 'utf8');
 const planner = generic.match(/<section id="planner"[\s\S]*?\n<\/section>/)[0];
 const logTpl = generic.match(/<section id="log"[\s\S]*?\n<\/section>/)[0];
 const cta = generic.match(/<section class="app-cta card">[\s\S]*?\n<\/section>/)[0].replace('href="../"', 'href="../"');
+// Once the App Store button is in (_tools/app-live), each drug page keeps its own campaign token: ct=web-mounjaro, not web-glp1.
+const ctaFor = (d) => cta.replace('ct=web-glp1&', `ct=web-${d.slug.replace(/-injection-sites$/, '')}&`);
 
 const SITE = 'https://juicypasta.github.io/rotinia/';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -111,7 +113,7 @@ ${d.best.trim()}
 
 ${planner}
 
-${cta}
+${ctaFor(d)}
 
 ${d.body.trim().replace('<!--diagram-->', figure(d.diagram))}
 

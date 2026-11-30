@@ -27,3 +27,7 @@ Apps and free tools by Jackson Darrow.
 - [Prefetch](https://juicypasta.github.io/prefetch/): offline reader for Hacker News
 - [Shortlinks](https://juicypasta.github.io/shortlinks/): go/ links for Chrome
 - [DangoChains](https://dangochains.com/): Japanese word puzzle
+
+## Tools (not published)
+
+- [App live switch](_tools/app-live/): on the day Solei, Rotinia or Latecup goes on sale, `node _tools/app-live/switch.mjs <app> --write` turns every "coming soon" line on its pages into the App Store button.

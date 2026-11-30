@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { EN, fill, mergeStrings, missingKeys, requiredKeys } from '../i18n.js';
 import { SITE_IDS } from '../rotation.js';
 import { faqLd } from '../../../_tools/rotinia-faq/build.mjs';
+import { withoutOwnStoreLinks } from '../../../_tools/app-live/switch.mjs';
 
 const rotinia = fileURLToPath(new URL('../../', import.meta.url));
 // Translated pages: [lang, file, brand in the title, active ingredient, English page of the hreflang set].
@@ -25,13 +26,13 @@ const MULTI = [
   ['it', 'it/dove-iniettare-mounjaro-ozempic-wegovy/index.html', ['tirzepatide', 'semaglutide'], 'nl/ozempic-injecteren-waar-en-hoe/'],
   ['tr', 'tr/mounjaro-nasil-yapilir/index.html', ['tirzepatid', 'semaglutid'], 'it/dove-iniettare-mounjaro-ozempic-wegovy/'],
 ];
-// What each of those pages must say: the app is coming soon (no store link), no affiliation, no single best site.
+// What each of those pages must say: the app is coming soon, or the App Store button once it's on sale (_tools/app-live), no affiliation, no single best site.
 const MUST_SAY = {
-  de: [/Bald im App Store für iPhone\./, /nicht mit Eli Lilly noch mit Novo Nordisk verbunden|weder mit Eli Lilly noch mit Novo Nordisk verbunden/, /Keine Packungsbeilage nennt eine einzelne beste Stelle/],
-  fr: [/Bientôt sur l'App Store pour iPhone\./, /n'est affiliée ni à Eli Lilly ni à Novo Nordisk/, /Aucune notice ne désigne un seul meilleur site/],
-  nl: [/Binnenkort in de App Store voor iPhone\./, /Rotinia is niet verbonden aan Eli Lilly of Novo Nordisk/, /Geen enkele bijsluiter noemt één beste plek/],
-  it: [/Presto sull'App Store per iPhone\./, /Rotinia non è affiliata né a Eli Lilly né a Novo Nordisk/, /Nessun foglio illustrativo indica un unico punto migliore/],
-  tr: [/Yakında iPhone için App Store'da\./, /Rotinia'nın Eli Lilly ya da Novo Nordisk ile bir bağlantısı yoktur/, /Hiçbir kullanma talimatı tek bir en iyi yer söylemiyor/],
+  de: [/Bald im App Store für iPhone\.|Rotinia im App Store laden/, /nicht mit Eli Lilly noch mit Novo Nordisk verbunden|weder mit Eli Lilly noch mit Novo Nordisk verbunden/, /Keine Packungsbeilage nennt eine einzelne beste Stelle/],
+  fr: [/Bientôt sur l'App Store pour iPhone\.|Télécharger Rotinia sur l'App Store/, /n'est affiliée ni à Eli Lilly ni à Novo Nordisk/, /Aucune notice ne désigne un seul meilleur site/],
+  nl: [/Binnenkort in de App Store voor iPhone\.|Download Rotinia in de App Store/, /Rotinia is niet verbonden aan Eli Lilly of Novo Nordisk/, /Geen enkele bijsluiter noemt één beste plek/],
+  it: [/Presto sull'App Store per iPhone\.|Scarica Rotinia dall'App Store/, /Rotinia non è affiliata né a Eli Lilly né a Novo Nordisk/, /Nessun foglio illustrativo indica un unico punto migliore/],
+  tr: [/Yakında iPhone için App Store'da\.|Rotinia'yı App Store'dan indirin/, /Rotinia'nın Eli Lilly ya da Novo Nordisk ile bir bağlantısı yoktur/, /Hiçbir kullanma talimatı tek bir en iyi yer söylemiyor/],
 };
 // English pages per medicine: same planner, strings in their own block.
 const DRUG_PAGES = ['zepbound', 'mounjaro', 'wegovy', 'ozempic'].map((d) => `${d}-injection-sites/index.html`);
@@ -156,7 +157,7 @@ for (const [lang, rel, generics, other] of MULTI) {
     assert.ok(faq.mainEntity.every((q) => /Mounjaro|Wegovy|Ozempic/.test(q.name)), `${rel}: every question names a pen`);
     assert.doesNotMatch(visible, /\d\s?mg\b/i, `${rel}: no doses`);
     assert.doesNotMatch(html, /\u2014/, `${rel}: no em dashes`);
-    assert.doesNotMatch(html, /googletagmanager|google-analytics|gtag\(|apps\.apple\.com|play\.google\.com/);
+    assert.doesNotMatch(withoutOwnStoreLinks(html, 'rotinia'), /googletagmanager|google-analytics|gtag\(|apps\.apple\.com|play\.google\.com/);
     for (const re of MUST_SAY[lang]) assert.match(visible, re);
     // No dosing words beyond the leaflet's own (a dose is never stated, titrated or made up).
     assert.doesNotMatch(visible, /titr|ophogen|aumentare la dose|verhoog|dosis verhogen|missed|vergeten|dimenticat|doz(u|unuzu)? (artır|yükselt|çıkar)|unutursanız|unuttuysanız|atlanan doz|kaçırılan doz|kaçırdıysanız|kaçırırsanız|başlangıç dozu/i, `${rel}: no titration or missed-dose advice`);
@@ -193,7 +194,7 @@ for (const rel of DRUG_PAGES) {
     assert.doesNotMatch(html, /\b\d+(\.\d+)?\s?mg\b/i, `${rel}: no doses`);
     assert.match(html, /not affiliated with or endorsed by Eli Lilly or Novo Nordisk/);
     assert.match(html, /talk to your doctor or pharmacist/i);
-    assert.match(html, /Coming soon to the App Store for iPhone\./);
+    assert.match(html, /Coming soon to the App Store for iPhone\.|Download Rotinia on the App Store/);
     assert.doesNotMatch(html, /googletagmanager|google-analytics|gtag\(/);
     const sitemap = readFileSync(rotinia + '../sitemap.xml', 'utf8');
     assert.ok(sitemap.includes(`<loc>https://juicypasta.github.io/rotinia/${dir}</loc>`), `${rel} in sitemap`);

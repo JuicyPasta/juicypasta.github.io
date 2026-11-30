@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as U from '../uv.js';
 import { CITIES } from '../cities.js';
+import { withoutOwnStoreLinks } from '../../../_tools/app-live/switch.mjs';
 
 const PAGES = ['../../uv-index-today/index.html', '../../es/indice-uv-hoy/index.html', '../../pt/indice-uv-hoje/index.html'];
 const fixture = (name) => JSON.parse(readFileSync(new URL(`./met-${name}.json`, import.meta.url)));
@@ -245,7 +246,7 @@ test('the three UV pages name each other in hreflang, both ways, and the FAQ mar
   // Honest labels: the model is named as clear-sky, the national services as the authority.
   for (const s of ['clear-sky', 'Bureau of Meteorology', 'ARPANSA', 'MetService', 'NIWA', 'South African Weather Service', 'MET Norway']) assert.ok(en.includes(s), s);
   assert.ok(!/googletagmanager|google-analytics|gtag\(/.test(en), 'no analytics');
-  assert.ok(!/apps\.apple\.com|play\.google\.com/.test(en), 'no store link before approval');
+  assert.ok(!/apps\.apple\.com|play\.google\.com/.test(withoutOwnStoreLinks(en, 'solei')), 'no store link but Solei\'s own App Store button');
   const title = en.match(/<title>([^<]+)<\/title>/)[1];
   const desc = en.match(/<meta name="description" content="([^"]+)">/)[1];
   assert.match(title, /^UV index today/);

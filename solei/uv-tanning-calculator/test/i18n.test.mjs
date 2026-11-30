@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs';
 import * as S from '../sun.js';
 import { STRINGS, stringsFor, fill } from '../strings.js';
 import { build, faqLd, faqOf, LANGS } from '../../../_tools/solei-pages/burn-table.mjs';
+import { withoutOwnStoreLinks } from '../../../_tools/app-live/switch.mjs';
 
 const whole = (uv, skin) => Math.floor(S.safeTime(uv, skin, 0).minutes + 1e-9);
 const plain = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -26,7 +27,7 @@ const L10N = {
     who: 'baixo (0 a 2), moderado (3 a 5), alto (6 e 7), muito alto (8 a 10) e extremo (11 ou mais)',
     banned: /bronzeado(s)? (é |são )?segur|segur[oa] para (se )?bronzear|bronzear(-se)? com seguran|bronzear(-se)? de forma segura|bronzeamento segur|bronzear sem risco|bronzeado saud[aá]vel/i,
     uvPage: '../indice-uv-hoje/',
-    cta: '<strong>Em breve na App Store e no Google Play.</strong>',
+    cta: /<strong>Em breve na App Store e no Google Play\.<\/strong>|Baixar o Solei na App Store<\/a> <span class="store-note">iPhone e iPad\. O Android chega em breve ao Google Play\./,
   },
 };
 
@@ -90,8 +91,9 @@ for (const lang of Object.keys(L10N)) {
     for (const s of Object.values(T).flatMap((v) => (typeof v === 'object' ? Object.values(v) : [v]))) {
       assert.ok(!l.banned.test(String(s)), `strings.js: ${s}`);
     }
-    assert.ok(!/apps\.apple\.com|play\.google\.com/.test(html), 'no store links before approval');
-    assert.ok(html.includes(l.cta));
+    // Coming soon, or (after _tools/app-live/switch.mjs) Solei's own App Store button and nothing else.
+    assert.ok(!/apps\.apple\.com|play\.google\.com/.test(withoutOwnStoreLinks(html, 'solei')), 'no other store links');
+    assert.match(html, l.cta);
   });
 
   test(`${lang}: title, description, hreflang both ways, links`, () => {

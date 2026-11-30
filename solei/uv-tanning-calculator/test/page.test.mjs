@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as S from '../sun.js';
 import { build, faqLd, faqOf } from '../../../_tools/solei-pages/burn-table.mjs';
+import { withoutOwnStoreLinks } from '../../../_tools/app-live/switch.mjs';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const whole = (uv, skin) => Math.floor(S.safeTime(uv, skin, 0).minutes + 1e-9);
@@ -104,9 +105,9 @@ test('title, description and honesty', () => {
   assert.ok(desc.length <= 155, desc);
   assert.match(title, /UV Index for Tanning/i);
   assert.match(title, /calculator/i);
-  // No "best tanning UV", no safe tan, no store link before approval.
+  // No "best tanning UV", no safe tan, no store link but Solei's own App Store button (_tools/app-live, after approval).
   assert.ok(!/safe tan|tan safely|tan faster|best uv (index )?(for tanning )?is \d/i.test(html.replace(/<[^>]+>/g, ' ')));
   assert.ok(html.includes('No UV level makes a tan safe'));
-  assert.ok(!/apps\.apple\.com|play\.google\.com/.test(html));
-  assert.ok(html.includes('<strong>Coming soon to the App Store and Google Play.</strong>'));
+  assert.ok(!/apps\.apple\.com|play\.google\.com/.test(withoutOwnStoreLinks(html, 'solei')));
+  assert.match(html, /<strong>Coming soon to the App Store and Google Play\.<\/strong>|Download Solei on the App Store<\/a> <span class="store-note">iPhone and iPad\. Android is coming to Google Play\./);
 });
