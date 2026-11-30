@@ -1,4 +1,4 @@
-// The translated forecast pages (es, pt, de, fr; _tools/jetcalm-pages/pages.mjs): every word the
+// The translated forecast pages (es, pt, de, fr, it; _tools/jetcalm-pages/pages.mjs): every word the
 // script writes comes from the page, in that language, with the English placeholders; hreflang both
 // ways; FAQ markup equals the visible FAQ; no banned words; the App Store button; both sitemaps.
 // Run: node --test jetcalm/turbulence-forecast/test/*.test.mjs
@@ -17,7 +17,7 @@ const placeholders = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort(
 const visible = (h) => h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
 const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 // Keys whose English value is also right in that language.
-const SAME = { es: ['durMin', 'durH', 'durHm', 'tick', 'share'], pt: ['durMin', 'durH', 'durHm', 'tick', 'share'], fr: ['durMin', 'durH', 'durHm', 'tick'], de: ['tick'] };
+const SAME = { es: ['durMin', 'durH', 'durHm', 'tick', 'share'], pt: ['durMin', 'durH', 'durHm', 'tick', 'share'], fr: ['durMin', 'durH', 'durHm', 'tick'], de: ['tick'], it: ['durMin', 'durH', 'durHm', 'tick', 'share'] };
 // flight.leg ("{from} → {to}") reads the same everywhere.
 const SAME_FLIGHT = ['leg'];
 
@@ -70,7 +70,7 @@ test('no word that claims safety, accuracy or a guarantee', () => {
   }
 });
 
-test('hreflang: each page lists all five and x-default (English), both ways; canonical is itself', () => {
+test('hreflang: each page lists all six and x-default (English), both ways; canonical is itself', () => {
   const all = [ENGLISH, ...PAGES];
   for (const page of all) {
     const h = html(page);

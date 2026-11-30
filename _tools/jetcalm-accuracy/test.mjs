@@ -51,7 +51,7 @@ test('every translated page has its sentence twice, and gets the numbers in its 
     const html = readFileSync(join(ROOT, p.path, 'index.html'), 'utf8');
     assert.ok(LOCALIZED[p.lang], p.lang);
     const out = fillLocalized(html, p.lang, localizedNumbers(big, p.locale));
-    const reports = { es: '12.345', pt: '12.345', de: '12.345', fr: '12 345' }[p.lang];
+    const reports = { es: '12.345', pt: '12.345', de: '12.345', fr: '12 345', it: '12.345' }[p.lang];
     assert.equal(out.split(` ${reports} `).length - 1, 2, `${p.lang}: ${reports}`);
     assert.equal(out.split('36').length - 1 >= 2, true, p.lang);
     const strip = (s) => s.replace(/\d[\d., ]*%?/g, '#');
@@ -62,9 +62,11 @@ test('every translated page has its sentence twice, and gets the numbers in its 
   }
 });
 
-test('Spanish writes four-digit counts without a separator, as es-ES does', () => {
+test('Spanish and Italian write four-digit counts without a separator, as es-ES and it-IT do', () => {
   assert.equal(localizedNumbers(summary, 'es-ES').reports, '9285');
   assert.equal(localizedNumbers(summary, 'fr-FR').reports, '9 285');
+  assert.equal(localizedNumbers(summary, 'it-IT').reports, '9285');
+  assert.equal(localizedNumbers({ ...summary, all: { ...summary.all, n: 11359 } }, 'it-IT').reports, '11.359');
   assert.equal(localizedNumbers(summary, 'de-DE').agree, '53');
 });
 

@@ -1,6 +1,7 @@
 // Fills the Jetcalm forecast page's accuracy answer from jetcalm-data's daily verification summary,
 // so the numbers on the page are never older than a day (they were typed by hand on 2026-11-26).
-// Since 2026-11-29 it fills the translated copies too (es, pt, de, fr: _tools/jetcalm-pages/pages.mjs).
+// Since 2026-11-29 it fills the translated copies too (es, pt, de, fr, and it since 2026-11-30:
+// _tools/jetcalm-pages/pages.mjs). Italian says "in N casi su 100": no article to agree with the number.
 //
 //   node _tools/jetcalm-accuracy/fill.mjs                 # fetch latest.json from GitHub, rewrite the page
 //   node _tools/jetcalm-accuracy/fill.mjs --summary f.json # use a local summary (tests)
@@ -57,6 +58,7 @@ export const LOCALIZED = {
   pt: "Desde {since} esta previsão foi comparada com {reports} relatos de pilotos, quase todos sobre os Estados Unidos: o nível esperado bateu com o que o piloto relatou em {agree}% das vezes, e o relato ficou dentro da faixa que a página mostra (de “esperado” a “pode chegar a”) em {inRange}% das vezes. Dos relatos de turbulência moderada ou pior, a previsão mostrou moderada ou mais em {modExpected}% das vezes no nível esperado e em {modCouldReach}% no “pode chegar a”. Onde ela mais erra é nos relatos de ar tranquilo: a previsão disse calmo em só {calm}% deles",
   de: "Seit dem {since} wurde diese Vorhersage mit {reports} Pilotenmeldungen verglichen, die meisten über den USA: Die erwartete Stufe stimmte in {agree} % der Fälle mit der Meldung des Piloten überein, und die Meldung lag in {inRange} % der Fälle in der Spanne, die die Seite zeigt (von „erwartet“ bis „möglich bis“). Bei Meldungen von mäßigen oder stärkeren Turbulenzen zeigte die Vorhersage in {modExpected} % der Fälle mäßig oder mehr bei „erwartet“ und in {modCouldReach} % bei „möglich bis“. Am schwächsten ist sie bei ruhiger Luft: Bei nur {calm} % dieser Meldungen sagte sie ruhig",
   fr: "Depuis le {since}, cette prévision a été comparée à {reports} signalements de pilotes, surtout au-dessus des États-Unis : le niveau prévu correspondait à ce que le pilote a signalé dans {agree} % des cas, et le signalement tombait dans la fourchette affichée par la page (de « prévu » à « maximum possible ») dans {inRange} % des cas. Pour les signalements de turbulences modérées ou plus fortes, la prévision indiquait modérée ou plus dans {modExpected} % des cas au niveau prévu et dans {modCouldReach} % au maximum possible. C’est avec l’air calme qu’elle est la plus faible : elle n’a dit calme que pour {calm} % de ces signalements",
+  it: "Dal {since} questa previsione è stata confrontata con {reports} segnalazioni di piloti, quasi tutte sopra gli Stati Uniti: il livello previsto corrispondeva a quello segnalato dal pilota in {agree} casi su 100, e la segnalazione rientrava nell’intervallo mostrato dalla pagina (da «prevista» a «può arrivare a») in {inRange} casi su 100. Per le segnalazioni di turbolenza moderata o più forte, la previsione indicava moderata o più in {modExpected} casi su 100 con il livello previsto e in {modCouldReach} casi su 100 con «può arrivare a». Il punto più debole è l’aria calma: per le segnalazioni senza turbolenza la previsione diceva calma solo in {calm} casi su 100",
 };
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
