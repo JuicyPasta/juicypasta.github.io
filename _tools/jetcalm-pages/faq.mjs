@@ -11,7 +11,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const ANCHOR = '<script type="application/json" id="forecast-strings">';
 
 // Question pages (no forecast script; English and the Italian anxiety page): the block goes at the end of <head>.
-export const QUESTION_PAGES = ['/jetcalm/is-turbulence-dangerous/', '/jetcalm/turbulence-anxiety/', '/jetcalm/it/paura-di-volare/', '/jetcalm/pt/medo-de-voar/', '/jetcalm/de/flugangst/'];
+export const QUESTION_PAGES = ['/jetcalm/is-turbulence-dangerous/', '/jetcalm/turbulence-anxiety/', '/jetcalm/it/paura-di-volare/', '/jetcalm/pt/medo-de-voar/', '/jetcalm/de/flugangst/', '/jetcalm/fr/peur-de-l-avion/'];
 
 for (const [path, anchor] of [...PAGES.map((p) => [p.path, ANCHOR]), ...QUESTION_PAGES.map((p) => [p, '</head>'])]) {
   const file = join(ROOT, path, 'index.html');

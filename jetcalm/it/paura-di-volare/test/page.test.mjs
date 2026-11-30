@@ -111,7 +111,7 @@ test('hreflang en, it and x-default (English) on both anxiety pages, and a langu
     assert.ok(page.includes(`<link rel="alternate" hreflang="en" href="${EN_URL}">`));
     assert.ok(page.includes(`<link rel="alternate" hreflang="it" href="${URL_}">`));
     assert.ok(page.includes(`<link rel="alternate" hreflang="x-default" href="${EN_URL}">`));
-    assert.equal(page.match(/<link rel="alternate" hreflang=/g).length, 5);
+    assert.equal(page.match(/<link rel="alternate" hreflang=/g).length, 6);
   }
   assert.ok(html.includes('<p class="langs">Anche in: <a href="../../turbulence-anxiety/" hreflang="en" lang="en">English</a>'));
   assert.ok(english.includes('<p class="langs">Also in: <a href="../it/paura-di-volare/" hreflang="it" lang="it">Italiano</a>'));
