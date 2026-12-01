@@ -37,6 +37,7 @@ footer.page{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);co
 .tag.warn{border-color:var(--soon);color:var(--soon)}
 .tag.star{color:var(--ink)}
 .places td:last-child .tag{margin:0 6px 5px 0;white-space:normal;line-height:1.25}
+.cities .group th{color:var(--ink);font-size:16px;padding-top:22px}
 .hoods{columns:2;column-gap:28px;padding:0;list-style:none}
 .hoods li{break-inside:avoid;padding:5px 0;border-bottom:1px solid var(--line)}
 .hoods .n{color:var(--muted);font-size:15px;float:right;font-variant-numeric:tabular-nums}

@@ -385,6 +385,31 @@ t('the coverage line, from the manifest', () => {
   assert.equal(A.announced(dfw, false), false); assert.equal(A.announced({ ...dfw, indie_confirmed: 56 }, false), true); assert.equal(A.announced({ ...dfw, indie_confirmed: 55 }, false), false);
   assert.equal(A.announced(NYC, true), true); assert.equal(A.announced(NYC, false), false);
 });
+t('the metros the site names: in at half confirmed, out only under 45 %, New York always', () => {
+  const metro = (id, indie, confirmed) => area(id, 'Town ' + id, 'America/Chicago', [35, -90], [-91, 34, -89, 36], { indie, indie_confirmed: confirmed });
+  const ny = { ...NYC, indie: 320, indie_confirmed: 135 }; // 42 %: under the line, and named all the same
+  // with no record of the last run, the plain rule: at the line is in, one confirmation short is out
+  assert.deepEqual(A.named([ny, metro('sd', 66, 33), metro('dc', 70, 34), metro('den', 65, 32)], null), ['nyc', 'sd']);
+  // named last time: kept while it is at 45 % or more, so one café more or less does not flip it
+  assert.deepEqual(A.named([ny, metro('sd', 67, 33)], ['nyc', 'sd']), ['nyc', 'sd'], '49 %');
+  assert.deepEqual(A.named([ny, metro('sd', 70, 32)], ['nyc', 'sd']), ['nyc', 'sd'], '46 %');
+  assert.deepEqual(A.named([ny, metro('sd', 200, 90)], ['nyc', 'sd']), ['nyc', 'sd'], '45 % exactly stays');
+  assert.deepEqual(A.named([ny, metro('sd', 200, 89)], ['nyc', 'sd']), ['nyc'], '44.5 % goes');
+  assert.deepEqual(A.named([ny, metro('sd', 70, 31)], ['sd']), ['nyc'], '44 % goes');
+  // the keep rule only keeps: at 49 % and not named last time, a metro waits for half
+  assert.deepEqual(A.named([ny, metro('dc', 70, 34)], ['nyc']), ['nyc']);
+  assert.deepEqual(A.named([ny, metro('dc', 70, 35)], ['nyc']), ['nyc', 'dc']);
+  // New York, the launch city (the first area), at any count, with no numbers at all, and without a record
+  assert.deepEqual(A.named([{ ...ny, indie_confirmed: 0 }, metro('sd', 66, 33)], null), ['nyc', 'sd']); assert.deepEqual(A.named([NYC], null), ['nyc']);
+  // no metro named: under the line, no numbers, or no late independents at all (0 of 0 is not half)
+  assert.deepEqual(A.named([ny, metro('a', 10, 4), metro('b', 0, 0), area('c', 'Town c', 'America/Chicago', [35, -90], [-91, 34, -89, 36])], null), ['nyc']);
+  assert.deepEqual(A.named([ny, metro('b', 0, 0)], ['b']), ['nyc'], 'not even when it was named before');
+  // a record that cannot be read is no record: the plain rule
+  for (const bad of [undefined, 'sd', { sd: true }, [1, null, { id: 'sd' }]]) assert.deepEqual(A.named([ny, metro('sd', 67, 33)], bad), ['nyc'], JSON.stringify(bad));
+  // a metro the record names and the manifest no longer lists is simply not there; the order is the one given
+  assert.deepEqual(A.named([ny, metro('z', 10, 9), metro('a', 10, 5)], ['gone', 'z']), ['nyc', 'z', 'a']);
+  assert.deepEqual(A.named([ny, metro('constructor', 70, 32)], []), ['nyc'], 'an id that is a word of the language is just an id');
+});
 t('a 1.0 manifest and a 1.1 manifest', () => {
   assert.equal(A.v11([NYC]), false, 'one area and none of the new fields: the page stays as it was');
   assert.equal(A.v11([{ ...NYC, indie: 334, indie_confirmed: 123 }]), true);
@@ -658,23 +683,32 @@ t('a sentence that only some manifests add to a paragraph has one place to go, a
   }
   // nothing inside a paragraph that is always shown is switched on or off: only whole paragraphs, list items and headings are (an element inside one changes how its letters are drawn)
   for (const tag of html.match(/<[a-z0-9]+[^>]* data-if="[^"]*"[^>]*>/g)) assert.match(tag, /^<(p|li|h3) /, tag);
-  for (const tag of html.match(/<[a-z0-9]+[^>]* data-fill="[^"]*"[^>]*>/g)) {
+  for (const tag of html.match(/<[a-z0-9]+[^>]* data-(?:fill|built)="[^"]*"[^>]*>/g)) {
     const before = html.slice(0, html.indexOf(tag)), open = before.slice(Math.max(before.lastIndexOf('<p'), before.lastIndexOf('<li'), before.lastIndexOf('<h3')));
     assert.match(open, /^<(p|li|h3) data-if="many" hidden>/, `${tag} is filled in only inside text that one area never shows`);
   }
+});
+t('the map page has one place for the sentence that names the metros, and the page builder alone fills it', () => {
+  const html = readFileSync(join(SITE_DIR, 'index.html'), 'utf8'), slots = html.match(/<span data-built="named">[\s\S]*?<\/span>/g) || [];
+  assert.equal(slots.length, 1, 'one <span data-built="named">');
+  assert.doesNotMatch(slots[0].slice('<span data-built="named">'.length), /<span/, 'nothing inside it that could end it early');
+  assert.doesNotMatch(html, /data-fill="announced"/, 'the script no longer names metros by the plain rule');
+  assert.doesNotMatch(readFileSync(join(SITE_DIR, 'map.js'), 'utf8'), /data-fill=announced|A\.announced\(/);
 });
 
 // ---------- build.mjs follows the manifest: one area, or a page for each ----------
 const HOURS = [[[480, 1380]], [[480, 1380]], [[480, 1380]], [[480, 1380]], [[480, 1500]], [[480, 1500]], [[540, 1320]]];
 const sha = (text) => createHash('sha256').update(text).digest('hex');
-const fakeFeed = (dir, { areas = [], breakSha = [], drop = [] } = {}) => { // New York with 11 neighborhoods of 20, plus the areas asked for
+// cover: { <area id>: [indie, indie_confirmed] }, the manifest's numbers for an area (New York's too); updated: the feed's time
+const fakeFeed = (dir, { areas = [], breakSha = [], drop = [], cover = {}, updated = '2026-12-06T09:00:00Z' } = {}) => { // New York with 11 neighborhoods of 20, plus the areas asked for
   mk(dir, { recursive: true });
   const man = { format: 1, generated: '2026-12-06T10:00:00Z', cities: [] };
-  const put = (a, places, votes) => {
+  const put = (a0, places, votes) => {
+    const a = cover[a0.id] ? { ...a0, indie: cover[a0.id][0], indie_confirmed: cover[a0.id][1] } : a0;
     const text = JSON.stringify({ format: 1, city: a.id, generated: man.generated, places });
     if (!drop.includes(a.id)) writeFileSync(join(dir, a.places), text);
     writeFileSync(join(dir, a.votes), JSON.stringify({ format: 1, city: a.id, generated: man.generated, votes: votes || {} }));
-    man.cities.push({ ...a, sha256: breakSha.includes(a.id) ? '0'.repeat(64) : sha(text), count: places.length, updated: '2026-12-06T09:00:00Z' });
+    man.cities.push({ ...a, sha256: breakSha.includes(a.id) ? '0'.repeat(64) : sha(text), count: places.length, updated });
   };
   const ny = [];
   for (let h = 0; h < 11; h++) for (let i = 0; i < 20; i++) ny.push({ id: `n${1000 + h * 20 + i}`, name: `NY Cafe ${h}-${i}`, lat: 40.7 + h / 100, lon: -73.99 + i / 1000, addr: `${i + 1} Test St`, hood: `Hood ${h}`, boro: 'Manhattan',
@@ -707,7 +741,7 @@ t('more areas: a page for each, the coverage line at the top, the same source la
   const out = join(scratch, 'many'), feed = fakeFeed(join(scratch, 'feed-many'), { areas: [['chicago', 30], ['la', 25], ['tiny', 5], ['broken', 30], ['gone', 30], ['lib', 30]], breakSha: ['broken'], drop: ['gone'] });
   const r = build(feed, out);
   assert.equal(r.status, 0, r.stderr);
-  assert.deepEqual(ls(join(out, 'latecup')), ['chicago', 'cities', 'la', 'nyc'], 'an area whose file is small, missing or does not match its checksum gets no page, and stops nothing');
+  assert.deepEqual(ls(join(out, 'latecup')), ['announced.json', 'chicago', 'cities', 'la', 'nyc'], 'an area whose file is small, missing or does not match its checksum gets no page, and stops nothing');
   assert.match(r.stderr, /tiny: only 5 places/); assert.match(r.stderr, /broken: broken\.json does not match the manifest's sha256/); assert.match(r.stderr, /gone: could not read gone\.json/); assert.match(r.stderr, /lib: latecup\/lib\/ is taken/);
   const chi = page(out, 'chicago');
   assert.match(chi, /<title>Coffee shops open late in Chicago \| Latecup<\/title>/); assert.match(chi, /<h1>Coffee shops open late in Chicago<\/h1>/);
@@ -732,7 +766,10 @@ t('more areas: a page for each, the coverage line at the top, the same source la
   assert.match(la, /<strong>Los Angeles \+ Orange County · 10 late independents · 2 confirmed<\/strong><br>The hours of 2 of the 10 independent shops here are confirmed \(marked ✓\): 2 from the shop's own site or page\. The other 8 come from OpenStreetMap/);
   assert.match(la, /put the right hours in\. That puts the place on the list we check against the shop's own page\./);
   const cities = page(out, 'cities');
-  assert.match(cities, /<tr><td><a href="\.\.\/nyc\/">New York City<\/a><\/td><td>220<\/td><td>110<\/td><td>220<\/td><\/tr>\n<tr><td><a href="\.\.\/chicago\/">Chicago<\/a><\/td><td>10<\/td><td>3<\/td><td>30<\/td><\/tr>/);
+  assert.match(cities, /<tr class="group"><th colspan="4" scope="rowgroup">Where Latecup started<\/th><\/tr>\n<tr><td><a href="\.\.\/nyc\/">New York City<\/a><\/td><td>220<\/td><td>110<\/td><td>220<\/td><\/tr>\n<\/tbody>/);
+  assert.match(cities, /<tr class="group"><th colspan="4" scope="rowgroup">Under half confirmed so far<\/th><\/tr>\n<tr><td><a href="\.\.\/chicago\/">Chicago<\/a><\/td><td>10<\/td><td>3<\/td><td>30<\/td><\/tr>/);
+  assert.doesNotMatch(cities, /About half or more confirmed<\/th>/, 'no group for the metros at half while none is');
+  assert.match(r.stdout, /; named: nyc\n$/); assert.deepEqual(JSON.parse(readFileSync(join(out, 'latecup', 'announced.json'), 'utf8')).named, [{ id: 'nyc', name: 'New York City' }]);
   const hub = page(out, 'nyc');
   assert.match(hub, /<div class="card note"><strong>New York City · 220 late independents · 110 confirmed<\/strong><\/div>/); assert.match(hub, /<a href="\.\.\/cities\/">/);
   const map = readFileSync(join(out, 'sitemap.xml'), 'utf8');
@@ -752,13 +789,83 @@ t('more areas: a page for each, the coverage line at the top, the same source la
   assert.equal(r3.status, 0); assert.match(r3.stderr, /la: 21 places, under half of the 50 its page was built from; its page is left as it is/); assert.match(page(out, 'la'), /places: 50 -->/);
   // a manifest that suddenly lists one area is refused whole; with --force the city pages go, and New York's stay
   const r4 = build(join(scratch, 'feed-one'), out);
-  assert.equal(r4.status, 3); assert.match(r4.stderr, /the manifest lists 0 other areas, under half of the 2 that have pages/); assert.deepEqual(ls(join(out, 'latecup')), ['chicago', 'cities', 'la', 'nyc']);
+  assert.equal(r4.status, 3); assert.match(r4.stderr, /the manifest lists 0 other areas, under half of the 2 that have pages/); assert.deepEqual(ls(join(out, 'latecup')), ['announced.json', 'chicago', 'cities', 'la', 'nyc']);
   const r5 = build(join(scratch, 'feed-one'), out, '--force');
-  assert.equal(r5.status, 0, r5.stderr); assert.deepEqual(ls(join(out, 'latecup')), ['nyc']); assert.doesNotMatch(readFileSync(join(out, 'sitemap.xml'), 'utf8'), /cities|chicago/);
+  assert.equal(r5.status, 0, r5.stderr); assert.deepEqual(ls(join(out, 'latecup')), ['nyc'], 'and the record of named metros goes with them'); assert.doesNotMatch(readFileSync(join(out, 'sitemap.xml'), 'utf8'), /cities|chicago/);
   assert.equal(page(out, 'nyc'), page(join(scratch, 'one'), 'nyc'), 'and New York\'s hub is again what a one-area feed builds');
   // no area publishes visitors' hours: the list of cities does not mention them
   const out2 = join(scratch, 'quiet'), r6 = build(fakeFeed(join(scratch, 'feed-quiet'), { areas: [['la', 25]] }), out2);
   assert.equal(r6.status, 0, r6.stderr); assert.doesNotMatch(page(out2, 'cities') + page(out2, 'la') + page(out2, 'nyc'), /visitors of the app|Hours from \d+ visitors|sent by visitors/);
+});
+t('the metros the site names, run after run: in at half, kept down to 45 %, New York always, and a build with no record or a broken one', () => {
+  const out = join(scratch, 'named'), mapPage = join(out, 'latecup', 'index.html'), record = join(out, 'latecup', 'announced.json');
+  mk(join(out, 'latecup'), { recursive: true });
+  writeFileSync(mapPage, readFileSync(join(SITE_DIR, 'index.html'), 'utf8').replace(/(<span data-built="named">)[\s\S]*?(<\/span>)/, '$1$2')); // the map page as written by hand
+  let k = 0;
+  const run = (cover, updated, ...flags) => build(fakeFeed(join(scratch, `feed-named-${++k}`), { areas: [['chicago', 30], ['denver', 30], ['la', 30]], cover, updated }), out, ...flags);
+  const said = () => /<span data-built="named">([\s\S]*?)<\/span>/.exec(readFileSync(mapPage, 'utf8'))[1];
+  const kept = () => JSON.parse(readFileSync(record, 'utf8')).named;
+  const groups = () => [...page(out, 'cities').matchAll(/<tbody>\n<tr class="group"><th colspan="4" scope="rowgroup">([^<]+)<\/th><\/tr>\n([\s\S]*?)\n<\/tbody>/g)]
+    .map((m) => [m[1], [...m[2].matchAll(/<a href="\.\.\/([a-z]+)\/">/g)].map((x) => x[1])]);
+  const mapDate = () => /<loc>https:\/\/latecup\.app\/<\/loc><lastmod>([0-9-]+)<\/lastmod>/.exec(readFileSync(join(out, 'sitemap.xml'), 'utf8'))[1];
+  const SAYS = "about half or more of the independent shops have confirmed hours, which means we read them on each shop's own site or page.";
+
+  // no record yet: the plain rule. Chicago, 33 of 66, is at the line; Denver, 32 of 65, one confirmation short. New York, 10 of 220, is named anyway.
+  let r = run({ nyc: [220, 10], chicago: [66, 33], denver: [65, 32], la: [10, 2] });
+  assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /; named: nyc, chicago\n$/);
+  assert.deepEqual(kept(), [{ id: 'nyc', name: 'New York City' }, { id: 'chicago', name: 'Chicago', since: '2026-12-06' }]);
+  assert.deepEqual(groups(), [['Where Latecup started', ['nyc']], ['About half or more confirmed', ['chicago']], ['Under half confirmed so far', ['la', 'denver']]]);
+  assert.match(page(out, 'cities'), /<tr><td><a href="\.\.\/nyc\/">New York City<\/a><\/td><td>220<\/td><td>10<\/td><td>220<\/td><\/tr>/, 'New York keeps its own numbers');
+  assert.equal(said(), ` In <a href="chicago/">Chicago</a> ${SAYS}`);
+  assert.equal(mapDate(), '2026-12-06', 'the map page\'s text changed, and the sitemap says so');
+  const html = readFileSync(mapPage, 'utf8'), byHand = readFileSync(join(SITE_DIR, 'index.html'), 'utf8'), headOf = (h) => h.slice(0, h.indexOf('</head>'));
+  assert.match(html, /hours the longest\.<span data-built="named"> In <a href="chicago\/">Chicago<\/a> about half or more[^<]*site or page\.<\/span> In the other cities most independent shops/, 'one sentence between the two it was written for');
+  assert.equal(headOf(html), headOf(byHand), 'the title, the description and the rest of the head stay as written');
+  assert.equal(html.replace(/(<span data-built="named">)[\s\S]*?(<\/span>)/, '$1$2'), byHand.replace(/(<span data-built="named">)[\s\S]*?(<\/span>)/, '$1$2'), 'and so does the rest of the page');
+
+  // the next run: Chicago slips to 32 of 70 (46 %) and stays; Denver climbs to 33 of 68 (49 %) but was never named, so it waits for half
+  r = run({ nyc: [220, 10], chicago: [70, 32], denver: [68, 33], la: [10, 2] }, '2026-12-07T09:00:00Z');
+  assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /; named: nyc, chicago\n$/);
+  assert.equal(kept()[1].since, '2026-12-06', 'named since the first feed that named it'); assert.equal(said(), ` In <a href="chicago/">Chicago</a> ${SAYS}`);
+  assert.equal(mapDate(), '2026-12-06', 'the sentence did not change: neither does the date');
+  // Chicago 31 of 70 (44 %) is under 45 %: out. Denver 34 of 68 (50 %): in. Los Angeles, 9 of 10: in.
+  r = run({ nyc: [220, 10], chicago: [70, 31], denver: [68, 34], la: [10, 9] }, '2026-12-08T09:00:00Z');
+  assert.equal(r.status, 0, r.stderr); assert.deepEqual(kept().map((e) => e.id), ['nyc', 'la', 'denver']); assert.equal(kept()[1].since, '2026-12-08');
+  assert.deepEqual(groups(), [['Where Latecup started', ['nyc']], ['About half or more confirmed', ['la', 'denver']], ['Under half confirmed so far', ['chicago']]]);
+  assert.equal(said(), ` In <a href="la/">Los Angeles + Orange County</a> and <a href="denver/">Town denver</a> ${SAYS}`);
+  assert.equal(mapDate(), '2026-12-08');
+  for (const text of [said(), page(out, 'cities')]) { assert.doesNotMatch(words(text), BANNED); assert.doesNotMatch(words(text), /—|!/); }
+  // three names: commas, then "and"
+  r = run({ nyc: [220, 10], chicago: [66, 33], denver: [68, 34], la: [10, 9] }, '2026-12-08T09:00:00Z');
+  assert.match(said(), /^ In <a href="chicago\/">Chicago<\/a>, <a href="la\/">Los Angeles \+ Orange County<\/a> and <a href="denver\/">Town denver<\/a> about half/);
+
+  // no record: the plain rule, and the build goes on. Denver at 32 of 68 (47 %) would have stayed; without the record it is not named.
+  rmSync(record);
+  r = run({ nyc: [220, 10], chicago: [66, 33], denver: [68, 32], la: [10, 9] }, '2026-12-09T09:00:00Z');
+  assert.equal(r.status, 0, r.stderr); assert.deepEqual(kept().map((e) => e.id), ['nyc', 'chicago', 'la']); assert.equal(kept()[1].since, '2026-12-09', 'a record started again starts its days again');
+  // a record that cannot be read: the same. It is said once in the log, and written again in full.
+  for (const broken of ['{"named": [', '{"named": "chicago"}', '']) {
+    writeFileSync(record, broken);
+    r = run({ nyc: [220, 10], chicago: [70, 32], denver: [68, 34], la: [10, 9] }, '2026-12-10T09:00:00Z');
+    assert.equal(r.status, 0, `${broken}: ${r.stderr}`); assert.match(r.stderr, /latecup\/announced\.json cannot be read \([^)]+\): the plain rule names the metros this time/);
+    assert.deepEqual(kept().map((e) => e.id), ['nyc', 'la', 'denver'], 'Chicago at 46 % would have stayed, but nothing says it was named');
+  }
+  // no metro named: New York alone, no group for the others at half, no sentence
+  r = run({ nyc: [220, 10], chicago: [70, 30], denver: [68, 30], la: [10, 4] }, '2026-12-11T09:00:00Z');
+  assert.equal(r.status, 0, r.stderr); assert.deepEqual(kept(), [{ id: 'nyc', name: 'New York City' }]); assert.equal(said(), '');
+  assert.deepEqual(groups(), [['Where Latecup started', ['nyc']], ['Under half confirmed so far', ['chicago', 'la', 'denver']]]);
+  assert.match(readFileSync(mapPage, 'utf8'), /hours the longest\.<span data-built="named"><\/span> In the other cities/);
+
+  // a feed of one area is refused and changes nothing; with --force there is nothing left to name, so the record goes and the sentence is empty
+  r = run({ nyc: [220, 10], chicago: [66, 33], denver: [68, 34], la: [10, 9] }, '2026-12-12T09:00:00Z');
+  const one = fakeFeed(join(scratch, 'feed-named-one'));
+  r = build(one, out); assert.equal(r.status, 3); assert.deepEqual(kept().map((e) => e.id), ['nyc', 'chicago', 'la', 'denver']); assert.notEqual(said(), '');
+  r = build(one, out, '--force'); assert.equal(r.status, 0, r.stderr);
+  assert.deepEqual(ls(join(out, 'latecup')), ['index.html', 'nyc']); assert.equal(said(), '');
+  // a map page without its place for the sentence: said in the log, the page left as it is, nothing stops
+  writeFileSync(mapPage, '<!doctype html><p>No place here.</p>');
+  r = run({ nyc: [220, 10], chicago: [66, 33] }, '2026-12-12T09:00:00Z', '--force');
+  assert.equal(r.status, 0, r.stderr); assert.match(r.stderr, /latecup\/index\.html has 0 places for the sentence that names the metros/); assert.equal(readFileSync(mapPage, 'utf8'), '<!doctype html><p>No place here.</p>');
 });
 t('the sitemap lines written at the old address are replaced by the same pages at latecup.app, and the rest stay', () => {
   const out = join(scratch, 'moved'), OLD = 'https://juicypasta.github.io/latecup/';

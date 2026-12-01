@@ -7,6 +7,8 @@
      nearest. Outside all of them: the nearest area by center.
    - The coverage line, one per area, from the manifest's optional `indie` and
      `indie_confirmed`: "Dallas-Fort Worth · 112 late independents · 9 confirmed".
+   - The metros the site names (named): New York always; another in at half confirmed, out
+     under 45 %. The page builder keeps what was named last time in latecup/announced.json.
    - A manifest is "1.1" when it lists more than one area or carries one of the 1.1 fields
      (`indie`, `help`, `visitors`). With a 1.0 manifest the web map is the page it was before areas.
    - Publishing visitors' hours is off unless an area says `"visitors": true`. Without it no
@@ -65,10 +67,27 @@
     var rest = a.indie.toLocaleString('en-US') + (a.indie === 1 ? ' late independent' : ' late independents') + ' · ' + a.indie_confirmed.toLocaleString('en-US') + ' confirmed';
     return { indie: a.indie, confirmed: a.indie_confirmed, rest: rest, text: a.name + ' · ' + rest };
   }
-  /* Named on the front page and in posts only once at least half of its late independents are confirmed. The launch city is exempt. */
+  /* The plain rule alone, for one area: at least half of its late independents confirmed; the launch city is exempt.
+     The pages use named() below. This stays for a copy of map.js cached from before 2026-12-01, which still calls it. */
   function announced(a, isFirst) {
     var c = coverage(a);
     return !!isFirst || (!!c && c.confirmed * 2 >= c.indie);
+  }
+  /* The metros the site names (decision A: SPEC.md → Areas → Announced). The first area, the launch city (New York),
+     always. Another once at least half of its late independents are confirmed (indie_confirmed × 2 ≥ indie), and from
+     then on until that falls under 45 % (indie_confirmed × 20 < indie × 9), so that one café more or less, or a few
+     places that a new map pull adds, does not flip it. `before`: the ids named last time; null (or anything that is
+     not a list) when that record is missing or unreadable, and then the plain rule alone decides. An area without the
+     numbers, or with no late independents at all, is not named. Returns the ids, in the order given. */
+  function named(areas, before) {
+    var was = Object.create(null);
+    if (Array.isArray(before)) before.forEach(function (id) { if (typeof id === 'string') was[id] = true; });
+    return areas.filter(function (a, i) {
+      if (i === 0) return true;
+      var c = coverage(a);
+      if (!c || c.indie === 0) return false;
+      return c.confirmed * 2 >= c.indie || (was[a.id] === true && c.confirmed * 20 >= c.indie * 9);
+    }).map(function (a) { return a.id; });
   }
   /* The help file of an area ({ file, count }), or null. */
   function help(a) {
@@ -98,6 +117,6 @@
   /* The street address, with the city outside New York (New York's places say it with `boro`). */
   function address(p) { return p.addr ? p.addr + (p.city && !p.boro ? ', ' + p.city : '') : (p.city || ''); }
   var api = { usable: usable, list: list, contains: contains, miles: miles, nearest: nearest, at: at, touching: touching, focus: focus,
-    coverage: coverage, announced: announced, help: help, visitors: visitors, v11: v11, latestFirst: latestFirst, clockName: clockName, prose: prose, locality: locality, address: address };
+    coverage: coverage, announced: announced, named: named, help: help, visitors: visitors, v11: v11, latestFirst: latestFirst, clockName: clockName, prose: prose, locality: locality, address: address };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.LatecupAreas = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

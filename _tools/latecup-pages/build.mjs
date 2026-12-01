@@ -4,8 +4,19 @@
 //   latecup/<area id>/index.html             one page for each other area the manifest lists
 //                                            ("Coffee shops open late in Chicago"), with its
 //                                            coverage line at the top
-//   latecup/cities/index.html                the list of those pages, once there is more than one area
-// and rewrites the Latecup lines of sitemap.xml. Only facts that don't depend on tonight:
+//   latecup/cities/index.html                the list of those pages, once there is more than one area,
+//                                            the metros the site names first (see below)
+//   latecup/announced.json                   which metros are named, and since when: the record the
+//                                            next run reads back (a small file, rewritten only when it changes)
+// and rewrites the Latecup lines of sitemap.xml, and one sentence of the map page (latecup/index.html,
+// the <span data-built="named"> in its "about" text) that names those metros with a link to each.
+//
+// Named (SPEC.md → Areas → Announced, decision A): New York, the launch city, always; another metro once
+// at least half of its late independents are confirmed (indie_confirmed × 2 ≥ indie), and from then on
+// until that falls under 45 %, so that one café more or less does not flip it (latecup/areas.js → named).
+// Without the record, or with one it cannot read, the plain rule decides and the build goes on.
+//
+// Only facts that don't depend on tonight:
 // usual closing time per night, where the hours come from. A neighborhood gets a page
 // when it has 3 or more places in the feed (the feed holds only places that close at
 // 8 PM or later on at least one night).
@@ -399,12 +410,51 @@ ${foot('../')}`;
 }
 for (const id of onDisk) if (!cityPages.some((a) => a.id === id)) rmSync(join(ROOT, 'latecup', id), { recursive: true }); // an area the manifest no longer lists
 
+// ---------- the metros the site names: New York, and each one at half confirmed until it falls under 45 % ----------
+// The numbers are the ones the list of cities prints for each (the manifest's; its places file's while the manifest
+// has none). What the last run named is read back from latecup/announced.json; this script alone writes that file.
+const RECORD = join(ROOT, 'latecup', 'announced.json');
+const RULE = 'New York City is always named. Another metro is named once at least half of its late independents are confirmed, and stays named until that falls under 45%. Written by _tools/latecup-pages/build.mjs, which reads it back on its next run.';
+const record = (() => { // { ids, since } as the last run wrote them; null when there is no record or it cannot be read
+  if (!existsSync(RECORD)) return null;
+  try {
+    const r = JSON.parse(readFileSync(RECORD, 'utf8'));
+    if (!r || !Array.isArray(r.named)) throw new Error('it has no list of named metros');
+    const ok = r.named.filter((e) => e && typeof e.id === 'string');
+    return { ids: ok.map((e) => e.id), since: Object.fromEntries(ok.filter((e) => typeof e.since === 'string' && /^\d{4}-\d\d-\d\d$/.test(e.since)).map((e) => [e.id, e.since])) };
+  } catch (e) { console.warn(`latecup/announced.json cannot be read (${e.message}): the plain rule names the metros this time, and the file is written again`); return null; }
+})();
+const numbers = (c) => (c ? { indie: c.indie, indie_confirmed: c.confirmed } : { indie: undefined, indie_confirmed: undefined });
+const named = many ? A.named([{ ...city, id: 'nyc' }, ...cityList.map((a) => ({ ...a, ...numbers(pageOf[a.id].cover) }))], record && record.ids) : ['nyc'];
+const isNamed = new Set(named), namedOthers = cityList.filter((a) => isNamed.has(a.id));
+if (many) {
+  const since = (id) => (record && record.ids.includes(id) && record.since[id]) || updated; // the day of the feed that first named it
+  const entries = named.map((id) => (id === 'nyc' ? { id, name: 'New York City' } : { id, name: pageOf[id].name, since: since(id) }));
+  const text = `{\n  "rule": ${JSON.stringify(RULE)},\n  "named": [\n${entries.map((e) => '    ' + JSON.stringify(e)).join(',\n')}\n  ]\n}\n`;
+  if (!existsSync(RECORD) || readFileSync(RECORD, 'utf8') !== text) writeFileSync(RECORD, text);
+} else if (existsSync(RECORD)) rmSync(RECORD); // one area: no metro to name, and nothing to keep
+
+// The map page's sentence: replaced inside its <span data-built="named">, which sits in text that only a feed of many
+// areas shows. Empty when no metro but New York is named. The rest of the page is hand-written and left as it is.
+let mapChanged = false;
+{
+  const file = join(ROOT, 'latecup', 'index.html'), SLOT = /(<span data-built="named">)([\s\S]*?)(<\/span>)/g;
+  const say = namedOthers.length ? ` In ${list(namedOthers.map((a) => `<a href="${a.id}/">${esc(a.name)}</a>`))} about half or more of the independent shops have confirmed hours, which means we read them on each shop's own site or page.` : '';
+  if (!existsSync(file)) { if (many) console.warn('there is no latecup/index.html here: the sentence that names the metros on the map page was not written'); }
+  else {
+    const html = readFileSync(file, 'utf8'), slots = (html.match(SLOT) || []).length;
+    if (slots !== 1) console.warn(`latecup/index.html has ${slots} places for the sentence that names the metros (<span data-built="named">), not 1: the map page is left as it is`);
+    else { const next = html.replace(SLOT, (_, open, was, close) => open + say + close); if (next !== html) { writeFileSync(file, next); mapChanged = true; } }
+  }
+}
+
 // ---------- the list of cities, once there is more than one ----------
 {
   const dir = join(ROOT, 'latecup', 'cities'), file = join(dir, 'index.html');
   if (!many) { if (existsSync(file) && readFileSync(file, 'utf8').includes(MARK)) rmSync(dir, { recursive: true }); }
   else {
-    const rows = [{ id: 'nyc', name: 'New York City' }, ...cityList];
+    const row = (o) => { const x = pageOf[o.id]; return `<tr><td><a href="../${o.id}/">${esc(o.name)}</a></td><td>${x.cover ? num(x.cover.indie) : ''}</td><td>${x.cover ? num(x.cover.confirmed) : ''}</td><td>${x.n ? num(x.n) : ''}</td></tr>`; };
+    const group = (heading, os) => (os.length ? `<tbody>\n<tr class="group"><th colspan="4" scope="rowgroup">${heading}</th></tr>\n${os.map(row).join('\n')}\n</tbody>\n` : '');
     const title = 'Coffee shops open late, city by city | Latecup';
     const desc = `Where Latecup lists late-night coffee shops: New York City and ${cityList.length} more US metro ${cityList.length === 1 ? 'area' : 'areas'}, with how many independent shops are listed in each and how many have confirmed hours.`;
     const html = `${head(title, desc, 'cities/', [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -415,14 +465,13 @@ for (const id of onDisk) if (!cityPages.some((a) => a.id === id)) rmSync(join(RO
 <div><h1>Coffee shops open late, city by city</h1><p>New York City and ${cityList.length} more US metro ${cityList.length === 1 ? 'area' : 'areas'}</p></div>
 </header>
 
-<p>Latecup started in New York City, and that is where most of the confirming has been done. The map also lists late coffee shops, tea houses and dessert cafés in the metro areas below. For each one the table says how many independent shops are listed and how many of them have confirmed hours. Where few are confirmed, the hours come from OpenStreetMap: take them as a first guess and check with the shop before a late trip. Chain stores are listed with hours from the chains' own store locators.</p>
+<p>Latecup started in New York City, where we have been confirming hours the longest. The map also lists late coffee shops, tea houses and dessert cafés in the metro areas below. For each one the table says how many independent shops are listed and how many of them have confirmed hours. Where few are confirmed, the hours come from OpenStreetMap: take them as a first guess and check with the shop before a late trip. Chain stores are listed with hours from the chains' own store locators.</p>
 <p><a class="btn" href="../">Open the map</a></p>
 
 <table class="cities">
-<tr><th>City</th><th>Late independents</th><th>Confirmed</th><th>All late places</th></tr>
-${rows.map((o) => { const x = pageOf[o.id]; return `<tr><td><a href="../${o.id}/">${esc(o.name)}</a></td><td>${x.cover ? num(x.cover.indie) : ''}</td><td>${x.cover ? num(x.cover.confirmed) : ''}</td><td>${x.n ? num(x.n) : ''}</td></tr>`; }).join('\n')}
-</table>
-<p class="small muted">A late place closes at 8 PM or later on at least one night, and "all late places" counts chain stores too. Confirmed means we read the hours on the shop's own site or page or on its chain's store locator${[city, ...cityPages].some(A.visitors) ? ', or, in the cities where we show those, that visitors of the app sent the same hours' : ''}. Want another city, or yours checked first? <a href="../#help">Ask on the map page</a>.</p>
+<thead><tr><th>City</th><th>Late independents</th><th>Confirmed</th><th>All late places</th></tr></thead>
+${group('Where Latecup started', [{ id: 'nyc', name: 'New York City' }])}${group('About half or more confirmed', namedOthers)}${group('Under half confirmed so far', cityList.filter((a) => !isNamed.has(a.id)))}</table>
+<p class="small muted">A late place closes at 8 PM or later on at least one night, and "all late places" counts chain stores too. Confirmed means we read the hours on the shop's own site or page or on its chain's store locator${[city, ...cityPages].some(A.visitors) ? ', or, in the cities where we show those, that visitors of the app sent the same hours' : ''}. A city joins "About half or more confirmed" once half of its late independents are confirmed. It stays there unless that share falls under 45%, since the number of shops moves a little with each map update. Want another city, or yours checked first? <a href="../#help">Ask on the map page</a>.</p>
 ${foot('../')}`;
     mkdirSync(dir, { recursive: true });
     writeFileSync(file, html);
@@ -439,11 +488,11 @@ ${foot('../')}`;
   const end = rest.findIndex((l) => l.includes('</urlset>'));
   const built = Object.fromEntries(metros.map((m) => [`${m.area.id}/`, m.updated])); // a page built now carries its area's date; one left as it was keeps the date it had
   const urls = ['', 'privacy.html', 'nyc/', ...hoods.map((h) => `nyc/${h.slug}/`), ...(many ? ['cities/', ...cityList.map((a) => `${a.id}/`)] : [])]
-    .map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${u.startsWith('nyc/') || u === 'cities/' ? updated : built[u] || was(u) || today}</lastmod></url>`);
+    .map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${u.startsWith('nyc/') || u === 'cities/' || (u === '' && mapChanged) ? updated : built[u] || was(u) || today}</lastmod></url>`);
   rest.splice(end, 0, ...urls);
   writeFileSync(file, rest.join('\n'));
   // The same URLs as a plain-text sitemap (Search Console showed "Couldn't fetch" for sitemap.xml from 2026-11-23 while the file was valid).
   writeFileSync(join(ROOT, 'sitemap.txt'), rest.map((l) => (/<loc>([^<]+)<\/loc>/.exec(l) || [])[1]).filter(Boolean).join('\n') + '\n');
   console.log(`${hoods.length} neighborhood pages + index from ${places.length} places (feed updated ${updated}); sitemap has ${urls.length} Latecup URLs`
-    + (many ? `; ${metros.length} city ${metros.length === 1 ? 'page' : 'pages'} built${kept.length ? `, ${kept.length} left as they were` : ''}, and the list of cities` : ''));
+    + (many ? `; ${metros.length} city ${metros.length === 1 ? 'page' : 'pages'} built${kept.length ? `, ${kept.length} left as they were` : ''}, and the list of cities; named: ${named.join(', ')}` : ''));
 }

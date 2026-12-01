@@ -939,7 +939,7 @@
     if (S.v11 && $('cityfine')) $('cityfine').textContent = 'Sends the city name you type and this page\'s version ("' + app() + '"), nothing else.';
     if (S.v11) { $('indie').setAttribute('aria-label', 'Independent shops only'); $('confirmed').setAttribute('aria-label', 'Confirmed hours only'); } // a name that does not depend on how a reader works out a label
     if (!S.multi) return;
-    var others = S.areas.slice(1), named = others.filter(function (a) { return A.announced(a, false); }).map(function (a) { return a.name; });
+    var others = S.areas.slice(1); // the metros named in the page's own text are written into it by the page builder (<span data-built="named">), not here
     /* What the page says of itself to a search engine or a link preview stops saying New York alone. The title follows the area (renderArea). */
     var where = 'New York City and ' + others.length + ' more US metro ' + (others.length === 1 ? 'area' : 'areas'), set = function (sel, text) { var el = document.querySelector(sel); if (el) el.setAttribute('content', text); };
     set('meta[name="description"]', 'A free map of coffee shops, tea houses and dessert cafés that are open late, in ' + where + '. Pick 8 PM, 10 PM, midnight or all night and see the closing time on each pin, with where the hours come from.');
@@ -949,9 +949,6 @@
     try { var about = JSON.parse(ld.textContent); about.description = 'A map of coffee shops that are open late in ' + where + ', with the closing time on each pin.'; ld.textContent = JSON.stringify(about); } catch (e) { /* left as it is */ }
     Array.prototype.forEach.call(document.querySelectorAll('[data-fill=others]'), function (el) { el.textContent = String(others.length); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-fill=hoods]'), function (el) { el.innerHTML = '<a href="nyc/">' + esc(el.textContent) + '</a>'; }); // New York's neighborhood pages
-    Array.prototype.forEach.call(document.querySelectorAll('[data-fill=announced]'), function (el) { // a city is named in the page's own text once half its independents are confirmed
-      el.textContent = named.length ? ' At least half are confirmed so far in ' + (named.length < 2 ? named[0] : named.slice(0, -1).join(', ') + ' and ' + named[named.length - 1]) + '.' : '';
-    });
     fetch(HERE + 'cities/', { method: 'HEAD' }).then(function (r) { // the list of city pages, once it has been built
       var nav = document.querySelector('.bar nav a[href="nyc/"]');
       if (r.ok && nav) { nav.setAttribute('href', 'cities/'); nav.textContent = 'Cities'; }
