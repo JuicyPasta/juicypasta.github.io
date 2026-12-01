@@ -3,8 +3,9 @@
 // the reference client, parse() / lookup() in jetcalm_data/flights.py, step by
 // step; the app does the same and uses the same words. No DOM in here.
 
-// Same origin as the page on GitHub Pages.
-export const BASE = '/jetcalm-data/flights/v1/';
+// The feed's own address, in full: the page is also served at jetcalm.app, where a path
+// alone would ask the wrong host. The feed stays where it is (it sends Access-Control-Allow-Origin: *).
+export const BASE = 'https://juicypasta.github.io/jetcalm-data/flights/v1/';
 
 const IATA_INPUT = /^([A-Z][A-Z0-9]|[0-9][A-Z])(\d{1,4})[A-Z]?$/;
 const ICAO_INPUT = /^([A-Z]{3})(\d{1,4})[A-Z]?$/;
