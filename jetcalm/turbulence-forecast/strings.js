@@ -77,7 +77,7 @@ export const EN = {
   pastBody: 'The free forecast covers flights from now to 48 hours ahead.',
   opensTitle: 'Your forecast opens on {when}',
   opensBody: 'The free forecast reaches 48 hours ahead, so it opens for this flight on {when} your time. Come back then.',
-  opensPro: 'An early outlook for flights 2 to 5 days ahead is part of Jetcalm Pro in the app, coming soon to the App Store and Google Play.',
+  opensPro: 'An early outlook for flights 2 to 5 days ahead is part of Jetcalm Pro, in the app for iPhone and iPad.',
   offlineTitle: "Can't reach the forecast",
   offlineBody: 'Check your connection and try again.',
   timeHint: 'Local time at {place} ({iata}), as on your ticket.',
