@@ -41,9 +41,11 @@ for (const [local, english] of Object.entries(T.places)) if (!LOCAL_NAME.has(fol
 async function loadAirports() {
   const res = await fetch(new URL('airports.json', import.meta.url));
   const json = await res.json();
-  airports = json.a.map(([iata, name, city, country, lat, lon, tz, size]) => {
+  // also: other names the search finds an airport by and never shows, joined with "|": the
+  // municipality its city replaced ("Spata-Artemida" for Athens), an island ("Aruba" for Oranjestad).
+  airports = json.a.map(([iata, name, city, country, lat, lon, tz, size, also]) => {
     const a = { iata, name, city, country, lat, lon, tz, size, place: LOCAL_NAME.get(fold(city)) ?? (city || name) };
-    a.key = { iata: iata.toLowerCase(), city: fold(city), name: fold(name) };
+    a.key = { iata: iata.toLowerCase(), city: fold(city), name: fold(name), also: (also ?? '').split('|').filter(Boolean).map(fold) };
     byIata.set(iata, a);
     return a;
   });
@@ -59,11 +61,11 @@ function search(query) {
     let score = null;
     if (k.iata === q) score = 0;
     else if (q.length <= 3 && k.iata.startsWith(q)) score = 2;
-    else if (k.city.startsWith(q)) score = 1;
+    else if (k.city.startsWith(q) || k.also.some((o) => o.startsWith(q))) score = 1;
     else if (english.some((en) => k.city.startsWith(en) || k.name.startsWith(en))) score = 1;
     else if (k.name.startsWith(q)) score = 3;
-    else if (k.city.includes(` ${q}`) || k.name.includes(` ${q}`)) score = 4;
-    else if (q.length >= 3 && (k.name.includes(q) || k.city.includes(q))) score = 5;
+    else if (k.city.includes(` ${q}`) || k.name.includes(` ${q}`) || k.also.some((o) => o.includes(` ${q}`))) score = 4;
+    else if (q.length >= 3 && (k.name.includes(q) || k.city.includes(q) || k.also.some((o) => o.includes(q)))) score = 5;
     if (score !== null) scored.push([score, a]);
   }
   scored.sort((x, y) => x[0] - y[0] || x[1].size - y[1].size || x[1].place.localeCompare(y[1].place));
