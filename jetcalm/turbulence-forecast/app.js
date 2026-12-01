@@ -498,7 +498,8 @@ function setError(msg) {
   e.hidden = !msg;
 }
 
-async function run(from, to, push = true) {
+// push: write the forecast's address; reveal: scroll to the result (a search, or a link that opens a forecast).
+async function run(from, to, push = true, reveal = push) {
   const origin = from.value;
   const destination = to.value;
   if (!origin || !destination) return setError(T.errAirports);
@@ -527,7 +528,7 @@ async function run(from, to, push = true) {
     } else {
       renderForecast(r);
     }
-    if (push) result().scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (reveal) result().scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (e) {
     console.error(e);
     show(el('div', { class: 'card note' }, el('h2', { class: 'msg-title' }, T.offlineTitle), el('p', {}, T.offlineBody)));
@@ -560,7 +561,8 @@ async function main() {
   if (link.date) $('date').value = link.date;
   if (link.time) $('time').value = link.time;
   await flight.restore(link.flight, from.value, to.value);
-  if (from.value && to.value && link.open) run(from, to, false);
+  // A link to a forecast (one shared from the app, or the page's own address) lands on the forecast, not on the form above it.
+  if (from.value && to.value && link.open) run(from, to, false, true);
   getManifest().catch(() => {});
   document.body.dataset.ready = '1';
 }
