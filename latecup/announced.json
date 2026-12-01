@@ -4,6 +4,8 @@
     {"id":"nyc","name":"New York City"},
     {"id":"austin","name":"Austin","since":"2026-11-30"},
     {"id":"phoenix","name":"Phoenix","since":"2026-11-30"},
+    {"id":"pittsburgh","name":"Pittsburgh","since":"2026-11-30"},
+    {"id":"raleigh","name":"Raleigh-Durham","since":"2026-11-30"},
     {"id":"sandiego","name":"San Diego","since":"2026-11-30"}
   ]
 }
