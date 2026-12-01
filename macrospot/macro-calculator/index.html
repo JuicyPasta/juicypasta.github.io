@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macro Calculator for Weight Loss, Cutting and IIFYM | Macrospot</title>
+<meta name="description" content="Free macro calculator: daily calories, protein, carbs and fat for weight loss, cutting, maintenance or gaining, with the working shown. No sign-up, no ads.">
+<link rel="canonical" href="https://juicypasta.github.io/macrospot/macro-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Macrospot">
+<meta property="og:title" content="Macro calculator for weight loss, cutting and IIFYM">
+<meta property="og:description" content="Height, weight, age, activity and goal in; daily calories, protein, carbs and fat out, with every step of the working.">
+<meta property="og:url" content="https://juicypasta.github.io/macrospot/macro-calculator/">
+<meta property="og:image" content="https://juicypasta.github.io/macrospot/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2b6249">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="page.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Macrospot macro calculator","url":"https://juicypasta.github.io/macrospot/macro-calculator/","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free macro calculator: estimated daily calories, protein, carbs and fat from your height, weight, age, activity and goal, with the working shown."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I count macros?","acceptedAnswer":{"@type":"Answer","text":"Get a daily target for each one first. That's what this calculator gives you, in grams of protein, carbs and fat. Then add up what you eat against it. Nutrition labels list all three per serving, so most of the work is knowing how much of the serving you ate. Protein and carbs are 4 kcal a gram and fat is 9, which is how the calculator turns calories into grams and how you can check a label: 20 g of protein, 30 g of carbs and 10 g of fat is 290 kcal."}},{"@type":"Question","name":"What macros should I eat for weight loss?","acceptedAnswer":{"@type":"Answer","text":"For weight loss the calories do the work and the macros decide what they're made of. Pick a lose goal and the calculator takes 275, 550 or 825 kcal a day off your maintenance, then splits what's left. Balanced is 30% protein, 40% carbs and 30% fat. High protein is 40%, 35% and 25%, if you want more of the smaller total to be protein. It won't set a target under 1,500 kcal for men or 1,200 for women. The result is an estimate to start from, not a promise about the scale."}},{"@type":"Question","name":"How do I set macros for cutting?","acceptedAnswer":{"@type":"Answer","text":"A cut is a lose goal with the protein kept up, so pick a lose goal and the high protein split: 40% of calories from protein, 35% from carbs and 25% from fat. Example: a 30 year old man, 5 ft 10 and 180 lb, moderately active, losing 1 lb a week. Maintenance comes out at 2,763 kcal, the goal takes off 550, and the target is 2,210 kcal a day: 221 g of protein, 193 g of carbs and 61 g of fat."}},{"@type":"Question","name":"What is IIFYM?","acceptedAnswer":{"@type":"Answer","text":"If It Fits Your Macros. You get a daily number for protein, carbs and fat, and what you eat is up to you as long as the totals land close to those numbers. It also goes by flexible dieting. This is an IIFYM calculator in that sense: it gives you the three numbers and has no opinion about the food."}},{"@type":"Question","name":"How accurate is a macro calculator?","acceptedAnswer":{"@type":"Answer","text":"It's an estimate. The Mifflin-St Jeor formula predicts resting energy for a typical person of your sex, age, height and weight, and the activity factor is a coarse guess with five steps from 1.2 to 1.9. If you know your body fat percentage, enter it and the calculator uses the Katch-McArdle formula on your lean mass instead. Either way, treat the numbers as a starting point and adjust from what actually happens."}}]}
+</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+<header>
+<a href="../"><img src="../icon.png" alt="Macrospot" width="64" height="64"></a>
+<div><p class="brand"><a href="../">Macrospot</a></p><p>Free, no ads, no sign-up</p></div>
+</header>
+
+<h1>Macro calculator for weight loss, cutting and IIFYM</h1>
+<p class="lead">Enter your height, weight, age, activity and goal. You get daily calories, protein, carbs and fat in grams, and every step of how they were worked out. It's the same math as Macrospot, my iPhone app, and it all runs in your browser.</p>
+
+<form id="calc" class="card" autocomplete="off" novalidate>
+  <fieldset class="field">
+    <legend>Units</legend>
+    <div class="segs two" id="units">
+      <label><input type="radio" name="units" value="imperial" checked><span>lb, ft</span></label>
+      <label><input type="radio" name="units" value="metric"><span>kg, cm</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="field">
+    <legend>Sex</legend>
+    <div class="segs two" id="sex">
+      <label><input type="radio" name="sex" value="male"><span>Male</span></label>
+      <label><input type="radio" name="sex" value="female"><span>Female</span></label>
+    </div>
+    <p class="hint">The energy formula needs one of the two.</p>
+  </fieldset>
+
+  <div class="field" id="f-age">
+    <label for="age">Age</label>
+    <div class="unit-row"><input id="age" name="age" type="text" inputmode="numeric" maxlength="3" aria-describedby="age-hint"><span class="unit">years</span></div>
+    <p class="hint" id="age-hint">This calculator is for people 18 and over.</p>
+  </div>
+
+  <div class="field" id="f-height">
+    <div id="height-imperial" class="pair-row">
+      <div><label for="feet">Height, feet</label><div class="unit-row"><input id="feet" name="feet" type="text" inputmode="numeric" maxlength="2" aria-describedby="height-hint"><span class="unit">ft</span></div></div>
+      <div><label for="inches">Inches</label><div class="unit-row"><input id="inches" name="inches" type="text" inputmode="decimal" maxlength="5" aria-describedby="height-hint"><span class="unit">in</span></div></div>
+    </div>
+    <div id="height-metric" hidden>
+      <label for="cm">Height</label>
+      <div class="unit-row"><input id="cm" name="cm" type="text" inputmode="decimal" maxlength="6" aria-describedby="height-hint"><span class="unit">cm</span></div>
+    </div>
+    <p class="hint err" id="height-hint" hidden>Enter your height.</p>
+  </div>
+
+  <div class="field" id="f-weight">
+    <label for="weight">Weight</label>
+    <div class="unit-row"><input id="weight" name="weight" type="text" inputmode="decimal" maxlength="6" aria-describedby="weight-hint"><span class="unit" id="weight-unit">lb</span></div>
+    <p class="hint err" id="weight-hint" hidden>Enter your weight.</p>
+  </div>
+
+  <div class="field" id="f-bodyfat">
+    <label for="bodyfat">Body fat % (optional)</label>
+    <div class="unit-row"><input id="bodyfat" name="bodyfat" type="text" inputmode="decimal" maxlength="5" aria-describedby="bodyfat-hint"><span class="unit">%</span></div>
+    <p class="hint" id="bodyfat-hint">If you know it, the estimate uses your lean mass.</p>
+  </div>
+
+  <fieldset class="field">
+    <legend>Activity</legend>
+    <div class="rows" id="activity">
+      <label class="row"><input type="radio" name="activity" value="sedentary"><span><b>Sedentary</b> Desk job, little exercise</span></label>
+      <label class="row"><input type="radio" name="activity" value="light"><span><b>Lightly active</b> Exercise 1 to 3 days a week</span></label>
+      <label class="row"><input type="radio" name="activity" value="moderate"><span><b>Moderately active</b> Exercise 3 to 5 days a week</span></label>
+      <label class="row"><input type="radio" name="activity" value="active"><span><b>Very active</b> Hard exercise 6 to 7 days a week</span></label>
+      <label class="row"><input type="radio" name="activity" value="veryActive"><span><b>Extra active</b> Physical job, or training twice a day</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="field">
+    <legend>Goal</legend>
+    <div class="segs two" id="goal">
+      <label><input type="radio" name="goal" value="loseFast"><span data-goal="loseFast">Lose 1.5 lb a week</span></label>
+      <label><input type="radio" name="goal" value="lose"><span data-goal="lose">Lose 1 lb a week</span></label>
+      <label><input type="radio" name="goal" value="loseSlow"><span data-goal="loseSlow">Lose 0.5 lb a week</span></label>
+      <label><input type="radio" name="goal" value="maintain" checked><span data-goal="maintain">Stay at this weight</span></label>
+      <label><input type="radio" name="goal" value="gainSlow"><span data-goal="gainSlow">Gain 0.5 lb a week</span></label>
+      <label><input type="radio" name="goal" value="gain"><span data-goal="gain">Gain 1 lb a week</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="field">
+    <legend>Split</legend>
+    <div class="segs two" id="split">
+      <label><input type="radio" name="split" value="balanced" checked><span>Balanced</span></label>
+      <label><input type="radio" name="split" value="highProtein"><span>High protein</span></label>
+      <label><input type="radio" name="split" value="lowCarb"><span>Low carb</span></label>
+      <label><input type="radio" name="split" value="lowFat"><span>Low fat</span></label>
+    </div>
+    <p class="hint" id="split-shares">30% protein · 40% carbs · 30% fat</p>
+  </fieldset>
+</form>
+
+<section id="result" class="card result" aria-live="polite">
+<p class="wait" id="result-wait">Fill in the fields above and your numbers show up here.</p>
+<noscript><p class="wait">The calculator needs JavaScript. The formulas are written out below if you'd rather do it by hand.</p></noscript>
+</section>
+
+<h2 id="how">How the numbers are worked out</h2>
+<p>Four steps, and the result shows each one with your numbers in it.</p>
+<ol class="steps">
+<li>Resting energy (BMR) comes from the Mifflin-St Jeor formula. Men: 10 &times; kg + 6.25 &times; cm &minus; 5 &times; age + 5. Women: 10 &times; kg + 6.25 &times; cm &minus; 5 &times; age &minus; 161. If you enter a body fat percentage it uses Katch-McArdle on your lean mass instead: 370 + 21.6 &times; lean kg.</li>
+<li>Maintenance (TDEE) is resting energy times an activity factor: <span data-factor="sedentary">1.2</span> sedentary, <span data-factor="light">1.375</span> lightly active, <span data-factor="moderate">1.55</span> moderately active, <span data-factor="active">1.725</span> very active, <span data-factor="veryActive">1.9</span> extra active.</li>
+<li>The goal moves that number at 7,700 kcal per kg of body weight. Losing 0.25, 0.5 or 0.75 kg a week takes off <span data-adjust="loseSlow">275</span>, <span data-adjust="lose">550</span> or <span data-adjust="loseFast">825</span> kcal a day, and gaining 0.25 or 0.5 kg a week adds <span data-adjust="gainSlow">275</span> or <span data-adjust="gain">550</span>. The pound labels are rounded: 0.5 kg a week is shown as 1 lb, and it's really 1.1.</li>
+<li>The target is rounded to the nearest 10 kcal and split by share of calories. Protein and carbs are 4 kcal a gram and fat is 9, and grams are rounded to the nearest 1.</li>
+</ol>
+<div class="table-wrap">
+<table class="shares">
+<thead><tr><th scope="col">Split</th><th scope="col">Protein</th><th scope="col">Carbs</th><th scope="col">Fat</th></tr></thead>
+<tbody id="shares-body">
+<tr><th scope="row">Balanced</th><td>30%</td><td>40%</td><td>30%</td></tr>
+<tr><th scope="row">High protein</th><td>40%</td><td>35%</td><td>25%</td></tr>
+<tr><th scope="row">Low carb</th><td>35%</td><td>20%</td><td>45%</td></tr>
+<tr><th scope="row">Low fat</th><td>30%</td><td>50%</td><td>20%</td></tr>
+</tbody>
+</table>
+</div>
+<p>It never sets a target under <span data-floor="male">1,500</span> kcal for men or <span data-floor="female">1,200</span> for women. When a goal comes out lower than that, you get the floor and a line saying so.</p>
+
+<h2>Questions</h2>
+<section id="faq" class="faq">
+<h3>How do I count macros?</h3>
+<p>Get a daily target for each one first. That's what this calculator gives you, in grams of protein, carbs and fat. Then add up what you eat against it. Nutrition labels list all three per serving, so most of the work is knowing how much of the serving you ate. Protein and carbs are 4 kcal a gram and fat is 9, which is how the calculator turns calories into grams and how you can check a label: 20 g of protein, 30 g of carbs and 10 g of fat is 290 kcal.</p>
+<h3>What macros should I eat for weight loss?</h3>
+<p>For weight loss the calories do the work and the macros decide what they're made of. Pick a lose goal and the calculator takes 275, 550 or 825 kcal a day off your maintenance, then splits what's left. Balanced is 30% protein, 40% carbs and 30% fat. High protein is 40%, 35% and 25%, if you want more of the smaller total to be protein. It won't set a target under 1,500 kcal for men or 1,200 for women. The result is an estimate to start from, not a promise about the scale.</p>
+<h3>How do I set macros for cutting?</h3>
+<p>A cut is a lose goal with the protein kept up, so pick a lose goal and the high protein split: 40% of calories from protein, 35% from carbs and 25% from fat. Example: a 30 year old man, 5 ft 10 and 180 lb, moderately active, losing 1 lb a week. Maintenance comes out at <span data-ex="maintenance">2,763</span> kcal, the goal takes off <span data-ex="adjustment">550</span>, and the target is <span data-ex="kcal">2,210</span> kcal a day: <span data-ex="protein">221</span> g of protein, <span data-ex="carbs">193</span> g of carbs and <span data-ex="fat">61</span> g of fat.</p>
+<h3>What is IIFYM?</h3>
+<p>If It Fits Your Macros. You get a daily number for protein, carbs and fat, and what you eat is up to you as long as the totals land close to those numbers. It also goes by flexible dieting. This is an IIFYM calculator in that sense: it gives you the three numbers and has no opinion about the food.</p>
+<h3>How accurate is a macro calculator?</h3>
+<p>It's an estimate. The Mifflin-St Jeor formula predicts resting energy for a typical person of your sex, age, height and weight, and the activity factor is a coarse guess with five steps from 1.2 to 1.9. If you know your body fat percentage, enter it and the calculator uses the Katch-McArdle formula on your lean mass instead. Either way, treat the numbers as a starting point and adjust from what actually happens.</p>
+</section>
+
+<h2>About the estimates</h2>
+<p>These numbers are estimates and a starting point. The formulas describe an average person of your size, and you may not be one. This page is not medical advice. If you're pregnant or breastfeeding, have a medical condition or have had an eating disorder, a doctor or a registered dietitian is the right person to set your numbers.</p>
+
+<h2 id="about-app">About Macrospot</h2>
+<p>Macrospot is an iPhone and iPad app I made because I wanted a macro tracker with nothing else in it. It starts with this same calculator, then logs your meals from a photo of the plate, a receipt or a nutrition label. 3 scans a day are free, and there are no ads and no account. Details are on the <a href="../">support page</a>.</p>
+
+<footer>
+<p>No ads, no cookies, no tracking: everything is worked out in your browser, and nothing you enter is stored or sent anywhere.</p>
+<p>Macrospot is made by Jackson Darrow in New York City.</p>
+</footer>
+</main>
+</body>
+</html>

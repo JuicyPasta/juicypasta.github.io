@@ -1,0 +1,68 @@
+/* The calculator page, on top of ../style.css (the support page's look). */
+:root{--protein:#2b6249;--carbs:#b06a12;--fat:#6b55b5;--err:#b3261e}
+@media (prefers-color-scheme:dark){:root{--protein:#8fd0ae;--carbs:#f0b260;--fat:#b9a6f5;--err:#ffb4ab}}
+[hidden]{display:none!important}
+header a{color:inherit;text-decoration:none}
+.brand{font-size:22px;font-weight:700;margin:0;color:var(--ink)}
+h1{font-size:30px;margin:8px 0 8px}
+.lead{color:var(--muted);margin-bottom:8px}
+.small{font-size:14px}
+.muted{color:var(--muted)}
+
+form.card{display:flex;flex-direction:column;gap:18px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.field>label,.pair-row label,#height-metric>label{font-weight:700;font-size:16px;padding:0;margin-bottom:6px;display:block}
+.hint{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+.hint.err,.field.bad .hint{color:var(--err)}
+input[type=text]{font:inherit;font-size:20px;font-weight:700;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:48px;width:100%;min-width:0}
+.field.bad input[type=text]{border-color:var(--err)}
+input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.unit-row{display:flex;align-items:center;gap:10px;max-width:220px}
+.unit{color:var(--muted);font-size:16px;flex:none;min-width:2.5em}
+.pair-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:452px}
+
+.segs{display:grid;gap:6px}
+.segs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.segs label{cursor:pointer;min-width:0;position:relative;display:flex}
+.segs input,.rows input{position:absolute;opacity:0;pointer-events:none}
+.segs span{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 6px;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:15px;line-height:1.25}
+.segs input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.segs input:checked+span{color:#0b2a1c}}
+.segs input:focus-visible+span,.rows input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+
+.rows{display:flex;flex-direction:column;gap:6px}
+.row{display:block;cursor:pointer;position:relative}
+.row span{display:block;padding:9px 12px;border:1px solid var(--line);border-radius:10px;line-height:1.4;font-size:16px;color:var(--muted)}
+.row b{display:block;color:var(--ink)}
+.row input:checked+span{border-color:var(--accent);background:var(--bg);box-shadow:inset 0 0 0 1px var(--accent)}
+
+.result .wait{margin:0;color:var(--muted)}
+.result .kicker{margin:0;font-weight:700;font-size:15px;color:var(--muted)}
+.result .big{margin:2px 0 12px;font-size:40px;font-weight:800;line-height:1.15}
+.result .big small{font-size:18px;font-weight:600;color:var(--muted)}
+.macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.macro{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.macro.protein{border-top-color:var(--protein)}
+.macro.carbs{border-top-color:var(--carbs)}
+.macro.fat{border-top-color:var(--fat)}
+.m-name{display:block;font-size:14px;font-weight:700}
+.m-g{display:block;font-size:26px;font-weight:800;line-height:1.2}
+.m-g small{font-size:15px;font-weight:600;color:var(--muted)}
+.m-sub{display:block;font-size:13px;color:var(--muted);line-height:1.35}
+.result h3{margin:18px 0 4px;font-size:16px}
+.note{margin:0 0 12px;padding:10px 12px;border-left:4px solid var(--mark);background:var(--bg);border-radius:0 8px 8px 0;font-size:15px}
+
+.table-wrap{overflow-x:auto;margin:0 0 12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+.working{margin-bottom:10px}
+.working th,.working td,.shares th,.shares td{padding:8px 0;border-top:1px solid var(--line);vertical-align:top;text-align:left}
+.working tr:first-child th,.working tr:first-child td{border-top:0}
+.working th{font-weight:600;padding-right:12px}
+.working th small{display:block;font-weight:400;font-size:13px;color:var(--muted);line-height:1.4}
+.working td{text-align:right;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.working tr.strong th,.working tr.strong td{font-weight:800}
+.shares thead th{border-top:0;font-size:14px;color:var(--muted)}
+.shares td,.shares thead th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.shares tbody th{font-weight:600}
+.steps li{margin-bottom:8px}
+.faq h3{margin-top:18px}
