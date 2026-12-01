@@ -106,10 +106,12 @@ https://latecup.app/nyc/inwood/
 https://latecup.app/nyc/jackson-heights/
 https://latecup.app/nyc/jamaica/
 https://latecup.app/nyc/jamaica-estates/
+https://latecup.app/nyc/jfk-airport/
 https://latecup.app/nyc/kew-gardens/
 https://latecup.app/nyc/kingsbridge/
 https://latecup.app/nyc/kips-bay/
 https://latecup.app/nyc/koreatown/
+https://latecup.app/nyc/laguardia-airport/
 https://latecup.app/nyc/lincoln-square/
 https://latecup.app/nyc/little-italy/
 https://latecup.app/nyc/long-island-city/
