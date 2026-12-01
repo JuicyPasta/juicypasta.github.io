@@ -15,8 +15,8 @@ const root = new URL('../../../../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const html = read('jetcalm/it/paura-di-volare/index.html');
 const english = read('jetcalm/turbulence-anxiety/index.html');
-const URL_ = 'https://juicypasta.github.io/jetcalm/it/paura-di-volare/';
-const EN_URL = 'https://juicypasta.github.io/jetcalm/turbulence-anxiety/';
+const URL_ = 'https://jetcalm.app/it/paura-di-volare/';
+const EN_URL = 'https://jetcalm.app/turbulence-anxiety/';
 const visible = (h) => h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
 const ldBlocks = () => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
 const title = html.match(/<title>(.*?)<\/title>/)[1];
@@ -163,7 +163,7 @@ test('every health point names its source: each paragraph outside the FAQ and th
   for (const p of paragraphs) assert.ok(named.test(p), `no source named: ${p.slice(0, 80)}`);
   // The sources list has every external link the text uses, and nothing the text does not use.
   const external = (h) => new Set([...h.matchAll(/href="(https:\/\/(?!apps\.apple\.com)[^"]+)"/g)].map((m) => m[1]));
-  assert.deepEqual([...external(html.replace(sourcesList, ''))].filter((u) => !u.startsWith('https://juicypasta.github.io/')).sort(), [...external(sourcesList)].sort());
+  assert.deepEqual([...external(html.replace(sourcesList, ''))].filter((u) => !u.startsWith('https://jetcalm.app/')).sort(), [...external(sourcesList)].sort());
   assert.equal(external(sourcesList).size, 10);
 });
 

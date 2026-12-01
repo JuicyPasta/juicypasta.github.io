@@ -12,7 +12,7 @@ import { BANNED } from '../../../_tools/jetcalm-pages/pages.mjs';
 const root = new URL('../../../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const html = read('jetcalm/turbulence-anxiety/index.html');
-const URL_ = 'https://juicypasta.github.io/jetcalm/turbulence-anxiety/';
+const URL_ = 'https://jetcalm.app/turbulence-anxiety/';
 const visible = (h) => h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
 const ldBlocks = () => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
 const title = html.match(/<title>(.*?)<\/title>/)[1];
@@ -124,7 +124,7 @@ test('every health point names its source: each paragraph outside the FAQ and th
   // The sources list has every external link the text uses, and nothing the text does not use.
   const list = html.slice(html.indexOf('<ul class="sources">'), html.indexOf('</ul>', html.indexOf('<ul class="sources">')));
   const external = (h) => new Set([...h.matchAll(/href="(https:\/\/(?!apps\.apple\.com)[^"]+)"/g)].map((m) => m[1]));
-  assert.deepEqual([...external(html.replace(list, ''))].filter((u) => !u.startsWith('https://juicypasta.github.io/')).sort(), [...external(list)].sort());
+  assert.deepEqual([...external(html.replace(list, ''))].filter((u) => !u.startsWith('https://jetcalm.app/')).sort(), [...external(list)].sort());
   assert.equal(external(list).size, 7);
 });
 
@@ -149,7 +149,7 @@ test('quotes stay under 15 words, no scripts or trackers', () => {
   for (const q of quotes) assert.ok(q.trim().split(/\s+/).length < 15, q);
   assert.ok(!/<script(?![^>]*application\/ld\+json)/.test(html), 'a script other than JSON-LD');
   assert.ok(!/gtag|googletagmanager|analytics|plausible|clarity|<iframe|<img[^>]+https?:/i.test(html));
-  assert.ok(!/<link[^>]+href="https?:\/\/(?!juicypasta\.github\.io)/.test(html), 'a stylesheet or font from another site');
+  assert.ok(!/<link[^>]+href="https?:\/\/(?!jetcalm\.app)/.test(html), 'a stylesheet or font from another site');
 });
 
 test('both sitemaps list it; /jetcalm/, the questions page and the FAQ writer link to it', () => {
@@ -163,7 +163,7 @@ test('both sitemaps list it; /jetcalm/, the questions page and the FAQ writer li
 
 test('the Italian version (/jetcalm/it/paura-di-volare/): hreflang en, it and x-default, and an Italiano link', () => {
   // The Italian page's own checks, and the same tags from its side: jetcalm/it/paura-di-volare/test/.
-  const it = 'https://juicypasta.github.io/jetcalm/it/paura-di-volare/';
+  const it = 'https://jetcalm.app/it/paura-di-volare/';
   assert.ok(html.includes(`<link rel="alternate" hreflang="en" href="${URL_}">`));
   assert.ok(html.includes(`<link rel="alternate" hreflang="it" href="${it}">`));
   assert.ok(html.includes(`<link rel="alternate" hreflang="x-default" href="${URL_}">`));

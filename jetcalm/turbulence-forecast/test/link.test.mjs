@@ -10,33 +10,43 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { readLink, writeLink } from '../link.js';
 import * as Fl from '../flights.js';
-import { ENGLISH, PAGES, SITE } from '../../../_tools/jetcalm-pages/pages.mjs';
+import { ENGLISH, PAGES, address, oldAddress } from '../../../_tools/jetcalm-pages/pages.mjs';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const airports = new Set(JSON.parse(readFileSync(new URL('../airports.json', import.meta.url), 'utf8')).a.map((a) => a[0]));
 
 // Exactly what the app writes (AppIdentity.webForecastFor + forecastWebLink), and what each opens.
-const EN = `${SITE}${ENGLISH.path}`;
-const page = (lang) => `${SITE}${PAGES.find((p) => p.lang === lang).path}`;
-const APP_LINKS = [
-  // Searched by airports: JFK → LHR, Mon 23 Nov 2026, 18:30 New York time.
-  [`${EN}?from=JFK&to=LHR&date=2026-11-23&time=18%3A30`,
-    { from: 'JFK', to: 'LHR', date: '2026-11-23', time: '18:30', flight: null, open: true }],
-  // Searched by flight number, or read from a pasted booking: the number rides along.
-  [`${EN}?from=JFK&to=LHR&date=2026-11-23&time=18%3A30&flight=BA112`,
-    { from: 'JFK', to: 'LHR', date: '2026-11-23', time: '18:30', flight: 'BA112', open: true }],
-  [`${EN}?from=SFO&to=NRT&date=2027-01-05&time=00%3A05&flight=NH7`,
-    { from: 'SFO', to: 'NRT', date: '2027-01-05', time: '00:05', flight: 'NH7', open: true }],
-  // The app in German, French, Spanish or Portuguese links the page in that language.
-  [`${page('de')}?from=GRU&to=FRA&date=2026-12-12&time=18%3A30&flight=LH507`,
-    { from: 'GRU', to: 'FRA', date: '2026-12-12', time: '18:30', flight: 'LH507', open: true }],
-  [`${page('fr')}?from=CDG&to=JFK&date=2026-12-01&time=10%3A15&flight=AF6`,
-    { from: 'CDG', to: 'JFK', date: '2026-12-01', time: '10:15', flight: 'AF6', open: true }],
-  [`${page('es')}?from=MAD&to=EZE&date=2026-12-01&time=23%3A55`,
-    { from: 'MAD', to: 'EZE', date: '2026-12-01', time: '23:55', flight: null, open: true }],
-  [`${page('pt')}?from=GRU&to=LIS&date=2026-12-01&time=09%3A00&flight=TP82`,
-    { from: 'GRU', to: 'LIS', date: '2026-12-01', time: '09:00', flight: 'TP82', open: true }],
-];
+// The pages are served at two addresses: juicypasta.github.io/jetcalm/, which builds of the app up to 15
+// know, and jetcalm.app, their canonical address since 2026-11-30. A link must open the same forecast at both.
+const linksOn = (where) => {
+  const EN = where(ENGLISH);
+  const page = (lang) => where(PAGES.find((p) => p.lang === lang));
+  return [
+    // Searched by airports: JFK → LHR, Mon 23 Nov 2026, 18:30 New York time.
+    [`${EN}?from=JFK&to=LHR&date=2026-11-23&time=18%3A30`,
+      { from: 'JFK', to: 'LHR', date: '2026-11-23', time: '18:30', flight: null, open: true }],
+    // Searched by flight number, or read from a pasted booking: the number rides along.
+    [`${EN}?from=JFK&to=LHR&date=2026-11-23&time=18%3A30&flight=BA112`,
+      { from: 'JFK', to: 'LHR', date: '2026-11-23', time: '18:30', flight: 'BA112', open: true }],
+    [`${EN}?from=SFO&to=NRT&date=2027-01-05&time=00%3A05&flight=NH7`,
+      { from: 'SFO', to: 'NRT', date: '2027-01-05', time: '00:05', flight: 'NH7', open: true }],
+    // The app in German, French, Spanish or Portuguese links the page in that language.
+    [`${page('de')}?from=GRU&to=FRA&date=2026-12-12&time=18%3A30&flight=LH507`,
+      { from: 'GRU', to: 'FRA', date: '2026-12-12', time: '18:30', flight: 'LH507', open: true }],
+    [`${page('fr')}?from=CDG&to=JFK&date=2026-12-01&time=10%3A15&flight=AF6`,
+      { from: 'CDG', to: 'JFK', date: '2026-12-01', time: '10:15', flight: 'AF6', open: true }],
+    [`${page('es')}?from=MAD&to=EZE&date=2026-12-01&time=23%3A55`,
+      { from: 'MAD', to: 'EZE', date: '2026-12-01', time: '23:55', flight: null, open: true }],
+    [`${page('pt')}?from=GRU&to=LIS&date=2026-12-01&time=09%3A00&flight=TP82`,
+      { from: 'GRU', to: 'LIS', date: '2026-12-01', time: '09:00', flight: 'TP82', open: true }],
+  ];
+};
+const APP_LINKS = [...linksOn(oldAddress), ...linksOn(address)];
+// The file a link opens: the old host serves this repository, jetcalm.app serves its jetcalm/ folder.
+const fileOf = (link) => {
+  const url = new URL(link);
+  return `${root}${url.host === 'jetcalm.app' ? 'jetcalm/' : ''}${url.pathname.slice(1)}index.html`;
+};
 
 test('links the app shares: the same route, day, departure time and flight number', () => {
   for (const [link, want] of APP_LINKS) {
@@ -61,15 +71,24 @@ test('links the app shares: the same route, day, departure time and flight numbe
 test('links the app shares point at pages that exist', () => {
   // The app knows these five addresses (AppIdentity.webForecast and _webForecastIn); Japanese and
   // Korean use the English page. Moving a page needs a redirect, or a new version of the app.
-  assert.equal(EN, 'https://juicypasta.github.io/jetcalm/turbulence-forecast/');
-  assert.deepEqual(Object.fromEntries(['de', 'fr', 'es', 'pt'].map((lang) => [lang, page(lang)])), {
+  assert.equal(oldAddress(ENGLISH), 'https://juicypasta.github.io/jetcalm/turbulence-forecast/');
+  const pages = (where) => Object.fromEntries(['de', 'fr', 'es', 'pt'].map((lang) => [lang, where(PAGES.find((p) => p.lang === lang))]));
+  assert.deepEqual(pages(oldAddress), {
     de: 'https://juicypasta.github.io/jetcalm/de/turbulenzen-vorhersage/',
     fr: 'https://juicypasta.github.io/jetcalm/fr/turbulences-avion/',
     es: 'https://juicypasta.github.io/jetcalm/es/turbulencias-vuelo/',
     pt: 'https://juicypasta.github.io/jetcalm/pt/turbulencia-voo/',
   });
+  // The same five at jetcalm.app: what the app links from the build that follows 15.
+  assert.equal(address(ENGLISH), 'https://jetcalm.app/turbulence-forecast/');
+  assert.deepEqual(pages(address), {
+    de: 'https://jetcalm.app/de/turbulenzen-vorhersage/',
+    fr: 'https://jetcalm.app/fr/turbulences-avion/',
+    es: 'https://jetcalm.app/es/turbulencias-vuelo/',
+    pt: 'https://jetcalm.app/pt/turbulencia-voo/',
+  });
   for (const [link] of APP_LINKS) {
-    const file = `${root}${new URL(link).pathname.slice(1)}index.html`;
+    const file = fileOf(link);
     assert.ok(existsSync(file), file);
     // Every copy runs the English page's script, which reads the link.
     assert.match(readFileSync(file, 'utf8'), /<script[^>]*\bsrc="(\.\.\/\.\.\/turbulence-forecast\/|\.\/|)app\.js"/, file);

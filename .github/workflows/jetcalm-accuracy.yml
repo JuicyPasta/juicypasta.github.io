@@ -33,6 +33,8 @@ jobs:
         run: node _tools/jetcalm-accuracy/fill.mjs
       - name: Rewrite the scorecard page
         run: node _tools/jetcalm-accuracy/scorecard.mjs
+      - name: The pages still name jetcalm.app as their address
+        run: node --test _tools/jetcalm-pages/domain.test.mjs
       - name: Commit if they changed
         run: |
           git add jetcalm/turbulence-forecast/index.html jetcalm/es jetcalm/pt jetcalm/de jetcalm/fr jetcalm/it jetcalm/turbulence-forecast-accuracy

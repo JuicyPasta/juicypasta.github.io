@@ -11,7 +11,7 @@ import { BANNED } from '../../../_tools/jetcalm-pages/pages.mjs';
 const root = new URL('../../../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const html = read('jetcalm/is-turbulence-dangerous/index.html');
-const URL_ = 'https://juicypasta.github.io/jetcalm/is-turbulence-dangerous/';
+const URL_ = 'https://jetcalm.app/is-turbulence-dangerous/';
 const visible = (h) => h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
 const ldBlocks = () => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
 

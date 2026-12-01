@@ -17,7 +17,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
 export const SUMMARY_URL = 'https://raw.githubusercontent.com/JuicyPasta/jetcalm-data/main/verification/latest.json';
 export const PAGE = join(ROOT, 'jetcalm', 'turbulence-forecast-accuracy', 'index.html');
-export const URL_ = 'https://juicypasta.github.io/jetcalm/turbulence-forecast-accuracy/';
+export const URL_ = 'https://jetcalm.app/turbulence-forecast-accuracy/';
 const METHOD = 'https://github.com/JuicyPasta/jetcalm-data/blob/main/docs/verification.md';
 const MATCHES = 'https://github.com/JuicyPasta/jetcalm-data/tree/main/verification';
 
@@ -133,7 +133,7 @@ export function render(summary) {
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${URL_}">
-<meta property="og:image" content="https://juicypasta.github.io/jetcalm/icon.png">
+<meta property="og:image" content="https://jetcalm.app/icon.png">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#17695c">
 <link rel="icon" href="../icon.png">

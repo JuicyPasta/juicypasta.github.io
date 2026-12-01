@@ -115,7 +115,7 @@ test('the press kit: facts page with working local files, in both sitemaps, no c
   assert.ok(!html.includes('—'), 'em dash');
   for (const m of html.matchAll(/(?:href|src)="(jetcalm-[^"]+)"/g)) readFileSync(join(ROOT, 'jetcalm', 'press', m[1]));
   assert.ok(html.includes('href="../turbulence-forecast-accuracy/"'));
-  assert.ok(read('sitemap.xml').includes('<loc>https://juicypasta.github.io/jetcalm/press/</loc>'));
-  assert.ok(read('sitemap.txt').split('\n').includes('https://juicypasta.github.io/jetcalm/press/'));
+  assert.ok(read('sitemap.xml').includes('<loc>https://jetcalm.app/press/</loc>'));
+  assert.ok(read('sitemap.txt').split('\n').includes('https://jetcalm.app/press/'));
   assert.ok(read('jetcalm/index.html').includes('href="press/"'));
 });

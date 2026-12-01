@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { EN } from '../strings.js';
-import { PAGES, ENGLISH, SITE, BANNED } from '../../../_tools/jetcalm-pages/pages.mjs';
+import { PAGES, ENGLISH, address, BANNED } from '../../../_tools/jetcalm-pages/pages.mjs';
 import { faqOf } from '../../../_tools/solei-pages/faq.mjs';
 
 const root = new URL('../../../', import.meta.url);
@@ -74,9 +74,9 @@ test('hreflang: each page lists all six and x-default (English), both ways; cano
   const all = [ENGLISH, ...PAGES];
   for (const page of all) {
     const h = html(page);
-    assert.ok(h.includes(`<link rel="canonical" href="${SITE}${page.path}">`), page.path);
-    for (const other of all) assert.ok(h.includes(`<link rel="alternate" hreflang="${other.hreflang}" href="${SITE}${other.path}">`), `${page.path} -> ${other.lang}`);
-    assert.ok(h.includes(`<link rel="alternate" hreflang="x-default" href="${SITE}${ENGLISH.path}">`), page.path);
+    assert.ok(h.includes(`<link rel="canonical" href="${address(page)}">`), page.path);
+    for (const other of all) assert.ok(h.includes(`<link rel="alternate" hreflang="${other.hreflang}" href="${address(other)}">`), `${page.path} -> ${other.lang}`);
+    assert.ok(h.includes(`<link rel="alternate" hreflang="x-default" href="${address(ENGLISH)}">`), page.path);
   }
 });
 
@@ -115,8 +115,8 @@ test('both sitemaps list every page, and the Jetcalm page links them', () => {
   const txt = read('/sitemap.txt').split('\n');
   const index = read('/jetcalm/index.html');
   for (const page of PAGES) {
-    assert.ok(xml.includes(`<loc>${SITE}${page.path}</loc>`), page.path);
-    assert.ok(txt.includes(`${SITE}${page.path}`), page.path);
+    assert.ok(xml.includes(`<loc>${address(page)}</loc>`), page.path);
+    assert.ok(txt.includes(address(page)), page.path);
     assert.ok(index.includes(`href="${page.path.replace('/jetcalm/', '')}"`), page.path);
   }
 });

@@ -4,7 +4,15 @@
 // Used by the accuracy filler (_tools/jetcalm-accuracy/fill.mjs), the FAQ markup writer (faq.mjs)
 // and the tests (jetcalm/turbulence-forecast/test/i18n.test.mjs). Keyword Planner volumes that
 // picked the first four: Jetcalm/marketing/keyword-volumes-2026-11-29-localized.md.
-export const SITE = 'https://juicypasta.github.io';
+// Where the pages are read. They are written here, under /jetcalm/, and JuicyPasta/jetcalm-site copies them to the
+// root of jetcalm.app, which is their canonical address (canonical, hreflang, og:url, the sitemaps). The old address
+// keeps working, unchanged: versions of the app in people's hands link to it.
+export const SITE = 'https://jetcalm.app';
+export const OLD_SITE = 'https://juicypasta.github.io';
+/** A page's canonical address: '/jetcalm/de/x/' -> 'https://jetcalm.app/de/x/'. */
+export const address = (page) => SITE + page.path.replace(/^\/jetcalm/, '');
+/** The same page on the old host, where its path is its place in this repository. */
+export const oldAddress = (page) => OLD_SITE + page.path;
 export const ENGLISH = { lang: 'en', hreflang: 'en', path: '/jetcalm/turbulence-forecast/' };
 export const PAGES = [
   { lang: 'es', hreflang: 'es', locale: 'es-ES', path: '/jetcalm/es/turbulencias-vuelo/' },
