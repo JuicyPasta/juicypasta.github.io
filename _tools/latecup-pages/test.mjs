@@ -711,7 +711,7 @@ t('more areas: a page for each, the coverage line at the top, the same source la
   assert.match(r.stderr, /tiny: only 5 places/); assert.match(r.stderr, /broken: broken\.json does not match the manifest's sha256/); assert.match(r.stderr, /gone: could not read gone\.json/); assert.match(r.stderr, /lib: latecup\/lib\/ is taken/);
   const chi = page(out, 'chicago');
   assert.match(chi, /<title>Coffee shops open late in Chicago \| Latecup<\/title>/); assert.match(chi, /<h1>Coffee shops open late in Chicago<\/h1>/);
-  assert.match(chi, /<link rel="canonical" href="https:\/\/juicypasta\.github\.io\/latecup\/chicago\/">/);
+  assert.match(chi, /<link rel="canonical" href="https:\/\/latecup\.app\/chicago\/">/);
   const line = chi.indexOf('<strong>Chicago · 10 late independents · 3 confirmed</strong>');
   assert.ok(line > 0 && line < chi.indexOf('<table'), 'the coverage line comes before the list'); assert.ok(line < chi.indexOf('<p>Latecup lists'));
   assert.match(chi, /The hours of 3 of the 10 independent shops here are confirmed \(marked ✓\): 2 from the shop's own site or page and 1 sent by visitors who agree with each other\. The other 7 come from OpenStreetMap and are marked unconfirmed/);
@@ -736,7 +736,7 @@ t('more areas: a page for each, the coverage line at the top, the same source la
   const hub = page(out, 'nyc');
   assert.match(hub, /<div class="card note"><strong>New York City · 220 late independents · 110 confirmed<\/strong><\/div>/); assert.match(hub, /<a href="\.\.\/cities\/">/);
   const map = readFileSync(join(out, 'sitemap.xml'), 'utf8');
-  for (const u of ['cities/', 'chicago/', 'la/', 'nyc/', 'nyc/hood-0/']) assert.ok(map.includes(`<loc>https://juicypasta.github.io/latecup/${u}</loc><lastmod>2026-12-06</lastmod>`), u);
+  for (const u of ['cities/', 'chicago/', 'la/', 'nyc/', 'nyc/hood-0/']) assert.ok(map.includes(`<loc>https://latecup.app/${u}</loc><lastmod>2026-12-06</lastmod>`), u);
   assert.doesNotMatch(map, /tiny|broken|gone/);
   assert.match(cities, /in the cities where we show those, that visitors of the app sent the same hours/);
   for (const html of [chi, cities, hub, la]) { assert.doesNotMatch(words(html), BANNED); assert.doesNotMatch(words(html), /—|!/); }
@@ -759,6 +759,26 @@ t('more areas: a page for each, the coverage line at the top, the same source la
   // no area publishes visitors' hours: the list of cities does not mention them
   const out2 = join(scratch, 'quiet'), r6 = build(fakeFeed(join(scratch, 'feed-quiet'), { areas: [['la', 25]] }), out2);
   assert.equal(r6.status, 0, r6.stderr); assert.doesNotMatch(page(out2, 'cities') + page(out2, 'la') + page(out2, 'nyc'), /visitors of the app|Hours from \d+ visitors|sent by visitors/);
+});
+t('the sitemap lines written at the old address are replaced by the same pages at latecup.app, and the rest stay', () => {
+  const out = join(scratch, 'moved'), OLD = 'https://juicypasta.github.io/latecup/';
+  mk(out, { recursive: true });
+  const others = ['  <url><loc>https://juicypasta.github.io/</loc><lastmod>2026-11-20</lastmod></url>', '  <url><loc>https://jetcalm.app/</loc><lastmod>2026-11-30</lastmod></url>'];
+  writeFileSync(join(out, 'sitemap.xml'), ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', others[0],
+    `  <url><loc>${OLD}</loc><lastmod>2026-11-24</lastmod></url>`, `  <url><loc>${OLD}privacy.html</loc><lastmod>2026-11-25</lastmod></url>`,
+    `  <url><loc>${OLD}nyc/</loc><lastmod>2026-11-26</lastmod></url>`, `  <url><loc>${OLD}nyc/gone/</loc><lastmod>2026-11-26</lastmod></url>`, others[1], '</urlset>'].join('\n'));
+  const r = build(fakeFeed(join(scratch, 'feed-moved')), out);
+  assert.equal(r.status, 0, r.stderr);
+  const xml = readFileSync(join(out, 'sitemap.xml'), 'utf8'), txt = readFileSync(join(out, 'sitemap.txt'), 'utf8');
+  assert.ok(!xml.includes(OLD) && !txt.includes(OLD), 'nothing is left at the old address');
+  for (const l of others) assert.ok(xml.includes(l), l);
+  assert.ok(xml.includes('<loc>https://latecup.app/</loc><lastmod>2026-11-24</lastmod>'), 'the map page keeps its date');
+  assert.ok(xml.includes('<loc>https://latecup.app/privacy.html</loc><lastmod>2026-11-25</lastmod>'), 'so does the privacy policy');
+  assert.ok(xml.includes('<loc>https://latecup.app/nyc/hood-0/</loc><lastmod>2026-12-06</lastmod>'));
+  assert.equal(xml.split('<loc>https://latecup.app/').length - 1, 14); assert.equal(txt.split('\n').filter((l) => l.startsWith('https://latecup.app/')).length, 14);
+  assert.doesNotMatch(xml, /nyc\/gone\//);
+  const again = build(fakeFeed(join(scratch, 'feed-moved')), out);
+  assert.equal(again.status, 0, again.stderr); assert.equal(readFileSync(join(out, 'sitemap.xml'), 'utf8'), xml, 'a second run changes nothing');
 });
 rmSync(scratch, { recursive: true });
 console.log(`ok: ${n} tests`);

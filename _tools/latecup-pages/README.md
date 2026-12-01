@@ -2,6 +2,8 @@
 
 Not published (the folder starts with `_`). Run from the repo root.
 
+**The pages' address is https://latecup.app/** (since 2026-11-30). They are built here, under `latecup/`, and [latecup-site](https://github.com/JuicyPasta/latecup-site) copies them to the root of latecup.app at 10:25 and 16:25 UTC (`gh workflow run mirror.yml -R JuicyPasta/latecup-site` if it can't wait). `juicypasta.github.io/latecup/` keeps working and must not move: the app and the Play listing link to it. So each page names its latecup.app address in its canonical link, og:url, og:image, JSON-LD and both sitemaps, and links to the others with relative paths. The feed stays at `https://juicypasta.github.io/latecup-data/v1/`. `node --test _tools/latecup-pages/domain.test.mjs` holds all of that.
+
 - `node _tools/latecup-pages/build.mjs` rebuilds the pages from the live feed and rewrites the Latecup lines of `sitemap.xml`:
   - `latecup/nyc/`: New York's hub and one page per neighborhood with 3 or more late places;
   - `latecup/<area id>/`: one page for each other area the feed's manifest lists ("Coffee shops open late in Chicago"), with its coverage line at the top;
@@ -14,7 +16,7 @@ Not published (the folder starts with `_`). Run from the repo root.
 - **It runs by itself:** `.github/workflows/latecup-pages.yml`, at 10:05 and 16:05 UTC (after the feed's refreshes at 09:17 and 15:17) and on demand. It runs the tests, builds, and commits only if `latecup/` or `sitemap.xml` changed; Pages deploys from `main`, so the commit publishes.
 - **A bad feed changes nothing.** The build checks the feed before it deletes or writes a file (format 1, the places file matches the manifest's sha256, at least 200 places and 10 neighborhoods, under 5% malformed places, not under half the count the current pages were built from) and otherwise exits with code 3; the workflow then ends green with a warning and no commit. `--force` skips the half-the-count check for a real shrink.
   - Those checks are New York's. Another area that fails its own (its file, its sha256, 20 places, half of last time) keeps the page it has and stops nothing else. A manifest that suddenly lists under half the areas that have pages is refused whole; with `--force` the pages of the areas that are gone are removed.
-- `node _tools/latecup-pages/test.mjs` tests what the map and the pages share:
+- `node _tools/latecup-pages/test.mjs` tests what the map and the pages share (`node --test _tools/latecup-pages/test.mjs _tools/latecup-pages/domain.test.mjs` runs it with the address rules):
   - `latecup/hours.js`, the "late" rules (service day, chains across midnight, chips, both clock changes). The app has the same tests (`test/hours/web_parity_test.dart`): change a rule in both or in neither.
   - `latecup/votes.js`, visitor confirmations and star ratings (the two kinds of "confirmed", the reported-wrong flag, the note strings, the random install ID, the once-a-day limit) and the pin rule (solid or outline).
   - `latecup/areas.js`, areas: which area a point is in, the coverage line, a 1.0 manifest against a 1.1 one.
