@@ -1,0 +1,104 @@
+// The page's own address (../link.js): what a link carries and how the page writes it. The Jetcalm
+// app puts such a link in every shared forecast, so the "links the app shares" below are a contract
+// with shipped versions of the app: the same strings are pinned in the app's repo
+// (Jetcalm/test/services/share_link_test.dart, Jetcalm/lib/services/share_link.dart writes them).
+// Change a parameter's name or form and every forecast already shared stops opening.
+// Run: node --test jetcalm/turbulence-forecast/test/*.test.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { readLink, writeLink } from '../link.js';
+import * as Fl from '../flights.js';
+import { ENGLISH, PAGES, SITE } from '../../../_tools/jetcalm-pages/pages.mjs';
+
+const root = fileURLToPath(new URL('../../../', import.meta.url));
+const airports = new Set(JSON.parse(readFileSync(new URL('../airports.json', import.meta.url), 'utf8')).a.map((a) => a[0]));
+
+// Exactly what the app writes (AppIdentity.webForecastFor + forecastWebLink), and what each opens.
+const EN = `${SITE}${ENGLISH.path}`;
+const page = (lang) => `${SITE}${PAGES.find((p) => p.lang === lang).path}`;
+const APP_LINKS = [
+  // Searched by airports: JFK → LHR, Mon 23 Nov 2026, 18:30 New York time.
+  [`${EN}?from=JFK&to=LHR&date=2026-11-23&time=18%3A30`,
+    { from: 'JFK', to: 'LHR', date: '2026-11-23', time: '18:30', flight: null, open: true }],
+  // Searched by flight number, or read from a pasted booking: the number rides along.
+  [`${EN}?from=JFK&to=LHR&date=2026-11-23&time=18%3A30&flight=BA112`,
+    { from: 'JFK', to: 'LHR', date: '2026-11-23', time: '18:30', flight: 'BA112', open: true }],
+  [`${EN}?from=SFO&to=NRT&date=2027-01-05&time=00%3A05&flight=NH7`,
+    { from: 'SFO', to: 'NRT', date: '2027-01-05', time: '00:05', flight: 'NH7', open: true }],
+  // The app in German, French, Spanish or Portuguese links the page in that language.
+  [`${page('de')}?from=GRU&to=FRA&date=2026-12-12&time=18%3A30&flight=LH507`,
+    { from: 'GRU', to: 'FRA', date: '2026-12-12', time: '18:30', flight: 'LH507', open: true }],
+  [`${page('fr')}?from=CDG&to=JFK&date=2026-12-01&time=10%3A15&flight=AF6`,
+    { from: 'CDG', to: 'JFK', date: '2026-12-01', time: '10:15', flight: 'AF6', open: true }],
+  [`${page('es')}?from=MAD&to=EZE&date=2026-12-01&time=23%3A55`,
+    { from: 'MAD', to: 'EZE', date: '2026-12-01', time: '23:55', flight: null, open: true }],
+  [`${page('pt')}?from=GRU&to=LIS&date=2026-12-01&time=09%3A00&flight=TP82`,
+    { from: 'GRU', to: 'LIS', date: '2026-12-01', time: '09:00', flight: 'TP82', open: true }],
+];
+
+test('links the app shares: the same route, day, departure time and flight number', () => {
+  for (const [link, want] of APP_LINKS) {
+    const url = new URL(link);
+    assert.deepEqual(readLink(url.search), want, link);
+    // Nothing the page does not read, and nothing personal: these five keys at most.
+    assert.deepEqual([...url.searchParams.keys()], ['from', 'to', 'date', 'time', ...(want.flight ? ['flight'] : [])], link);
+    assert.equal(url.hash, '', link);
+    // Both airports are in the page's list, so it opens the forecast without a lookup.
+    assert.ok(airports.has(want.from) && airports.has(want.to), link);
+    // The flight box takes the number as written.
+    if (want.flight) {
+      const parsed = Fl.parse(want.flight);
+      assert.ok(parsed, link);
+      assert.equal(`${parsed.code}${parsed.number}`, want.flight, link);
+    }
+    // It is the address the page itself shows for that forecast, character for character.
+    assert.equal(writeLink(want), url.search, link);
+  }
+});
+
+test('links the app shares point at pages that exist', () => {
+  // The app knows these five addresses (AppIdentity.webForecast and _webForecastIn); Japanese and
+  // Korean use the English page. Moving a page needs a redirect, or a new version of the app.
+  assert.equal(EN, 'https://juicypasta.github.io/jetcalm/turbulence-forecast/');
+  assert.deepEqual(Object.fromEntries(['de', 'fr', 'es', 'pt'].map((lang) => [lang, page(lang)])), {
+    de: 'https://juicypasta.github.io/jetcalm/de/turbulenzen-vorhersage/',
+    fr: 'https://juicypasta.github.io/jetcalm/fr/turbulences-avion/',
+    es: 'https://juicypasta.github.io/jetcalm/es/turbulencias-vuelo/',
+    pt: 'https://juicypasta.github.io/jetcalm/pt/turbulencia-voo/',
+  });
+  for (const [link] of APP_LINKS) {
+    const file = `${root}${new URL(link).pathname.slice(1)}index.html`;
+    assert.ok(existsSync(file), file);
+    // Every copy runs the English page's script, which reads the link.
+    assert.match(readFileSync(file, 'utf8'), /<script[^>]*\bsrc="(\.\.\/\.\.\/turbulence-forecast\/|\.\/|)app\.js"/, file);
+  }
+  assert.match(readFileSync(new URL('../app.js', import.meta.url), 'utf8'), /readLink\(location\.search\)/);
+});
+
+test('what people type or paste by hand', () => {
+  // Lower case, a one-digit hour, a flight number with a space, extra parameters.
+  assert.deepEqual(readLink('?from=jfk&to=Lhr&date=2026-11-23&time=6:05&flight=BA+112&utm_source=x'),
+    { from: 'JFK', to: 'LHR', date: '2026-11-23', time: '06:05', flight: 'BA 112', open: true });
+  // A plain colon in the time reads like the encoded one.
+  assert.equal(readLink('?from=JFK&to=LHR&date=2026-11-23&time=18:30').time, '18:30');
+  // Only a flight number: the page looks it up (no airports, no date, nothing opens yet).
+  assert.deepEqual(readLink('?flight=BA117'), { from: '', to: '', date: null, time: null, flight: 'BA117', open: false });
+  assert.deepEqual(readLink(''), { from: '', to: '', date: null, time: null, flight: null, open: false });
+});
+
+test('a malformed date or time leaves the form as it is', () => {
+  for (const [search, key] of [
+    ['?date=23.11.2026', 'date'], ['?date=2026-11-3', 'date'], ['?date=2026-11-23T18:30', 'date'],
+    ['?time=1830', 'time'], ['?time=18:30:00', 'time'], ['?time=6pm', 'time'], ['?time=', 'time'],
+  ]) assert.equal(readLink(search)[key], null, search);
+});
+
+test('the address the page writes reads back the same', () => {
+  const a = { from: 'JFK', to: 'LHR', date: '2026-11-23', time: '18:30', flight: 'BA112' };
+  assert.equal(writeLink(a), '?from=JFK&to=LHR&date=2026-11-23&time=18%3A30&flight=BA112');
+  assert.deepEqual(readLink(writeLink(a)), { ...a, open: true });
+  assert.equal(writeLink({ ...a, flight: null }), '?from=JFK&to=LHR&date=2026-11-23&time=18%3A30');
+  assert.deepEqual(readLink(writeLink({ ...a, flight: null })), { ...a, flight: null, open: true });
+});

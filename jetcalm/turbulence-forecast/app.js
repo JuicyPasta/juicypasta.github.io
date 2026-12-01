@@ -1,7 +1,8 @@
 // The page: airport pickers, data loading, rendering. Logic lives in forecast.js
-// (and flights.js for the flight-number box).
+// (flights.js for the flight-number box, link.js for the page's own address).
 import * as F from './forecast.js';
 import * as Fl from './flights.js';
+import { readLink, writeLink } from './link.js';
 import { EN } from './strings.js';
 
 const DATA_BASE = 'https://juicypasta.github.io/jetcalm-data/v1/';
@@ -508,10 +509,9 @@ async function run(from, to, push = true) {
   setError(null);
   const departure = F.zonedToUtc(origin.tz, +date[1], +date[2], +date[3], +time[1], +time[2]);
   if (push) {
-    const q = new URLSearchParams({ from: origin.iata, to: destination.iata, date: $('date').value, time: `${pad(+time[1])}:${time[2]}` });
-    const flight = flightParam(origin, destination);
-    if (flight) q.set('flight', flight);
-    history.replaceState(null, '', `?${q}`);
+    history.replaceState(null, '', writeLink({
+      from: origin.iata, to: destination.iata, date: $('date').value, time: `${pad(+time[1])}:${time[2]}`, flight: flightParam(origin, destination),
+    }));
   }
   const btn = $('go');
   btn.disabled = true;
@@ -554,13 +554,13 @@ async function main() {
     setError(T.errAirportList);
     return;
   }
-  const q = new URLSearchParams(location.search);
-  from.set(byIata.get((q.get('from') ?? '').toUpperCase()));
-  to.set(byIata.get((q.get('to') ?? '').toUpperCase()));
-  if (/^\d{4}-\d{2}-\d{2}$/.test(q.get('date') ?? '')) $('date').value = q.get('date');
-  if (/^\d{1,2}:\d{2}$/.test(q.get('time') ?? '')) $('time').value = q.get('time').padStart(5, '0');
-  await flight.restore(q.get('flight'), from.value, to.value);
-  if (from.value && to.value && q.get('date')) run(from, to, false);
+  const link = readLink(location.search);
+  from.set(byIata.get(link.from));
+  to.set(byIata.get(link.to));
+  if (link.date) $('date').value = link.date;
+  if (link.time) $('time').value = link.time;
+  await flight.restore(link.flight, from.value, to.value);
+  if (from.value && to.value && link.open) run(from, to, false);
   getManifest().catch(() => {});
   document.body.dataset.ready = '1';
 }
