@@ -24,12 +24,12 @@ export const CSS = `
 `;
 const USAGE = `usage: node _tools/app-live/switch.mjs <${Object.keys(APPS).join('|')}> [--write]`;
 
-export const storeUrl = (app, ct) => `https://apps.apple.com/app/id${app.id}?ct=web-${ct}&amp;mt=8`;
+export const storeUrl = (app, ct) => `https://apps.apple.com/app/id${app.id}?pt=126820905&amp;ct=web-${ct}&amp;mt=8`;
 
 // For the page tests: the page without this app's own App Store links (the ones the switch writes),
 // so "no store link" checks hold before and after the switch and still catch any other one.
 export const withoutOwnStoreLinks = (html, appKey) =>
-  html.replace(new RegExp(`https://apps\\.apple\\.com/app/id${APPS[appKey].id}\\?ct=web-[a-z0-9-]+&amp;mt=8`, 'g'), '');
+  html.replace(new RegExp(`https://apps\\.apple\\.com/app/id${APPS[appKey].id}\\?pt=126820905&amp;ct=web-[a-z0-9-]+&amp;mt=8`, 'g'), '');
 
 export function pageLang(html) {
   const m = html.match(/<html[^>]*\slang="([A-Za-z]+)/);

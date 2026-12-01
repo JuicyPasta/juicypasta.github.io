@@ -65,7 +65,7 @@ test('the level texts are the app\'s, word for word (Jetcalm/CLAUDE.md, tool/en_
 });
 
 test('App Store button with ct=web-questions, links to the forecast, map and tracker', () => {
-  assert.ok(html.includes('<a class="store-btn" href="https://apps.apple.com/app/id6838153728?ct=web-questions&amp;mt=8" rel="noopener">Download Jetcalm on the App Store</a>'));
+  assert.ok(html.includes('<a class="store-btn" href="https://apps.apple.com/app/id6838153728?pt=126820905&amp;ct=web-questions&amp;mt=8" rel="noopener">Download Jetcalm on the App Store</a>'));
   for (const href of ['../turbulence-forecast/', '../turbulence-map/', '../turbulence-tracker/', '../', '../privacy.html']) {
     assert.ok(html.includes(`href="${href}"`), href);
   }

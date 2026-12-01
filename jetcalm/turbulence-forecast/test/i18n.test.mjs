@@ -105,8 +105,8 @@ test('the page runs the English page\'s code, loads nothing else and tracks noth
 test('App Store button and FAQ link: the app\'s listing, campaign web-<lang>', () => {
   for (const page of PAGES) {
     const h = html(page);
-    assert.ok(h.includes(`<a class="store-btn" href="https://apps.apple.com/app/id6838153728?ct=web-${page.lang}&amp;mt=8" rel="noopener">`), page.path);
-    assert.ok(h.includes(`href="https://apps.apple.com/app/id6838153728?ct=web-${page.lang}-faq&amp;mt=8"`), page.path);
+    assert.ok(h.includes(`<a class="store-btn" href="https://apps.apple.com/app/id6838153728?pt=126820905&amp;ct=web-${page.lang}&amp;mt=8" rel="noopener">`), page.path);
+    assert.ok(h.includes(`href="https://apps.apple.com/app/id6838153728?pt=126820905&amp;ct=web-${page.lang}-faq&amp;mt=8"`), page.path);
   }
 });
 

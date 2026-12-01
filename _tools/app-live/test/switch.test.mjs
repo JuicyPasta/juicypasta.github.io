@@ -61,7 +61,7 @@ for (const [key, pages] of Object.entries(EXPECT)) {
     assert.deepEqual(changed, [...pages.map(([f]) => f), `${key}/style.css`].sort());
     for (const [f, ct, button, note] of pages) {
       const html = after[f];
-      const row = `<a class="store-btn" href="https://apps.apple.com/app/id${app.id}?ct=web-${ct}&amp;mt=8" rel="noopener">${button}</a> <span class="store-note">${note}</span>`;
+      const row = `<a class="store-btn" href="https://apps.apple.com/app/id${app.id}?pt=126820905&amp;ct=web-${ct}&amp;mt=8" rel="noopener">${button}</a> <span class="store-note">${note}</span>`;
       assert.equal(html.split(row).length - 1, 1, `${f}: one button, ${row}`);
       for (const re of COMING_SOON) assert.doesNotMatch(html, re, f);
       assert.doesNotMatch(withoutOwnStoreLinks(html, key), /apps\.apple\.com|play\.google\.com/, `${f}: no other store link`);
@@ -113,7 +113,7 @@ test('the link to the app page and what follows it stay', async () => {
   const dir = fresh();
   await main(['rotinia', '--write'], { root: dir, fetch: onSale(APPS.rotinia), ...quiet });
   const pt = readFileSync(join(dir, 'rotinia/pt/onde-aplicar-mounjaro/index.html'), 'utf8');
-  assert.ok(pt.includes('<p class="store-row"><a class="store-btn" href="https://apps.apple.com/app/id6838128762?ct=web-pt-mounjaro&amp;mt=8" rel="noopener">Baixar o Rotinia na App Store</a> <span class="store-note">iPhone e iPad.</span> <a href="../../">Sobre o Rotinia</a> (em inglês)</p>'));
+  assert.ok(pt.includes('<p class="store-row"><a class="store-btn" href="https://apps.apple.com/app/id6838128762?pt=126820905&amp;ct=web-pt-mounjaro&amp;mt=8" rel="noopener">Baixar o Rotinia na App Store</a> <span class="store-note">iPhone e iPad.</span> <a href="../../">Sobre o Rotinia</a> (em inglês)</p>'));
   const support = readFileSync(join(dir, 'rotinia/index.html'), 'utf8');
   assert.match(support, /<\/header>\n\n<p>Rotinia is a private log[^\n]*<\/p>\n<p class="store-row"><a class="store-btn"/);
 });
@@ -177,7 +177,7 @@ test('rotinia: rebuilding the drug pages after the switch keeps each page its ow
   execFileSync(process.execPath, [join(REPO, '_tools/rotinia-drug-pages/build.mjs'), join(dir, 'rotinia'), join(REPO, '_tools/rotinia-drug-pages/drugs.mjs')], { stdio: 'pipe' });
   for (const drug of ['mounjaro', 'ozempic', 'wegovy', 'zepbound']) {
     const html = readFileSync(join(dir, `rotinia/${drug}-injection-sites/index.html`), 'utf8');
-    assert.ok(html.includes(`href="https://apps.apple.com/app/id6838128762?ct=web-${drug}&amp;mt=8"`), drug);
+    assert.ok(html.includes(`href="https://apps.apple.com/app/id6838128762?pt=126820905&amp;ct=web-${drug}&amp;mt=8"`), drug);
     assert.ok(!html.includes('ct=web-glp1'), drug);
   }
   assert.equal(plan('rotinia', dir).changes.length, 0);

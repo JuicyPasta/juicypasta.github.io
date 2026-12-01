@@ -79,7 +79,7 @@ test('no promise words, no marketing words, no trackers', () => {
   assert.ok(!/\w!(\s|<)/.test(visible(html)), 'exclamation mark');
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'emoji');
   for (const t of ['googletagmanager', 'google-analytics', 'gtag(', 'facebook.net', 'plausible', 'cookie(']) assert.ok(!html.includes(t), t);
-  assert.ok(html.includes('apps.apple.com/app/id6838153728?ct=web-scorecard&amp;mt=8'));
+  assert.ok(html.includes('apps.apple.com/app/id6838153728?pt=126820905&amp;ct=web-scorecard&amp;mt=8'));
 });
 
 test('a thin or broken summary is refused', () => {

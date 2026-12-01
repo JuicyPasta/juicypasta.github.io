@@ -137,7 +137,7 @@ test('the same sections as the English page, in the same order', () => {
 });
 
 test('App Store button with ct=web-it-anxiety, the Italian forecast page for the forecast, and the rest', () => {
-  assert.ok(html.includes('<a class="store-btn" href="https://apps.apple.com/app/id6838153728?ct=web-it-anxiety&amp;mt=8" rel="noopener">Scarica Jetcalm dall’App Store</a>'));
+  assert.ok(html.includes('<a class="store-btn" href="https://apps.apple.com/app/id6838153728?pt=126820905&amp;ct=web-it-anxiety&amp;mt=8" rel="noopener">Scarica Jetcalm dall’App Store</a>'));
   assert.equal(html.match(/apps\.apple\.com/g).length, 1);
   for (const href of ['../turbolenze-aereo/', '../../turbulence-anxiety/', '../../is-turbulence-dangerous/', '../../turbulence-map/', '../../turbulence-tracker/', '../../', '../../privacy.html', '../../style.css', '../../turbulence-forecast/page.css', '../../icon.png']) {
     assert.ok(html.includes(`href="${href}"`), href);

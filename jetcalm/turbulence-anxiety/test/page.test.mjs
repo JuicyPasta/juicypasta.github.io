@@ -105,7 +105,7 @@ test('the sections: what it is (with the link to the questions page), on the day
 });
 
 test('App Store button with ct=web-anxiety, links to the forecast, the questions page and the rest', () => {
-  assert.ok(html.includes('<a class="store-btn" href="https://apps.apple.com/app/id6838153728?ct=web-anxiety&amp;mt=8" rel="noopener">Download Jetcalm on the App Store</a>'));
+  assert.ok(html.includes('<a class="store-btn" href="https://apps.apple.com/app/id6838153728?pt=126820905&amp;ct=web-anxiety&amp;mt=8" rel="noopener">Download Jetcalm on the App Store</a>'));
   assert.equal(html.match(/apps\.apple\.com/g).length, 1);
   for (const href of ['../turbulence-forecast/', '../is-turbulence-dangerous/', '../turbulence-map/', '../turbulence-tracker/', '../', '../privacy.html']) {
     assert.ok(html.includes(`href="${href}"`), href);
