@@ -39,6 +39,7 @@ https://juicypasta.github.io/rotinia/mounjaro-injection-sites/
 https://juicypasta.github.io/rotinia/wegovy-injection-sites/
 https://juicypasta.github.io/rotinia/ozempic-injection-sites/
 https://juicypasta.github.io/prefetch/
+https://juicypasta.github.io/macrospot/
 https://juicypasta.github.io/shortlinks/
 https://latecup.app/
 https://latecup.app/privacy.html

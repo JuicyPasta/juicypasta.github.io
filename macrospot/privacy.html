@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macrospot privacy policy</title>
+<meta name="description" content="Privacy policy for Macrospot, the macro tracker: no account, no ads, no analytics. Your log stays on your phone. A photo you choose to analyze is sent to the analysis service and to Anthropic's Claude.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+<img src="icon.png" alt="Macrospot app icon">
+<div><h1>Macrospot privacy policy</h1><p>Effective 2026-11-30</p></div>
+</header>
+
+<div class="card">
+<strong>In short:</strong> Macrospot has no account, no ads, no analytics and no tracking. Your log, your targets and your photos stay on your phone. One thing leaves it: when you ask the app to analyze a photo or a description of food, that photo or text is sent to my analysis service, which passes it to Anthropic's Claude to work out the numbers. My service keeps no photo and no text. Anthropic deletes what it receives within 30 days. The app asks you before the first one is sent.
+</div>
+
+<p>This policy covers the Macrospot app for iPhone and iPad ("Macrospot", "the app"), made by Jackson Darrow ("I").</p>
+
+<h2>What stays on your phone</h2>
+<ul>
+<li>Your profile (sex, age, height, weight, activity, goal, body fat if you entered it) and your targets.</li>
+<li>Your log: every entry with its name, amount, protein, carbs, fat, calories, meal and time.</li>
+<li>A copy of each photo you logged from. It is kept in the app's own storage and is not added to your photo library.</li>
+<li>Your settings, and the count of free scans you used today.</li>
+</ul>
+<p>None of this is sent to me or to anyone else. There is no account and no sign-in, so I have no way to see it. If you have your phone's own backup on (iCloud Backup), it includes the app's data like any other app's. Apple runs that backup under its terms and you control it in the phone's settings.</p>
+
+<h2>What is sent when you analyze a photo or a description</h2>
+<p>Nothing is sent until you have read the "Before your first photo" screen and pressed Continue. After that, each time you take or pick a photo, or type a description, the app sends one request that contains:</p>
+<ul>
+<li>the photo, or the text you typed, or both if you added a note to a photo;</li>
+<li>the app's version and build number, and that it is the iOS app;</li>
+<li>your phone's language setting (for example "en-US");</li>
+<li>a random ID that the app made up the first time you used photo logging. It stands for this copy of the app. It is not your name, your Apple Account, an advertising ID or an identifier of your phone.</li>
+</ul>
+<p>The request never contains:</p>
+<ul>
+<li><strong>Health data.</strong> Nothing from Apple Health, and nothing from your profile, your targets or your log.</li>
+<li><strong>Your location.</strong> The app never asks for it. Before a photo is sent the app redraws it as a new image, so the information a camera stores inside a photo file (where and when it was taken, which phone took it) is left behind.</li>
+<li>Your name, email address or any contact detail. The app doesn't have them.</li>
+</ul>
+<p>Entering numbers by hand sends nothing.</p>
+
+<h2>Where it goes and how long it is kept</h2>
+<ul>
+<li><strong>My analysis service.</strong> It receives the request, passes the photo or text to Anthropic's Claude, and sends the answer back to your phone. It keeps no photo and no text once it has answered. It does keep two small things, both tied only to the random ID: a count of how many requests that ID made today (to stop abuse), and a log line with the size of the request, how long it took, whether it worked, what kind of picture it was (a meal, a receipt, a label or none) and how many foods were found.</li>
+<li><strong>Anthropic.</strong> The photo or text goes to Anthropic's Claude through its API. Anthropic deletes API inputs and outputs within 30 days and does not use them to train its models. If something is flagged as breaking its usage policy, Anthropic may keep that content for up to 2 years. See <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>.</li>
+</ul>
+<p>The service runs on Supabase. Like any web host, it sees the IP address a request comes from. My code does not save it.</p>
+<p>Please don't photograph anything you wouldn't want sent, such as a receipt with a full card number on it.</p>
+
+<h2>Apple Health</h2>
+<p>Apple Health is off until you turn it on. When it is on, Macrospot writes the protein, carbs, fat and calories of each entry you log to Apple Health on your phone. That is all it does there: it only writes, it never reads anything from Health and it never asks for permission to. What it writes stays in Apple Health under Apple's terms. It is not sent to me, to the analysis service or to anyone else, and it is never used for advertising. You can turn it off in Macrospot's Settings or in the Health app, and the app offers to remove what it wrote.</p>
+
+<h2>Purchases</h2>
+<p>Macrospot Pro is bought through Apple's App Store. Apple processes the payment under its own privacy policy. I never see your name, email address or payment details. The app only learns from the App Store whether Pro is active.</p>
+
+<h2>No ads, no analytics, no tracking</h2>
+<p>The app contains no advertising, analytics, crash-reporting or tracking software. I don't sell or share personal data.</p>
+
+<h2>Deleting your data</h2>
+<p>Settings, Delete everything removes every entry and photo, your profile and your targets from the phone. If Apple Health was on, it also removes the food Macrospot wrote there. Deleting the app erases everything the app stored, the random ID included.</p>
+<p>There is nothing on a server to delete. The service holds no photo, no text, no log and no profile. The request counts and log lines carry only the random ID and I can't tell whose it is. Photos and text that Anthropic received are deleted by Anthropic on the schedule above.</p>
+
+<h2>Children</h2>
+<p>Macrospot is not directed at children. For anyone under 18 the calculator gives maintenance numbers only.</p>
+
+<h2>Email</h2>
+<p>If you email me for support, I receive your email address and whatever you write, and use it only to answer you.</p>
+
+<h2>Not medical advice</h2>
+<p>Macrospot's numbers are estimates. It is not a medical device and does not give medical advice.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be posted on this page with a new effective date. If the app ever starts sending anything else, this page and the screen in the app change first.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy: <a href="mailto:dangochains@googlegroups.com?subject=Macrospot%20privacy">dangochains@googlegroups.com</a> (my support address for all my apps; please put "Macrospot" in the subject).</p>
+
+<footer>
+<p><a href="./">Macrospot support</a></p>
+</footer>
+</main>
+</body>
+</html>
