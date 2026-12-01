@@ -1,0 +1,9 @@
+{
+  "rule": "New York City is always named. Another metro is named once at least half of its late independents are confirmed, and stays named until that falls under 45%. Written by _tools/latecup-pages/build.mjs, which reads it back on its next run.",
+  "named": [
+    {"id":"nyc","name":"New York City"},
+    {"id":"austin","name":"Austin","since":"2026-11-30"},
+    {"id":"phoenix","name":"Phoenix","since":"2026-11-30"},
+    {"id":"sandiego","name":"San Diego","since":"2026-11-30"}
+  ]
+}
