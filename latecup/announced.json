@@ -3,9 +3,17 @@
   "named": [
     {"id":"nyc","name":"New York City"},
     {"id":"austin","name":"Austin","since":"2026-11-30"},
+    {"id":"denver","name":"Denver","since":"2026-12-01"},
+    {"id":"houston","name":"Houston","since":"2026-12-01"},
+    {"id":"vegas","name":"Las Vegas","since":"2026-12-01"},
+    {"id":"twincities","name":"Minneapolis-St. Paul","since":"2026-12-01"},
+    {"id":"nashville","name":"Nashville","since":"2026-12-01"},
+    {"id":"nola","name":"New Orleans","since":"2026-12-01"},
+    {"id":"orlando","name":"Orlando","since":"2026-12-01"},
     {"id":"phoenix","name":"Phoenix","since":"2026-11-30"},
     {"id":"pittsburgh","name":"Pittsburgh","since":"2026-11-30"},
     {"id":"raleigh","name":"Raleigh-Durham","since":"2026-11-30"},
-    {"id":"sandiego","name":"San Diego","since":"2026-11-30"}
+    {"id":"sandiego","name":"San Diego","since":"2026-11-30"},
+    {"id":"dc","name":"Washington DC","since":"2026-12-01"}
   ]
 }
