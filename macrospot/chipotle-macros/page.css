@@ -1,0 +1,55 @@
+/* The Chipotle macros page, on top of ../style.css. Same look as ../macro-calculator/page.css. */
+:root{--protein:#2b6249;--carbs:#b06a12;--fat:#6b55b5}
+@media (prefers-color-scheme:dark){:root{--protein:#8fd0ae;--carbs:#f0b260;--fat:#b9a6f5}}
+[hidden]{display:none!important}
+header a{color:inherit;text-decoration:none}
+.brand{font-size:22px;font-weight:700;margin:0;color:var(--ink)}
+h1{font-size:30px;margin:8px 0 8px}
+.lead{color:var(--muted);margin-bottom:8px}
+.small{font-size:14px}
+.muted{color:var(--muted)}
+
+form.card{display:flex;flex-direction:column;gap:18px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-weight:700;font-size:16px;padding:0;margin-bottom:6px;display:block}
+.hint{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+
+.segs{display:grid;gap:6px}
+.segs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.segs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.segs.portion{margin-top:6px;max-width:320px}
+.segs label{cursor:pointer;min-width:0;position:relative;display:flex}
+.segs input{position:absolute;opacity:0;pointer-events:none}
+.segs span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 6px;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:15px;line-height:1.25}
+.segs span small{font-weight:400;font-size:13px;color:var(--muted)}
+.segs input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+.segs input:checked+span small{color:inherit;opacity:.85}
+@media (prefers-color-scheme:dark){.segs input:checked+span{color:#0b2a1c}}
+.segs input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.segs input:disabled+span{opacity:.4;cursor:not-allowed}
+@media (max-width:420px){.segs.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.result .kicker{margin:0;font-weight:700;font-size:15px;color:var(--muted)}
+.result .big{margin:2px 0 12px;font-size:40px;font-weight:800;line-height:1.15}
+.result .big small{font-size:18px;font-weight:600;color:var(--muted)}
+.result p:last-child{margin-bottom:0}
+.macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.macro{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.macro.protein{border-top-color:var(--protein)}
+.macro.carbs{border-top-color:var(--carbs)}
+.macro.fat{border-top-color:var(--fat)}
+.m-name{display:block;font-size:14px;font-weight:700}
+.m-g{display:block;font-size:26px;font-weight:800;line-height:1.2}
+.m-g small{font-size:15px;font-weight:600;color:var(--muted)}
+
+.table-wrap{overflow-x:auto;margin:0 0 12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+.nums th,.nums td{padding:8px 0 8px 10px;border-top:1px solid var(--line);vertical-align:top;text-align:left}
+.nums th:first-child{padding-left:0}
+.nums thead th{border-top:0;font-size:14px;color:var(--muted)}
+.nums td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nums thead th:not(:first-child){text-align:right}
+.nums tbody th{font-weight:600}
+.ingredients td:nth-child(2){text-align:left;color:var(--muted)}
+.ingredients thead th:nth-child(2){text-align:left}
+.faq h3{margin-top:18px}

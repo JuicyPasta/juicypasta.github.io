@@ -158,6 +158,6 @@ test('nothing leaves the browser and nothing is stored', () => {
   const loaded = [...html.matchAll(/<(?:script|link|img|iframe)[^>]*?(?:src|href)="([^"]+)"/g)]
     .filter((m) => !/rel="(canonical|alternate)"/.test(m[0])).map((m) => m[1]);
   assert.deepEqual(loaded.sort(), ['../icon.png', '../icon.png', '../style.css', 'app.js', 'page.css'].sort());
-  // Links a reader can follow: the support page.
-  assert.deepEqual([...new Set([...html.split('<body>')[1].matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]))], ['../']);
+  // Links a reader can follow: the support page, and the Chipotle macros page (2026-12-02).
+  assert.deepEqual([...new Set([...html.split('<body>')[1].matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]))], ['../', '../chipotle-macros/']);
 });

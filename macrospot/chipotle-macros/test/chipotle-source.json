@@ -1,0 +1,111 @@
+{
+  "read": "2026-12-02",
+  "what": "Chipotle's published nutrition numbers (US), read for the web page https://juicypasta.github.io/macrospot/chipotle-macros/. The page uses the calculator rows; the PDF rows are the cross-check.",
+  "units": "kcal, then grams of protein, carbs and fat, for one standard portion as Chipotle lists it",
+  "sources": {
+    "calculator": {
+      "url": "https://www.chipotle.com/nutrition-calculator",
+      "pagesRead": [
+        "https://www.chipotle.com/nutrition-calculator/burrito-bowl",
+        "https://www.chipotle.com/nutrition-calculator/burrito",
+        "https://www.chipotle.com/nutrition-calculator/tacos",
+        "https://www.chipotle.com/nutrition-calculator/salad"
+      ],
+      "how": "Read 2026-12-02 about 12:20 ET in Chrome (Personal profile) from the calculator's rendered ingredient tables (cal, fat, protein, carbs; whole numbers). Double protein checked on the bowl page: Chicken with Double selected shows 360 cal, 14 g fat, 64 g protein, 0 g carbs, exactly twice the Normal row. Proteins offer Normal or Double; no other ingredient showed a double option."
+    },
+    "pdf": {
+      "url": "https://www.chipotle.com/content/dam/chipotle/menu/nutrition/US-Nutrition-Facts-Paper-Menu-3-2025.pdf",
+      "linkedFrom": "the calculator's \"Full Nutrition Facts\" link (getNutritionFacts path on chipotle.com/nutrition-calculator)",
+      "fetched": "2026-12-02",
+      "bytes": 387549,
+      "sha256": "b1836d0f05a41ca8b5e17e16f2dc571c0cc10756b7fc098c29660f6d1e5d5d0c",
+      "pdfCreationDate": "2024-10-16",
+      "how": "curl, then pdftotext -layout; the adult \"nutrition facts\" table on page 2"
+    }
+  },
+  "calculator": {
+    "chicken": { "name": "Chicken", "group": "protein", "portion": "4 oz", "kcal": 180, "protein": 32, "carbs": 0, "fat": 7 },
+    "steak": { "name": "Steak", "group": "protein", "portion": "4 oz", "kcal": 150, "protein": 21, "carbs": 1, "fat": 6 },
+    "barbacoa": { "name": "Beef barbacoa", "group": "protein", "portion": "4 oz", "kcal": 170, "protein": 24, "carbs": 2, "fat": 7 },
+    "carnitas": { "name": "Carnitas", "group": "protein", "portion": "4 oz", "kcal": 210, "protein": 23, "carbs": 0, "fat": 12 },
+    "sofritas": { "name": "Sofritas", "group": "protein", "portion": "4 oz", "kcal": 150, "protein": 8, "carbs": 9, "fat": 10 },
+    "whiteRice": { "name": "White rice", "group": "rice", "portion": "4 oz", "kcal": 210, "protein": 4, "carbs": 40, "fat": 4 },
+    "brownRice": { "name": "Brown rice", "group": "rice", "portion": "4 oz", "kcal": 210, "protein": 4, "carbs": 36, "fat": 6 },
+    "blackBeans": { "name": "Black beans", "group": "beans", "portion": "4 oz", "kcal": 130, "protein": 8, "carbs": 22, "fat": 2 },
+    "pintoBeans": { "name": "Pinto beans", "group": "beans", "portion": "4 oz", "kcal": 130, "protein": 8, "carbs": 21, "fat": 2 },
+    "freshTomatoSalsa": { "name": "Fresh tomato salsa", "group": "salsa", "portion": "4 oz", "kcal": 25, "protein": 0, "carbs": 4, "fat": 0 },
+    "cornSalsa": { "name": "Roasted chili-corn salsa", "group": "salsa", "portion": "4 oz", "kcal": 80, "protein": 3, "carbs": 16, "fat": 2 },
+    "greenSalsa": { "name": "Tomatillo-green chili salsa", "group": "salsa", "portion": "2 fl oz", "kcal": 15, "protein": 0, "carbs": 4, "fat": 0 },
+    "redSalsa": { "name": "Tomatillo-red chili salsa", "group": "salsa", "portion": "2 fl oz", "kcal": 30, "protein": 0, "carbs": 4, "fat": 0 },
+    "fajitaVeggies": { "name": "Fajita veggies", "group": "topping", "portion": "2 oz", "kcal": 20, "protein": 1, "carbs": 5, "fat": 0 },
+    "sourCream": { "name": "Sour cream", "group": "topping", "portion": "2 oz", "kcal": 110, "protein": 2, "carbs": 2, "fat": 9 },
+    "cheese": { "name": "Cheese", "group": "topping", "portion": "1 oz", "kcal": 110, "protein": 6, "carbs": 1, "fat": 8 },
+    "lettuce": { "name": "Romaine lettuce", "group": "topping", "portion": "1 oz", "kcal": 5, "protein": 0, "carbs": 1, "fat": 0 },
+    "guacamole": { "name": "Guacamole", "group": "topping", "portion": "4 oz", "kcal": 230, "protein": 2, "carbs": 8, "fat": 22 },
+    "queso": { "name": "Queso blanco", "group": "topping", "portion": "2 oz", "kcal": 120, "protein": 5, "carbs": 4, "fat": 9 },
+    "vinaigrette": { "name": "Chipotle-honey vinaigrette", "group": "extra", "portion": "2 fl oz", "kcal": 220, "protein": 1, "carbs": 18, "fat": 16 },
+    "burritoTortilla": { "name": "Burrito tortilla", "group": "tortilla", "portion": "1", "kcal": 320, "protein": 8, "carbs": 50, "fat": 9 },
+    "cornTortillas": { "name": "Crispy corn tortillas", "group": "tortilla", "portion": "3", "kcal": 200, "protein": 3, "carbs": 29, "fat": 9 },
+    "flourTortillas": { "name": "Soft flour tortillas", "group": "tortilla", "portion": "3", "kcal": 250, "protein": 7, "carbs": 40, "fat": 8 },
+    "chips": { "name": "Chips", "group": "extra", "portion": "regular, 4 oz", "kcal": 540, "protein": 7, "carbs": 73, "fat": 25 },
+    "chipsGuac": { "name": "Chips and guacamole", "group": "extra", "portion": "regular", "kcal": 770, "protein": 9, "carbs": 81, "fat": 47 }
+  },
+  "calculatorNotes": {
+    "portions": "The calculator shows no weights; the portion column is the PDF's (taco tortillas: the calculator's tacos row is for the order of three).",
+    "salad": "The salad page lists Romaine Lettuce (5 cal, 0 g fat, 0 g protein, 1 g carbs) as its one included ingredient, the same row as the lettuce topping. The vinaigrette row is on the salad page, marked \"Served on the Side\".",
+    "veggie": "Veggie shows 0 cal and \"Includes Guacamole\": the guacamole row is what it adds.",
+    "alsoListedNotUsed": {
+      "smokedBrisket": { "kcal": 360, "protein": 22, "carbs": 6, "fat": 27, "why": "limited-time item, left off the page" },
+      "chiliLimeChips": { "kcal": 550, "protein": 9, "carbs": 68, "fat": 27 },
+      "largeChips": { "kcal": 810, "protein": 11, "carbs": 110, "fat": 38 },
+      "largeChipsLargeGuacamole": { "kcal": 1270, "protein": 15, "carbs": 126, "fat": 82 },
+      "chipsFreshTomatoSalsa": { "kcal": 565, "protein": 7, "carbs": 74, "fat": 25 },
+      "chipsRedSalsa": { "kcal": 570, "protein": 7, "carbs": 77, "fat": 25 },
+      "chipsGreenSalsa": { "kcal": 555, "protein": 7, "carbs": 77, "fat": 25 },
+      "quesadilla": "on the calculator, but its tortilla row was not read, so the page leaves quesadillas out"
+    }
+  },
+  "pdf": {
+    "Flour Tortilla (burrito)": { "portion": "1 ea", "kcal": 320, "protein": 8, "carbs": 50, "fat": 9 },
+    "Flour Tortilla (taco)": { "portion": "1 ea", "kcal": 80, "protein": 2, "carbs": 13, "fat": 2.5 },
+    "Crispy Corn Tortilla": { "portion": "1 ea", "kcal": 70, "protein": 1, "carbs": 10, "fat": 3 },
+    "Cilantro-Lime Brown Rice": { "portion": "4 oz", "kcal": 210, "protein": 4, "carbs": 36, "fat": 6 },
+    "Cilantro-Lime White Rice": { "portion": "4 oz", "kcal": 210, "protein": 4, "carbs": 40, "fat": 4 },
+    "Black Beans": { "portion": "4 oz", "kcal": 130, "protein": 8, "carbs": 22, "fat": 1.5 },
+    "Pinto Beans": { "portion": "4 oz", "kcal": 130, "protein": 8, "carbs": 21, "fat": 1.5 },
+    "Fajita Vegetables": { "portion": "2 oz", "kcal": 20, "protein": 1, "carbs": 5, "fat": 0 },
+    "Barbacoa": { "portion": "4 oz", "kcal": 170, "protein": 24, "carbs": 2, "fat": 7 },
+    "Chicken": { "portion": "4 oz", "kcal": 180, "protein": 32, "carbs": 0, "fat": 7 },
+    "Carnitas": { "portion": "4 oz", "kcal": 210, "protein": 23, "carbs": 0, "fat": 12 },
+    "Steak": { "portion": "4 oz", "kcal": 150, "protein": 21, "carbs": 1, "fat": 6 },
+    "Sofritas": { "portion": "4 oz", "kcal": 150, "protein": 8, "carbs": 9, "fat": 10 },
+    "Fresh Tomato Salsa": { "portion": "4 oz", "kcal": 25, "protein": 0, "carbs": 4, "fat": 0 },
+    "Roasted Chili-Corn Salsa": { "portion": "4 oz", "kcal": 80, "protein": 3, "carbs": 16, "fat": 1.5 },
+    "Tomatillo-Green Chili Salsa": { "portion": "2 fl oz", "kcal": 15, "protein": 0, "carbs": 4, "fat": 0 },
+    "Tomatillo-Red Chili Salsa": { "portion": "2 fl oz", "kcal": 30, "protein": 0, "carbs": 4, "fat": 0 },
+    "Cheese": { "portion": "1 oz", "kcal": 110, "protein": 6, "carbs": 1, "fat": 8 },
+    "Sour Cream": { "portion": "2 oz", "kcal": 110, "protein": 2, "carbs": 2, "fat": 9 },
+    "Guacamole (topping/side)": { "portion": "4 oz", "kcal": 230, "protein": 2, "carbs": 8, "fat": 22 },
+    "Queso Blanco (entree)": { "portion": "2 oz", "kcal": 120, "protein": 5, "carbs": 4, "fat": 9 },
+    "Supergreens Salad Mix": { "portion": "3 oz", "kcal": 15, "protein": 1, "carbs": 3, "fat": 0 },
+    "Romaine Lettuce (tacos)": { "portion": "1 oz", "kcal": 5, "protein": 0, "carbs": 1, "fat": 0 },
+    "Chips (regular)": { "portion": "4 oz", "kcal": 540, "protein": 7, "carbs": 73, "fat": 25 },
+    "Chips (large)": { "portion": "6 oz", "kcal": 810, "protein": 11, "carbs": 110, "fat": 38 },
+    "Chipotle-Honey Vinaigrette": { "portion": "2 fl oz", "kcal": 220, "protein": 1, "carbs": 18, "fat": 16 }
+  },
+  "calculatorVsPdf": [
+    "Black beans, pinto beans, roasted chili-corn salsa: fat 2 g on the calculator, 1.5 g in the PDF (the calculator shows whole grams).",
+    "Taco tortillas, the order of three: crispy corn 200 kcal, 3 g protein, 29 g carbs, 9 g fat on the calculator; 3 x the PDF's single tortilla is 210, 3, 30, 9. Soft flour 250, 7, 40, 8 on the calculator; 3 x the PDF's is 240, 6, 39, 7.5.",
+    "Salad base: the calculator's salad has Romaine Lettuce, 5 kcal; the PDF lists a Supergreens Salad Mix, 3 oz, 15 kcal. The page follows the calculator.",
+    "Everything else on the page is the same in both."
+  ],
+  "analyzerReference": {
+    "file": "/Users/jackson/code/Projects/Macrospot/analyzer/prompt.md, section \"Chipotle reference\"",
+    "matches": "Chicken, steak, carnitas, barbacoa, sofritas, both rices, fajita veggies, fresh tomato salsa, green salsa, sour cream, cheese, guacamole, queso blanco, lettuce, burrito tortilla, chips, chips and guacamole: the same as the PDF and the calculator.",
+    "differences": [
+      "Red salsa: the analyzer has 30/0/4/1 (fat 1 g). Chipotle's PDF and calculator both say 0 g fat (the PDF's 1 in that row is dietary fiber). The analyzer row looks wrong by 1 g of fat.",
+      "Black beans, pinto beans, corn salsa: the analyzer has fat 1.5 g (the PDF's number); the calculator and this page say 2 g. Both are Chipotle's; a bowl with beans comes out 0.5 g of fat lower in the app than on the page.",
+      "Not in the analyzer reference: chipotle-honey vinaigrette, taco tortillas, the salad base."
+    ]
+  }
+}

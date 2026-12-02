@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chipotle Macros: Bowl, Burrito and Tacos Protein, Carbs and Fat</title>
+<meta name="description" content="Chipotle macros for a bowl, burrito, tacos or salad: pick what goes in it and see calories, protein, carbs and fat add up, from Chipotle's own numbers.">
+<link rel="canonical" href="https://juicypasta.github.io/macrospot/chipotle-macros/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Macrospot">
+<meta property="og:title" content="Chipotle macros: bowl, burrito and tacos">
+<meta property="og:description" content="Pick the entree, protein, rice, beans, salsas and toppings and see the calories, protein, carbs and fat add up, from Chipotle's published nutrition information.">
+<meta property="og:url" content="https://juicypasta.github.io/macrospot/chipotle-macros/">
+<meta property="og:image" content="https://juicypasta.github.io/macrospot/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2b6249">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="page.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Macrospot Chipotle macros","url":"https://juicypasta.github.io/macrospot/chipotle-macros/","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Adds up calories, protein, carbs and fat for a Chipotle bowl, burrito, tacos or salad from Chipotle's published nutrition information."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much protein is in a Chipotle chicken bowl?","acceptedAnswer":{"@type":"Answer","text":"50 g with the usual build: chicken, white rice, black beans, fresh tomato salsa, cheese and lettuce. The chicken is 32 g of that. The whole bowl is 660 kcal, 68 g of carbs and 21 g of fat. Double chicken takes it to 82 g of protein and 840 kcal."}},{"@type":"Question","name":"How many calories are in a Chipotle burrito bowl?","acceptedAnswer":{"@type":"Answer","text":"Depends on what goes in it. The usual chicken bowl is 660 kcal. Guacamole adds 230, queso blanco 120, sour cream 110 and cheese 110. The salsas, lettuce and fajita veggies are 5 to 80 kcal each."}},{"@type":"Question","name":"Does a bowl or a burrito have better macros?","acceptedAnswer":{"@type":"Answer","text":"The fillings are the same either way. The burrito adds a tortilla: 320 kcal, 8 g of protein, 50 g of carbs and 9 g of fat. So the chicken burrito is 980 kcal against the bowl's 660."}},{"@type":"Question","name":"Which Chipotle protein has the most protein?","acceptedAnswer":{"@type":"Answer","text":"Chicken, at 32 g in a 180 kcal scoop. Barbacoa has 24 g, carnitas 23 g, steak 21 g and sofritas 8 g. Double is twice the scoop and twice the numbers."}},{"@type":"Question","name":"How accurate are these Chipotle macros?","acceptedAnswer":{"@type":"Answer","text":"They're Chipotle's published numbers for standard portions, added up. A real scoop can be bigger or smaller than standard, so the total is close rather than exact. If your bowl felt heavy, it probably was."}}]}
+</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+<header>
+<a href="../"><img src="../icon.png" alt="Macrospot" width="64" height="64"></a>
+<div><p class="brand"><a href="../">Macrospot</a></p><p>Free, no ads, no sign-up</p></div>
+</header>
+
+<h1>Chipotle macros for bowls, burritos, tacos and salads</h1>
+<p class="lead">Pick what goes in it and the calories, protein, carbs and fat add up as you go. The numbers are from Chipotle's published nutrition information, read 2026-12-02. It starts on the usual chicken bowl.</p>
+
+<form id="order" class="card" autocomplete="off">
+  <fieldset class="field">
+    <legend>Entree</legend>
+    <div class="segs two" id="entree">
+      <label><input type="radio" name="entree" value="bowl" checked><span>Burrito bowl</span></label>
+      <label><input type="radio" name="entree" value="burrito"><span>Burrito</span></label>
+      <label><input type="radio" name="entree" value="tacos"><span>Tacos</span></label>
+      <label><input type="radio" name="entree" value="salad"><span>Salad</span></label>
+    </div>
+    <p class="hint" id="entree-hint">No tortilla, so nothing extra to count.</p>
+  </fieldset>
+
+  <fieldset class="field" id="f-tortilla" hidden>
+    <legend>Tortillas (three tacos)</legend>
+    <div class="segs two">
+      <label><input type="radio" name="tortilla" value="cornTortillas" checked><span>Crispy corn <small data-kcal="cornTortillas">200 kcal</small></span></label>
+      <label><input type="radio" name="tortilla" value="flourTortillas"><span>Soft flour <small data-kcal="flourTortillas">250 kcal</small></span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="field">
+    <legend>Protein</legend>
+    <div class="segs three" id="protein">
+      <label><input type="radio" name="protein" value="chicken" checked><span>Chicken <small data-kcal="chicken">180 kcal</small></span></label>
+      <label><input type="radio" name="protein" value="steak"><span>Steak <small data-kcal="steak">150 kcal</small></span></label>
+      <label><input type="radio" name="protein" value="barbacoa"><span>Barbacoa <small data-kcal="barbacoa">170 kcal</small></span></label>
+      <label><input type="radio" name="protein" value="carnitas"><span>Carnitas <small data-kcal="carnitas">210 kcal</small></span></label>
+      <label><input type="radio" name="protein" value="sofritas"><span>Sofritas <small data-kcal="sofritas">150 kcal</small></span></label>
+      <label><input type="radio" name="protein" value="none"><span>Veggie <small>no meat</small></span></label>
+    </div>
+    <div class="segs two portion" id="portion">
+      <label><input type="radio" name="portion" value="normal" checked><span>Normal</span></label>
+      <label><input type="radio" name="portion" value="double"><span>Double</span></label>
+    </div>
+    <p class="hint" id="protein-hint">Double is twice the scoop and exactly twice the numbers.</p>
+  </fieldset>
+
+  <fieldset class="field">
+    <legend>Rice</legend>
+    <div class="segs three" id="rice">
+      <label><input type="radio" name="rice" value="whiteRice" checked><span>White <small data-kcal="whiteRice">210 kcal</small></span></label>
+      <label><input type="radio" name="rice" value="brownRice"><span>Brown <small data-kcal="brownRice">210 kcal</small></span></label>
+      <label><input type="radio" name="rice" value="none"><span>No rice</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="field">
+    <legend>Beans</legend>
+    <div class="segs three" id="beans">
+      <label><input type="radio" name="beans" value="blackBeans" checked><span>Black <small data-kcal="blackBeans">130 kcal</small></span></label>
+      <label><input type="radio" name="beans" value="pintoBeans"><span>Pinto <small data-kcal="pintoBeans">130 kcal</small></span></label>
+      <label><input type="radio" name="beans" value="none"><span>No beans</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="field">
+    <legend>Salsas</legend>
+    <div class="segs two" id="salsas">
+      <label><input type="checkbox" name="salsa" value="freshTomatoSalsa" checked><span>Fresh tomato <small data-kcal="freshTomatoSalsa">25 kcal</small></span></label>
+      <label><input type="checkbox" name="salsa" value="cornSalsa"><span>Roasted chili-corn <small data-kcal="cornSalsa">80 kcal</small></span></label>
+      <label><input type="checkbox" name="salsa" value="greenSalsa"><span>Tomatillo-green <small data-kcal="greenSalsa">15 kcal</small></span></label>
+      <label><input type="checkbox" name="salsa" value="redSalsa"><span>Tomatillo-red <small data-kcal="redSalsa">30 kcal</small></span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="field">
+    <legend>Toppings</legend>
+    <div class="segs two" id="toppings">
+      <label><input type="checkbox" name="topping" value="fajitaVeggies"><span>Fajita veggies <small data-kcal="fajitaVeggies">20 kcal</small></span></label>
+      <label><input type="checkbox" name="topping" value="cheese" checked><span>Cheese <small data-kcal="cheese">110 kcal</small></span></label>
+      <label><input type="checkbox" name="topping" value="sourCream"><span>Sour cream <small data-kcal="sourCream">110 kcal</small></span></label>
+      <label><input type="checkbox" name="topping" value="lettuce" checked><span>Lettuce <small data-kcal="lettuce">5 kcal</small></span></label>
+      <label><input type="checkbox" name="topping" value="guacamole"><span>Guacamole <small data-kcal="guacamole">230 kcal</small></span></label>
+      <label><input type="checkbox" name="topping" value="queso"><span>Queso blanco <small data-kcal="queso">120 kcal</small></span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="field">
+    <legend>Extras</legend>
+    <div class="segs two" id="extras">
+      <label><input type="checkbox" name="extra" value="vinaigrette"><span>Chipotle-honey vinaigrette <small data-kcal="vinaigrette">220 kcal</small></span></label>
+      <label><input type="checkbox" name="extra" value="chips"><span>Chips <small data-kcal="chips">540 kcal</small></span></label>
+      <label><input type="checkbox" name="extra" value="chipsGuac"><span>Chips and guacamole <small data-kcal="chipsGuac">770 kcal</small></span></label>
+    </div>
+  </fieldset>
+</form>
+
+<section id="result" class="card result" aria-live="polite">
+<p class="kicker" id="r-name">Burrito bowl with chicken</p>
+<p class="big"><span id="r-kcal">660</span> <small>kcal</small></p>
+<div class="macros">
+<div class="macro protein"><span class="m-name">Protein</span><span class="m-g"><span id="r-protein">50</span> <small>g</small></span></div>
+<div class="macro carbs"><span class="m-name">Carbs</span><span class="m-g"><span id="r-carbs">68</span> <small>g</small></span></div>
+<div class="macro fat"><span class="m-name">Fat</span><span class="m-g"><span id="r-fat">21</span> <small>g</small></span></div>
+</div>
+<p class="small muted" id="r-parts">Counted: chicken, white rice, black beans, fresh tomato salsa, cheese, romaine lettuce.</p>
+<noscript><p class="small">Picking things needs JavaScript. The numbers above are the usual chicken bowl, and every ingredient is in the table below if you'd rather add it up yourself.</p></noscript>
+</section>
+
+<p>Don't have daily numbers yet? The <a href="../macro-calculator/">macro calculator</a> works them out from your height, weight, age and activity.</p>
+
+<h2 id="examples">A few orders, added up</h2>
+<p>Same math as the picker above, standard portions.</p>
+<div class="table-wrap">
+<table class="nums examples">
+<thead><tr><th scope="col">Order</th><th scope="col">kcal</th><th scope="col">Protein</th><th scope="col">Carbs</th><th scope="col">Fat</th></tr></thead>
+<tbody id="examples-body">
+<tr data-ex="chickenBowl"><th scope="row">Chicken bowl: chicken, white rice, black beans, fresh tomato salsa, cheese, lettuce</th><td>660</td><td>50 g</td><td>68 g</td><td>21 g</td></tr>
+<tr data-ex="chickenBowlGuac"><th scope="row">The same bowl with guacamole</th><td>890</td><td>52 g</td><td>76 g</td><td>43 g</td></tr>
+<tr data-ex="chickenBurrito"><th scope="row">Chicken burrito with the same fillings</th><td>980</td><td>58 g</td><td>118 g</td><td>30 g</td></tr>
+<tr data-ex="doubleChickenBowl"><th scope="row">Double chicken bowl, otherwise the same as the first</th><td>840</td><td>82 g</td><td>68 g</td><td>28 g</td></tr>
+<tr data-ex="chickenTacos"><th scope="row">Three crispy chicken tacos with fresh tomato salsa, cheese and lettuce</th><td>520</td><td>41 g</td><td>35 g</td><td>24 g</td></tr>
+<tr data-ex="steakSalad"><th scope="row">Steak salad with black beans, fajita veggies, fresh tomato salsa and the vinaigrette</th><td>550</td><td>31 g</td><td>51 g</td><td>24 g</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="ingredients">Chipotle's numbers, ingredient by ingredient</h2>
+<p>One standard portion of each. The taco tortillas are for the three in an order of tacos.</p>
+<div class="table-wrap">
+<table class="nums ingredients">
+<thead><tr><th scope="col">Ingredient</th><th scope="col">Portion</th><th scope="col">kcal</th><th scope="col">Protein</th><th scope="col">Carbs</th><th scope="col">Fat</th></tr></thead>
+<tbody id="ingredients-body">
+<tr data-id="chicken"><th scope="row">Chicken</th><td>4 oz</td><td>180</td><td>32 g</td><td>0 g</td><td>7 g</td></tr>
+<tr data-id="steak"><th scope="row">Steak</th><td>4 oz</td><td>150</td><td>21 g</td><td>1 g</td><td>6 g</td></tr>
+<tr data-id="barbacoa"><th scope="row">Beef barbacoa</th><td>4 oz</td><td>170</td><td>24 g</td><td>2 g</td><td>7 g</td></tr>
+<tr data-id="carnitas"><th scope="row">Carnitas</th><td>4 oz</td><td>210</td><td>23 g</td><td>0 g</td><td>12 g</td></tr>
+<tr data-id="sofritas"><th scope="row">Sofritas</th><td>4 oz</td><td>150</td><td>8 g</td><td>9 g</td><td>10 g</td></tr>
+<tr data-id="whiteRice"><th scope="row">White rice</th><td>4 oz</td><td>210</td><td>4 g</td><td>40 g</td><td>4 g</td></tr>
+<tr data-id="brownRice"><th scope="row">Brown rice</th><td>4 oz</td><td>210</td><td>4 g</td><td>36 g</td><td>6 g</td></tr>
+<tr data-id="blackBeans"><th scope="row">Black beans</th><td>4 oz</td><td>130</td><td>8 g</td><td>22 g</td><td>2 g</td></tr>
+<tr data-id="pintoBeans"><th scope="row">Pinto beans</th><td>4 oz</td><td>130</td><td>8 g</td><td>21 g</td><td>2 g</td></tr>
+<tr data-id="freshTomatoSalsa"><th scope="row">Fresh tomato salsa</th><td>4 oz</td><td>25</td><td>0 g</td><td>4 g</td><td>0 g</td></tr>
+<tr data-id="cornSalsa"><th scope="row">Roasted chili-corn salsa</th><td>4 oz</td><td>80</td><td>3 g</td><td>16 g</td><td>2 g</td></tr>
+<tr data-id="greenSalsa"><th scope="row">Tomatillo-green chili salsa</th><td>2 fl oz</td><td>15</td><td>0 g</td><td>4 g</td><td>0 g</td></tr>
+<tr data-id="redSalsa"><th scope="row">Tomatillo-red chili salsa</th><td>2 fl oz</td><td>30</td><td>0 g</td><td>4 g</td><td>0 g</td></tr>
+<tr data-id="fajitaVeggies"><th scope="row">Fajita veggies</th><td>2 oz</td><td>20</td><td>1 g</td><td>5 g</td><td>0 g</td></tr>
+<tr data-id="cheese"><th scope="row">Cheese</th><td>1 oz</td><td>110</td><td>6 g</td><td>1 g</td><td>8 g</td></tr>
+<tr data-id="sourCream"><th scope="row">Sour cream</th><td>2 oz</td><td>110</td><td>2 g</td><td>2 g</td><td>9 g</td></tr>
+<tr data-id="lettuce"><th scope="row">Romaine lettuce</th><td>1 oz</td><td>5</td><td>0 g</td><td>1 g</td><td>0 g</td></tr>
+<tr data-id="guacamole"><th scope="row">Guacamole</th><td>4 oz</td><td>230</td><td>2 g</td><td>8 g</td><td>22 g</td></tr>
+<tr data-id="queso"><th scope="row">Queso blanco</th><td>2 oz</td><td>120</td><td>5 g</td><td>4 g</td><td>9 g</td></tr>
+<tr data-id="burritoTortilla"><th scope="row">Burrito tortilla</th><td>1</td><td>320</td><td>8 g</td><td>50 g</td><td>9 g</td></tr>
+<tr data-id="cornTortillas"><th scope="row">Crispy corn tortillas</th><td>3</td><td>200</td><td>3 g</td><td>29 g</td><td>9 g</td></tr>
+<tr data-id="flourTortillas"><th scope="row">Soft flour tortillas</th><td>3</td><td>250</td><td>7 g</td><td>40 g</td><td>8 g</td></tr>
+<tr data-id="vinaigrette"><th scope="row">Chipotle-honey vinaigrette</th><td>2 fl oz</td><td>220</td><td>1 g</td><td>18 g</td><td>16 g</td></tr>
+<tr data-id="chips"><th scope="row">Chips</th><td>regular, 4 oz</td><td>540</td><td>7 g</td><td>73 g</td><td>25 g</td></tr>
+<tr data-id="chipsGuac"><th scope="row">Chips and guacamole</th><td>regular</td><td>770</td><td>9 g</td><td>81 g</td><td>47 g</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="source">Where the numbers come from</h2>
+<p id="source-line">Every number here is from Chipotle's published nutrition information, read 2026-12-02: the <a href="https://www.chipotle.com/nutrition-calculator">nutrition calculator</a> on chipotle.com, checked against the <a href="https://www.chipotle.com/content/dam/chipotle/menu/nutrition/US-Nutrition-Facts-Paper-Menu-3-2025.pdf">nutrition facts PDF</a> it links to. Where the two round differently (beans are 2 g of fat in the calculator and 1.5 g in the PDF), this page goes with the calculator. A salad counts its romaine once, as Chipotle's calculator does.</p>
+<p>The totals are for standard portions. Real scoops vary, sometimes by a lot, so a total is close, not exact. The calories are Chipotle's calorie numbers added up, which is why they don't always match 4, 4 and 9 kcal per gram of protein, carbs and fat.</p>
+<p>This page isn't affiliated with Chipotle.</p>
+
+<h2>Questions</h2>
+<section id="faq" class="faq">
+<h3>How much protein is in a Chipotle chicken bowl?</h3>
+<p>50 g with the usual build: chicken, white rice, black beans, fresh tomato salsa, cheese and lettuce. The chicken is 32 g of that. The whole bowl is 660 kcal, 68 g of carbs and 21 g of fat. Double chicken takes it to 82 g of protein and 840 kcal.</p>
+<h3>How many calories are in a Chipotle burrito bowl?</h3>
+<p>Depends on what goes in it. The usual chicken bowl is 660 kcal. Guacamole adds 230, queso blanco 120, sour cream 110 and cheese 110. The salsas, lettuce and fajita veggies are 5 to 80 kcal each.</p>
+<h3>Does a bowl or a burrito have better macros?</h3>
+<p>The fillings are the same either way. The burrito adds a tortilla: 320 kcal, 8 g of protein, 50 g of carbs and 9 g of fat. So the chicken burrito is 980 kcal against the bowl's 660.</p>
+<h3>Which Chipotle protein has the most protein?</h3>
+<p>Chicken, at 32 g in a 180 kcal scoop. Barbacoa has 24 g, carnitas 23 g, steak 21 g and sofritas 8 g. Double is twice the scoop and twice the numbers.</p>
+<h3>How accurate are these Chipotle macros?</h3>
+<p>They're Chipotle's published numbers for standard portions, added up. A real scoop can be bigger or smaller than standard, so the total is close rather than exact. If your bowl felt heavy, it probably was.</p>
+</section>
+
+<h2 id="about-app">Or take a photo of the receipt</h2>
+<p>Macrospot is an iPhone and iPad app I made because I wanted a macro tracker with nothing else in it. Take a photo of your Chipotle receipt and it does this same adding up from Chipotle's published numbers, and you check the result before anything is logged. It also works from a photo of the plate or a nutrition label. 3 scans a day are free, and there are no ads and no account.</p>
+<p class="store-row"><a class="store-btn" href="https://apps.apple.com/app/id6841261589?pt=126820905&amp;ct=web-chipotle&amp;mt=8" rel="noopener">Download Macrospot on the App Store</a> <span class="store-note">iPhone and iPad.</span></p>
+
+<footer>
+<p>No ads, no cookies, no tracking: everything is added up in your browser, and nothing you pick is stored or sent anywhere.</p>
+<p>Not affiliated with Chipotle. Macrospot is made by Jackson Darrow in New York City.</p>
+</footer>
+</main>
+</body>
+</html>
