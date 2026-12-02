@@ -1,5 +1,5 @@
 // The page's own numbers and words come from the calculator, and the page
-// keeps its promises: no dashes, no store link, nothing sent anywhere.
+// keeps its promises: no dashes, one store link (the App Store button), nothing sent anywhere.
 // Run: node --test macrospot/macro-calculator/test/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -119,25 +119,33 @@ test('the FAQ: its markup is its visible text, and its numbers are the calculato
 // Words about a later date. Put together from halves so that this file passes its own check.
 const LATER = new RegExp([`so${'on'}`, `on its ${'way'}`, `on the ${'way'}`, `stay ${'tuned'}`, `launch${'ing'}`, `not yet ${'(available|out)'}`].join('|'), 'i');
 
-test('the words: no dashes, nothing promised for later, no store link', () => {
+// The one store link since the app went on sale (2026-12-02): the App Store button in
+// "About Macrospot", with this page's campaign token so App Store Connect can credit it.
+const STORE = 'https://apps.apple.com/app/id6841261589?pt=126820905&amp;ct=web-calculator&amp;mt=8';
+
+test('the words: no dashes, nothing promised for later, one App Store link and no other store link', () => {
   for (const [name, text] of Object.entries(SHIPPED)) {
     assert.ok(!/[‒-―]/.test(text), `${name} has an en or em dash`);
     assert.ok(!LATER.test(text), `${name} talks about later`);
-    assert.ok(!/apps\.apple\.com|itunes\.apple\.com|play\.google\.com|testflight/i.test(text), `${name} links a store`);
+    assert.ok(!/apps\.apple\.com|itunes\.apple\.com|play\.google\.com|testflight/i.test(text.split(STORE).join('')), `${name} links a store other than the App Store button`);
   }
+  const storeLinks = [...html.matchAll(/href="([^"]*(?:apple\.com|play\.google\.com|testflight)[^"]*)"/gi)].map((m) => m[1]);
+  assert.deepEqual(storeLinks, [STORE], 'exactly one store link: the App Store, id6841261589, ct=web-calculator');
+  assert.ok(STORE.includes('/id6841261589?') && STORE.includes('ct=web-calculator&'));
   const text = plain(html.split('<body>')[1]);
   // Said once: who to ask instead.
   assert.equal((text.match(/dietitian/g) || []).length, 1);
   assert.equal((text.match(/\bdoctor\b/g) || []).length, 1);
   assert.match(text, /estimate/);
   assert.match(text, /not medical advice/);
-  // About the app: what it does today, and only the support page as a link.
+  // About the app: what it does today, and as links the support page and the App Store button.
   const about = html.split('<h2 id="about-app">')[1].split('<footer>')[0];
   assert.match(plain(about), /iPhone and iPad app I made/);
   assert.match(plain(about), /photo of the plate, a receipt or a nutrition label/);
   assert.match(plain(about), /3 scans a day are free/);
   assert.match(plain(about), /no ads and no account/);
-  assert.deepEqual([...about.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['../']);
+  assert.deepEqual([...about.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['../', STORE]);
+  assert.ok(about.includes(`<a class="store-btn" href="${STORE}" rel="noopener">Download Macrospot on the App Store</a> <span class="store-note">iPhone and iPad.</span>`));
 });
 
 test('nothing leaves the browser and nothing is stored', () => {
