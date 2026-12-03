@@ -1,0 +1,118 @@
+/* Prefetch landing page (index.html only). support.html and privacy.html keep style.css.
+   Standard: Projects/team/playbooks/landing-pages.md. White canvas, near-black ink, one accent. */
+:root{
+  --bg:#FFFFFF;
+  --ink:#111111;
+  --muted:#666666;
+  --accent:#C85016;
+  --bezel:#1A1A1C;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+img{max-width:100%}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+::selection{background:rgba(200,80,22,.18)}
+.nb{white-space:nowrap}
+
+.wrap{width:min(1080px,100% - 64px);margin-inline:auto}
+
+/* 1. Top navigation */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:80px}
+.brand{display:inline-flex;align-items:center;gap:12px;font-size:19px;font-weight:600;letter-spacing:-0.01em;text-decoration:none}
+.brand img{display:block;width:38px;height:38px;border-radius:9px}
+.links{display:flex;gap:28px}
+.links a,.foot-links a{
+  padding:14px 0;
+  font-size:12px;font-weight:500;line-height:1.35;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;transition:color .15s ease;
+}
+.links a:hover,.foot-links a:hover{color:var(--ink)}
+
+/* 2. Hero */
+.hero{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:56px;
+  padding:40px 0 104px;
+}
+.hero h1{
+  margin:0;
+  font-size:clamp(38px,4.6vw,56px);font-weight:700;line-height:1.05;letter-spacing:-0.03em;word-spacing:.06em;
+  text-wrap:balance;
+}
+.sub{margin:24px 0 0;max-width:27em;font-size:20px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+.hero-phone{display:flex;justify-content:center}
+
+/* The store line. Today it is a plain sentence; on launch day it becomes
+   <a class="store-btn" href="https://apps.apple.com/app/id…?pt=126820905&ct=web-home&mt=8">. */
+.store-row{margin:36px 0 0;font-size:16px;line-height:1.4}
+.store-row strong{font-weight:600}
+.store-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;
+  border-radius:14px;background:var(--ink);color:#fff;
+  font-size:16px;font-weight:600;letter-spacing:-0.01em;text-decoration:none;transition:background .15s ease;
+}
+.store-btn:hover{background:#333}
+.store-note{display:block;margin-top:12px;font-size:14px;color:var(--muted)}
+
+/* iPhone frame: a CSS bezel around a real screenshot */
+.phone{
+  position:relative;width:310px;max-width:100%;
+  border:10px solid var(--bezel);border-radius:44px;background:var(--bezel);
+  box-shadow:0 24px 60px rgba(0,0,0,.12);
+}
+.phone::before{ /* Dynamic Island, sized against the screen */
+  content:"";position:absolute;z-index:1;top:1.5%;left:50%;width:29%;aspect-ratio:126/37;
+  transform:translateX(-50%);border-radius:999px;background:#000;
+}
+.phone img{display:block;width:100%;height:auto;border-radius:34px}
+
+.rule{height:1px;margin-block:0;border:0;background:var(--accent)}
+
+/* 3. Walkthrough */
+.tour{width:min(720px,100% - 48px);margin-inline:auto;padding-top:112px;text-align:center}
+.tour h2{margin:0;font-size:clamp(30px,3.6vw,40px);font-weight:700;line-height:1.1;letter-spacing:-0.03em}
+.feature{margin:104px 0 0}
+.tour h2 + .feature{margin-top:72px}
+.feature figcaption{margin:0 auto 40px;max-width:640px;font-size:19px;line-height:1.5;text-wrap:balance}
+.feature figcaption strong{font-weight:700}
+.feature .phone{width:296px;margin-inline:auto}
+
+/* 4. Footer */
+.foot{margin-top:128px;padding-bottom:56px;text-align:center}
+.foot .store-row{margin:0}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px;margin-top:20px}
+.fine{margin:20px 0 0;font-size:13px;line-height:1.5;color:var(--muted);text-wrap:balance}
+
+@media (max-width:860px){
+  .wrap{width:min(1080px,100% - 48px)}
+  .nav{height:72px}
+  .brand img{width:36px;height:36px}
+  .links{gap:22px}
+  .hero{grid-template-columns:minmax(0,1fr);gap:48px;padding:32px 0 72px;text-align:center}
+  .sub{margin-inline:auto;font-size:18px;text-wrap:balance}
+  .store-row{margin-top:28px}
+  .phone,.feature .phone{width:290px}
+  .tour{padding-top:72px}
+  .feature{margin-top:72px}
+  .tour h2 + .feature{margin-top:48px}
+  .feature figcaption{margin-bottom:32px;font-size:18px}
+  .foot{margin-top:88px;padding-bottom:48px}
+}
+
+@media (max-width:380px){
+  .wrap{width:calc(100% - 40px)}
+  .brand{gap:10px;font-size:18px}
+  .links{gap:16px}
+  .links a,.foot-links a{font-size:11px;letter-spacing:.1em}
+  .tour{width:calc(100% - 40px)}
+  .foot-links{gap:0 16px}
+}

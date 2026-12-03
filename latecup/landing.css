@@ -1,0 +1,73 @@
+/* Latecup landing page (index.html only). The text pages keep style.css and the web map keeps map.css.
+   One flat white canvas, near-black ink, one muted accent for the hairline under the hero. */
+:root{--bg:#FFFFFF;--ink:#111111;--muted:#666666;--accent:#243447;--line:#EAEAEA;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:28px;padding-right:28px}
+
+/* quiet uppercase links: top navigation and footer */
+.quiet a{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .15s}
+.quiet a:hover{color:var(--ink)}
+
+/* top navigation */
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;height:84px}
+.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;letter-spacing:-.01em;text-decoration:none}
+.brand img{width:38px;height:38px;border-radius:9px}
+.top nav{display:flex;align-items:center;gap:30px}
+
+/* hero: words left, phone right */
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:56px;padding-top:56px;padding-bottom:112px}
+.hero h1{margin:0 0 24px;font-size:clamp(38px,5.4vw,62px);line-height:1.04;letter-spacing:-.032em;font-weight:700;text-wrap:balance}
+.hero .sub{margin:0 0 34px;max-width:27em;font-size:19px;line-height:1.5;color:var(--muted)}
+.store-row{margin:0 0 14px;font-size:17px;line-height:1.4}
+.alt{margin:0;font-size:15px}
+.alt a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .15s,border-color .15s}
+.alt a:hover{color:var(--accent);border-color:var(--accent)}
+.rule{height:0;margin:0;border:0;border-top:1px solid var(--accent)}
+
+/* App Store button, for the day the app is on sale: <a class="store-btn"> takes the place of the "coming soon" line */
+.store-btn{display:inline-block;margin:0 0 4px;padding:15px 26px;border-radius:14px;background:#000;color:#fff;font-size:16px;font-weight:600;line-height:1.2;text-decoration:none;transition:background .15s}
+.store-btn:hover,.store-btn:focus-visible{background:var(--accent)}
+.store-row .store-note{display:block;margin:10px 0 0;font-size:14px;color:var(--muted)}
+
+/* iPhone frame, drawn in CSS around a real screenshot */
+.phone{position:relative;width:310px;max-width:76vw;margin:0 auto;border:11px solid #141518;border-radius:44px;background:#000;overflow:hidden;box-shadow:0 0 0 1px #2E3035,0 24px 60px rgba(0,0,0,.12)}
+.phone img{width:100%;aspect-ratio:680/1477}
+.phone::before{content:"";position:absolute;z-index:1;top:9px;left:50%;width:27%;aspect-ratio:3.4/1;transform:translateX(-50%);border-radius:999px;background:#000}
+
+/* walkthrough: one sentence, one phone, three times */
+.tour{max-width:720px;margin:0 auto;padding:120px 28px 8px;text-align:center}
+.tour h2{margin:0 0 96px;font-size:clamp(28px,3.6vw,38px);line-height:1.12;letter-spacing:-.025em;font-weight:700}
+.feature{margin:0 0 132px}
+.feature p{max-width:560px;margin:0 auto 46px;font-size:19px;line-height:1.55;text-wrap:balance}
+.feature em{font-style:italic;font-weight:600}
+.feature .phone{width:296px}
+
+/* footer */
+.foot{border-top:1px solid var(--line);padding:76px 28px 68px;text-align:center}
+.foot .store-row{margin:0 0 38px}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 30px}
+.foot .by{margin:36px 0 0;font-size:13px;color:var(--muted)}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:60px;padding-top:44px;padding-bottom:84px;text-align:center}
+  .hero .sub{margin-left:auto;margin-right:auto}
+  .tour{padding-top:80px}
+  .tour h2{margin-bottom:64px}
+  .feature{margin-bottom:88px}
+  .feature p{margin-bottom:38px}
+  .foot{padding:64px 24px 56px}
+}
+@media (max-width:560px){
+  .wrap{padding-left:22px;padding-right:22px}
+  .top{height:72px}
+  .top nav{gap:20px}
+  .top nav .wide{display:none}
+  .hero .sub,.feature p{font-size:18px}
+  .tour{padding-left:22px;padding-right:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

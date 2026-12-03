@@ -297,8 +297,8 @@ ${foot('../../')}`;
 <div><h1>Coffee shops open late in New York City</h1><p>By neighborhood · list updated ${updated}</p></div>
 </header>
 ${A.coverage(city) ? `<div class="card note"><strong>${esc(A.coverage(city).text)}</strong></div>\n` : ''}
-<p>Latecup lists ${moreThan(f.n)} coffee shops, tea houses and dessert cafés across the five boroughs that close at 8 PM or later on at least one night. ${cap(moreThan(f.ten))} of them are open past 10 PM on some night, and ${moreThan(f.midnight)} past midnight. Pick a neighborhood for the usual closing times, or open <a href="../">the map</a> to see what is open tonight and until when.</p>
-<p><a class="btn" href="../">Open the map</a></p>
+<p>Latecup lists ${moreThan(f.n)} coffee shops, tea houses and dessert cafés across the five boroughs that close at 8 PM or later on at least one night. ${cap(moreThan(f.ten))} of them are open past 10 PM on some night, and ${moreThan(f.midnight)} past midnight. Pick a neighborhood for the usual closing times, or open <a href="../map/">the map</a> to see what is open tonight and until when.</p>
+<p><a class="btn" href="../map/">Open the map</a></p>
 ${BOROS.map((b) => {
     const hs = hoods.filter((h) => h.boro === b);
     return hs.length ? `
@@ -438,12 +438,12 @@ if (many) {
 // areas shows. Empty when no metro but New York is named. The rest of the page is hand-written and left as it is.
 let mapChanged = false;
 {
-  const file = join(ROOT, 'latecup', 'index.html'), SLOT = /(<span data-built="named">)([\s\S]*?)(<\/span>)/g;
-  const say = namedOthers.length ? ` In ${list(namedOthers.map((a) => `<a href="${a.id}/">${esc(a.name)}</a>`))} about half or more of the independent shops have confirmed hours, which means we read them on each shop's own site or page.` : '';
-  if (!existsSync(file)) { if (many) console.warn('there is no latecup/index.html here: the sentence that names the metros on the map page was not written'); }
+  const file = join(ROOT, 'latecup', 'map', 'index.html'), SLOT = /(<span data-built="named">)([\s\S]*?)(<\/span>)/g;
+  const say = namedOthers.length ? ` In ${list(namedOthers.map((a) => `<a href="../${a.id}/">${esc(a.name)}</a>`))} about half or more of the independent shops have confirmed hours, which means we read them on each shop's own site or page.` : '';
+  if (!existsSync(file)) { if (many) console.warn('there is no latecup/map/index.html here: the sentence that names the metros on the map page was not written'); }
   else {
     const html = readFileSync(file, 'utf8'), slots = (html.match(SLOT) || []).length;
-    if (slots !== 1) console.warn(`latecup/index.html has ${slots} places for the sentence that names the metros (<span data-built="named">), not 1: the map page is left as it is`);
+    if (slots !== 1) console.warn(`latecup/map/index.html has ${slots} places for the sentence that names the metros (<span data-built="named">), not 1: the map page is left as it is`);
     else { const next = html.replace(SLOT, (_, open, was, close) => open + say + close); if (next !== html) { writeFileSync(file, next); mapChanged = true; } }
   }
 }
@@ -466,7 +466,7 @@ let mapChanged = false;
 </header>
 
 <p>Latecup started in New York City, where we have been confirming hours the longest. The map also lists late coffee shops, tea houses and dessert cafés in the metro areas below. For each one the table says how many independent shops are listed and how many of them have confirmed hours. Where few are confirmed, the hours come from OpenStreetMap: take them as a first guess and check with the shop before a late trip. Chain stores are listed with hours from the chains' own store locators.</p>
-<p><a class="btn" href="../">Open the map</a></p>
+<p><a class="btn" href="../map/">Open the map</a></p>
 
 <table class="cities">
 <thead><tr><th>City</th><th>Late independents</th><th>Confirmed</th><th>All late places</th></tr></thead>
@@ -487,8 +487,8 @@ ${foot('../')}`;
   const rest = old.filter((l) => !l.includes(`<loc>${SITE}`) && !l.includes(`<loc>${OLD_SITE}`));
   const end = rest.findIndex((l) => l.includes('</urlset>'));
   const built = Object.fromEntries(metros.map((m) => [`${m.area.id}/`, m.updated])); // a page built now carries its area's date; one left as it was keeps the date it had
-  const urls = ['', 'privacy.html', 'nyc/', ...hoods.map((h) => `nyc/${h.slug}/`), ...(many ? ['cities/', ...cityList.map((a) => `${a.id}/`)] : [])]
-    .map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${u.startsWith('nyc/') || u === 'cities/' || (u === '' && mapChanged) ? updated : built[u] || was(u) || today}</lastmod></url>`);
+  const urls = ['', 'map/', 'support.html', 'privacy.html', 'nyc/', ...hoods.map((h) => `nyc/${h.slug}/`), ...(many ? ['cities/', ...cityList.map((a) => `${a.id}/`)] : [])]
+    .map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${u.startsWith('nyc/') || u === 'cities/' || (u === 'map/' && mapChanged) ? updated : built[u] || was(u) || today}</lastmod></url>`);
   rest.splice(end, 0, ...urls);
   writeFileSync(file, rest.join('\n'));
   // The same URLs as a plain-text sitemap (Search Console showed "Couldn't fetch" for sitemap.xml from 2026-11-23 while the file was valid).

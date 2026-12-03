@@ -1,162 +1,73 @@
 <!doctype html>
-<html lang="en" class="night">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Coffee shops open late: a map with closing times | Latecup</title>
-<meta name="description" content="A free map of coffee shops, tea houses and dessert cafés that are open late, in New York City and 31 more US metro areas. Pick 8 PM, 10 PM, midnight or all night and see the closing time on each pin, with where the hours come from.">
+<title>Latecup: find coffee shops still open tonight</title>
+<meta name="description" content="Latecup is a map of coffee shops, tea houses and dessert cafés that are open late, in New York City and 31 more US metro areas. The closing time is on each pin, with where the hours come from. Free, no ads, no account.">
 <link rel="canonical" href="https://latecup.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Latecup">
-<meta property="og:title" content="Coffee shops open late, with closing times on the map">
-<meta property="og:description" content="Pick how late you need (8 PM, 10 PM, midnight, all night) and see which coffee shops are still open and until when, in New York and 31 more US metro areas. Free, no ads, no account.">
+<meta property="og:title" content="Latecup: find coffee shops still open tonight">
+<meta property="og:description" content="Closing times right on the map, in New York City and 31 more US metro areas, with where the hours come from. Free, no ads, no account.">
 <meta property="og:url" content="https://latecup.app/">
 <meta property="og:image" content="https://latecup.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0E1116">
+<meta name="theme-color" content="#FFFFFF">
+<script>
+/* The web map lived on this page until it moved to map/, and the help to support.html. Links made before that still name this page with a # (a shared place, the app's own links, the city pages): send them on. */
+(function () {
+  var h = location.hash;
+  if (/^#(p|a|hood)=/.test(h)) location.replace('map/' + h);
+  else if (/^#(help|about|delete-data|credits)$/.test(h)) location.replace('support.html' + h);
+})();
+</script>
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="lib/maplibre-gl.css">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="landing.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Latecup","url":"https://latecup.app/","description":"A map of coffee shops that are open late in New York City and 31 more US metro areas, with the closing time on each pin.","applicationCategory":"TravelApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Jackson Darrow"}}</script>
 </head>
-<body class="app">
-<div class="bar">
-<a class="brand" href="./"><img src="icon.png" alt="" width="30" height="30">Latecup</a>
-<nav><a href="nyc/">Neighborhoods</a><a class="opt" href="#about">About</a><a href="#help">Help</a></nav>
-</div>
+<body>
+<header class="wrap top">
+<a class="brand" href="./"><img src="icon.png" alt="" width="38" height="38">Latecup</a>
+<nav class="quiet" aria-label="Latecup"><a href="map/">Web Map</a><a class="wide" href="cities/">Cities</a><a href="support.html">Support</a><a class="wide" href="privacy.html">Privacy</a></nav>
+</header>
 
-<section id="app" aria-label="Map of coffee shops open late">
-<div id="controls">
-<h1>Coffee shops open late in New York City</h1>
-<p id="clock">New York time</p>
-<p id="cover" hidden></p>
-<p id="holiday" class="banner" hidden></p>
-<div class="chips" id="chips" role="group" aria-label="How late"></div>
-<div class="tools">
-<select id="day" aria-label="Which night"><option value="0">Tonight</option></select>
-<input id="q" type="search" placeholder="Search name or area" aria-label="Search by name, street or neighborhood" autocomplete="off">
-<button type="button" id="near" aria-pressed="false">Near me</button>
+<main>
+<section class="wrap hero">
+<div class="pitch">
+<h1>Find coffee shops still open tonight.</h1>
+<p class="sub">Closing times right on the map across 32 US cities, with where the hours come from. Free, no ads, no account.</p>
+<p class="store-row"><strong>Coming soon to the App Store.</strong></p>
+<p class="alt"><a href="map/">Or open the free web map →</a></p>
 </div>
-<div class="checks">
-<label><input type="checkbox" id="indie"> Independent shops only</label>
-<label><input type="checkbox" id="confirmed"> Confirmed hours only</label>
-</div>
-<p id="helprow" hidden><label><input type="checkbox" id="helpsw" aria-label="Help: cafés with no hours yet"> <span id="helptext">Help: cafés with no hours yet</span></label></p>
-</div>
-<div id="mapwrap"><div id="map"></div><p id="msg" hidden role="status"></p>
-<div id="pinmark" hidden aria-hidden="true"></div>
-<div id="pinbar" hidden><p id="pintext" role="status"></p><p><button type="button" class="btn" id="pinok" disabled>Use this spot</button> <button type="button" id="pincancel">Cancel</button></p></div></div>
-<div id="list">
-<p id="count" role="status">Loading places…</p>
-<ol id="rows"></ol>
-<button type="button" id="more" hidden>Show more</button>
-<div id="helplist" hidden><p id="helpcount" role="status"></p><ol id="helprows"></ol><button type="button" id="helpmore" hidden>Show more</button></div>
-<p class="osm" data-more="v11" data-after="or that two or more visitors confirmed." data-say=" A pin with only an outline has unconfirmed hours."><span id="data"></span><br>Places and unconfirmed hours © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. ✓ marks hours we confirmed from the shop's own site or page or from the chain's store locator, or that two or more visitors confirmed.</p>
-</div>
-<aside id="place" hidden aria-label="Place details"></aside>
+<div class="phone"><img src="img/hero.png" alt="Latecup on an iPhone: a night map of downtown Manhattan with a closing time on each pin" width="680" height="1477" fetchpriority="high"></div>
 </section>
-<noscript><p style="padding:16px">The map needs JavaScript. The <a href="nyc/">neighborhood pages</a> list late coffee shops without it.</p></noscript>
+<div class="wrap"><hr class="rule"></div>
 
-<main class="text">
-<h2 id="about">It's 9:40 pm. Where can you still get a coffee, and until when?</h2>
-<p data-if="one">Latecup is a map of coffee shops, tea houses and dessert cafés in New York City that stay open late. Other maps tell you what is open now. Latecup answers the next question: what is still open at 10, at 11, at midnight, and what time each place closes. The closing time is written on the pin, and the pin's color shows how much time is left.</p>
-<p data-if="many" hidden>Latecup is a map of coffee shops, tea houses and dessert cafés that stay open late, in New York City and <span data-fill="others">several</span> more US metro areas. Other maps tell you what is open now. Latecup answers the next question: what is still open at 10, at 11, at midnight, and what time each place closes. The closing time is written on the pin, and the pin's color shows how much time is left.</p>
-<p data-if="one">It is free, with no ads and no account. It covers the five boroughs: Manhattan, Brooklyn, Queens, the Bronx and Staten Island. Browse by area on the <a href="nyc/">neighborhood pages</a>, for example late coffee in the East Village, Koreatown or Astoria.</p>
-<p data-if="many" hidden>It is free, with no ads and no account. It started in New York, where we have been confirming hours the longest.<span data-built="named"> In <a href="austin/">Austin</a>, <a href="denver/">Denver</a>, <a href="houston/">Houston</a>, <a href="vegas/">Las Vegas</a>, <a href="twincities/">Minneapolis-St. Paul</a>, <a href="nashville/">Nashville</a>, <a href="nola/">New Orleans</a>, <a href="orlando/">Orlando</a>, <a href="phoenix/">Phoenix</a>, <a href="pittsburgh/">Pittsburgh</a>, <a href="raleigh/">Raleigh-Durham</a>, <a href="sandiego/">San Diego</a> and <a href="dc/">Washington DC</a> about half or more of the independent shops have confirmed hours, which means we read them on each shop's own site or page.</span> In the other cities most independent shops still show unconfirmed hours, and each city says how many of them we have confirmed. Zoom out on the map to see the cities, or type one in the search box. New York also has <span data-fill="hoods">neighborhood pages</span>, for example late coffee in the East Village, Koreatown or Astoria.</p>
-<p><strong>The apps for iPhone, iPad and Android are on their way.</strong> Until they are in the stores, this page is the whole product.</p>
-
-<h3>How the map decides what "late" means</h3>
-<ul>
-<li data-if="one"><strong>New York time.</strong> Everything is worked out on New York's clock, wherever you are reading from.</li>
-<li data-if="many" hidden><strong>Each city's own time.</strong> A place is worked out on its own city's clock, wherever you are reading from. The time above the map is the clock of the city in the middle of it.</li>
-<li><strong>A night belongs to the day it started on.</strong> At 1:30 am on Saturday the map is still showing Friday night. The night rolls over at 5 am.</li>
-<li><strong>The chips.</strong> Open now shows what is open this minute. 8 PM+, 9 PM+, 10 PM+, 11 PM+, Midnight+ and All night show the places that are open at that time tonight. A shop that closes at 10 is not counted as open at 10. All night means open at 3 am. A time that has already passed drops off the row.</li>
-<li><strong>"24 hours"</strong> is only for a place that is open round the clock and stays open through the coming night. On the last night of a 24-hour run, a shop that shuts at midnight says midnight.</li>
-<li><strong>Color.</strong> <span style="color:#F5B14C">Amber</span>: two hours or more left. <span style="color:#F0873A">Orange</span>: under two hours. <span style="color:#F2604A">Red-orange</span>: closing within the hour.</li>
-<li data-if="v11" hidden><strong>Solid or outline.</strong> A solid pin has hours that we confirmed, or that visitors did. A pin with only an outline has unconfirmed hours: check before you go.</li>
-<li><strong>Another night.</strong> Use the night picker to check any of the next seven nights.</li>
-</ul>
-
-<h3>Where the hours come from, and how sure they are</h3>
-<p>Each place says where its hours come from, and the two kinds of confirmation are never mixed:</p>
-<ul>
-<li><strong>Confirmed by us.</strong> Each place says which of two sources we used and the date: "from the shop's own site or page" (its website, its ordering page or its official social account), or "from the chain's store locator". Most confirmed chain shops come from store locators.</li>
-<li><strong>Confirmed by visitors.</strong> People who use Latecup can press <strong>Hours are right</strong> on a place. The place then says how many visitors confirmed its hours and when the latest did. A confirmation is for the hours shown that day: if the hours change, the count starts again.</li>
-<li data-if="v11" hidden><strong>Sent by you.</strong> If you put in a place's hours, that is a report: the place goes on the list we check, and its hours change once we have read the shop's own page.</li>
-<li data-if="vis" hidden><strong>Sent by visitors.</strong> In some cities, hours that two people sent alike from the app are shown before we have read the shop's own page. Those places say "Hours from 2 visitors" with the date.</li>
-<li><strong>Unconfirmed.</strong> The hours come from <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, a map that volunteers keep up. They are often right and sometimes out of date. Check with the shop before a late trip.</li>
-</ul>
-<p data-more="vis" data-after="by us or by two or more visitors." data-say=" Where a place says &quot;Hours from 2 visitors&quot;, that counts too.">The ✓ in the list, and the "Confirmed hours only" box, mean confirmed by us or by two or more visitors. If someone reports the hours as wrong after the latest confirmation, the place says "Reported wrong: being checked" and loses its ✓ until we have looked.</p>
-<p>On holidays the map shows a notice: shops change their hours and we never guess holiday hours. Any shop can close early without notice. When a late trip matters, call or check the shop's own page.</p>
-
-<h2 id="help">Help</h2>
-<div class="card">
-<strong>Need help?</strong> Email <a href="mailto:dangochains@googlegroups.com?subject=Latecup">dangochains@googlegroups.com</a> with "Latecup" in the subject. That's the developer's support address for all his apps. For a problem in the app, please include your device and what you expected to see.
+<section class="tour" aria-labelledby="welcome">
+<h2 id="welcome">Welcome to Latecup</h2>
+<div class="feature">
+<p><strong>Filter:</strong> Pick <em>8 PM, 10 PM, midnight, or all night</em> to see what stays open.</p>
+<div class="phone"><img src="img/feat-filter.png" alt="The map with Midnight+ picked: 95 places open until at least midnight" width="680" height="1477" loading="lazy" decoding="async"></div>
 </div>
-
-<h3>A place has the wrong hours. How do I report it?</h3>
-<p data-if="v10">Open the place (tap its pin or its row in the list) and choose <strong>Hours wrong?</strong> Pick what is wrong, add the right hours if you know them, and send. In the app it is the same button on the place screen. A report contains the place, your choice, what you typed and the app version. Each report is checked against the shop's own site or page, or the chain's store locator, and the map is corrected in a daily update.</p>
-<p data-if="v11" hidden>Open the place (tap its pin or its row in the list) and choose <strong>Hours wrong?</strong> The week is filled in with the hours we show. Change the days that are wrong and send. A day can be marked closed or open 24 hours, and when the whole week is the same, tick "Same hours each day" and fill in one line. If you don't know the right hours, the line under the table reports them as wrong without any. Hours sent from this page are a report: the place goes on the list we check, and the map changes once we have read the shop's own page. A place that has closed for good, or isn't a café, is reported from the same menu.</p>
-
-<h3>How do I confirm hours or rate a café?</h3>
-<p>Open the place. <strong>Hours are right</strong> confirms the hours you are looking at, once per place per day. The stars rate the café as a place to be late, from 1 to 5; tap again to change your rating. You don't need an account. Your own answers show at once on your device, and the totals that everybody sees are recounted about once an hour. Ratings are stars only: there are no written reviews.</p>
-<p>A confirmation or rating sends the place, your answer, the app version and a random ID made by the app or by this page, so that one person counts once. It sends nothing about where you are, and you don't have to be at the café. The random ID isn't linked to your name, an account or your device. The <a href="privacy.html">privacy policy</a> has the detail.</p>
-
-<h3>A late coffee shop is missing.</h3>
-<p data-if="v10">A place is on the map only when we know its hours and it closes at 8 PM or later on at least one night. If a shop you know is missing, email its name and street to the address above. If you edit OpenStreetMap, adding the shop's <code>opening_hours</code> there fixes it for everybody.</p>
-<p data-if="v11" hidden>A place is on the map only when we know its hours and it closes at 8 PM or later on at least one night. Search for the shop by name. If we know the café but not its hours, it comes up under the search with "No hours yet": tap it and put its hours in. The <strong>Help</strong> switch shows all of those as gray dots on the map. If we don't know the café at all, the search offers to add it: you place a pin on the map and give its name, what kind of place it is, its hours, and its website or Instagram if you know it. It goes on the map after we have found the café's own page. If you edit OpenStreetMap, adding the shop's <code>opening_hours</code> there fixes it for everybody.</p>
-
-<h3>I run a shop and want my listing fixed or removed.</h3>
-<p>Email the address above from the shop's own address, or send a link to the page that shows your hours. We update or remove the listing.</p>
-
-<h3 data-if="one">Why does it only cover New York City?</h3>
-<p data-if="one">Confirming hours takes work, so Latecup starts with one city. Tell us which city you want.</p>
-<h3 data-if="many" hidden>Which cities does it cover?</h3>
-<p data-if="many" hidden>New York City and <span data-fill="others">several</span> more US metro areas. Zoom out on the map to see them.<span data-fill="pages"></span> Confirming hours takes work, so outside New York most independent shops still show unconfirmed hours. Tell us which city you want next, or want checked first.</p>
-<div class="card note">
-<strong>Want Latecup in your city?</strong>
-<form class="ask" id="cityform"><input type="text" name="city" maxlength="80" placeholder="Your city" aria-label="Your city" required><button class="btn" type="submit">Ask for it</button></form>
-<p class="small muted" id="cityfine" style="margin:0">Sends the city name you type and this page's version ("web 1"), nothing else.</p>
+<div class="feature">
+<p><strong>Trust:</strong> See <em>where each café's hours come from</em> and when they were confirmed.</p>
+<div class="phone"><img src="img/feat-place.png" alt="A café's page: closes tonight at 12 AM, hours confirmed from the shop's own site, and its week of hours" width="680" height="1477" loading="lazy" decoding="async"></div>
 </div>
-
-<h3>Does the map know where I am?</h3>
-<p data-more="v11" data-after="says nothing about where you are." data-say=" When you add a café, the pin you place is sent with it: it starts in the middle of the map on your screen, not on you, and it marks the café, not you.">Only if you press <strong>Near me</strong>, and then your location stays in this page to sort the list by distance. It is never sent to us or anyone else. A confirmation or a rating says nothing about where you are. See the <a href="privacy.html">privacy policy</a>.</p>
-
-<h3>What do I need to use the app?</h3>
-<p>An iPhone or iPad with iOS 15 or later, or an Android phone or tablet with Android 7 or later, once the app is in each store. The list, search and saved places keep working without a connection; the map background needs one.</p>
-
-<h2 id="delete-data">Delete your data</h2>
-<p>Latecup has no account, so there is very little to delete, and most of it is on your own device.</p>
-<ul>
-<li><strong>On your device.</strong> Saved places, settings, your own confirmations and ratings and the random ID live in the app. Deleting the app removes them (if your phone's own backup restores the app's data, they can come back with it). On the web map they live in this browser: the button below removes them, and so does clearing this site's data.</li>
-<li data-more="v11" data-after="until you ask us to remove them." data-say=" So are hours you put in for a place and a café you added."><strong>What you sent us.</strong> Reports ("Hours wrong?", a city request), confirmations ("Hours are right") and star ratings are kept until you ask us to remove them. Email <a href="mailto:dangochains@googlegroups.com?subject=Latecup%20delete%20my%20data">dangochains@googlegroups.com</a> with "Latecup delete my data" in the subject and either your random ID, or the place and the day and time you sent it. We remove the matching entries within 30 days, and the public counts and star averages are recounted without them within about an hour of that.</li>
-<li data-more="v11" data-after="nothing else ties them to you." data-say=" Hours you put in and a café you added carry it too."><strong>Your random ID.</strong> It is what lets us find your confirmations and ratings; nothing else ties them to you. On the web map: <button type="button" class="linkbtn" id="showid">show the ID kept in this browser</button> <span id="myid" class="muted"></span> · <button type="button" class="linkbtn" id="forgetid">remove it and my answers from this browser</button>. If you can't find your ID, the place and the time are enough for us to look.</li>
-</ul>
-<p class="small muted">Nothing we hold says who you are: no name, no email address, no location, no device identifier. A confirmation older than 120 days stops being counted whether or not you ask. The <a href="privacy.html">privacy policy</a> lists what each kind of message contains.</p>
-
-<h2 id="credits">Data and credits</h2>
-<ul>
-<li><strong>Places and unconfirmed hours:</strong> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>. The list Latecup publishes is a derived database under the same license: <a href="https://github.com/JuicyPasta/latecup-data">github.com/JuicyPasta/latecup-data</a>.</li>
-<li><strong>Confirmed hours:</strong> read from each shop's own website, ordering page or official social account, or a chain's store locator. Never from Google Maps, Yelp or other listing sites.</li>
-<li><strong>Map:</strong> <a href="https://openfreemap.org/">OpenFreeMap</a>, © <a href="https://openmaptiles.org/">OpenMapTiles</a>, data from OpenStreetMap. Drawn with <a href="https://maplibre.org/">MapLibre GL JS</a>.</li>
-</ul>
-<p class="small muted">Latecup is not affiliated with any coffee shop or chain shown on the map. Shop names belong to their owners.</p>
-
-<footer class="page">
-<p><a href="privacy.html">Privacy policy</a> · <a href="#delete-data">Delete your data</a> · <a href="nyc/">Neighborhoods</a> · Places © OpenStreetMap contributors</p>
-<p>Latecup is made by Jackson Darrow in New York City.</p>
-</footer>
+<div class="feature">
+<p><strong>Browse:</strong> Scan nearby <em>coffee shops, tea houses and dessert cafés</em> and how long each stays open.</p>
+<div class="phone"><img src="img/feat-list.png" alt="The list of places open now, nearest first, with the time left before each one closes" width="680" height="1477" loading="lazy" decoding="async"></div>
+</div>
+</section>
 </main>
-<script src="lib/maplibre-gl.js"></script>
-<script src="hours.js"></script>
-<script src="votes.js"></script>
-<script src="areas.js"></script>
-<script src="table.js"></script>
-<script src="config.js"></script>
-<script src="map.js"></script>
+
+<footer class="foot">
+<p class="store-row"><strong>Coming soon to the App Store.</strong></p>
+<nav class="quiet" aria-label="More"><a href="map/">Web Map</a><a href="cities/">Cities</a><a href="nyc/">NYC</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="mailto:dangochains@googlegroups.com?subject=Latecup">Contact</a></nav>
+<p class="by">Made by Jackson Darrow in New York City.</p>
+</footer>
 </body>
 </html>

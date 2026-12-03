@@ -18,6 +18,7 @@
   'use strict';
   var H = window.LatecupHours, V = window.LatecupVotes, A = window.LatecupAreas, T = window.LatecupTable;
   var HERE = ((document.currentScript && document.currentScript.src) || '').replace(/[^/]*$/, '');
+  var SITE = HERE || '../'; // the folder the city pages are in. The map's page is one folder down (map/), so the links this script writes start from here, not from the page
   var FEED = 'https://juicypasta.github.io/latecup-data/v1/';
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   if (local && new URLSearchParams(location.search).get('feed')) FEED = new URLSearchParams(location.search).get('feed'); // tests only
@@ -948,11 +949,11 @@
     var ld = document.querySelector('script[type="application/ld+json"]');
     try { var about = JSON.parse(ld.textContent); about.description = 'A map of coffee shops that are open late in ' + where + ', with the closing time on each pin.'; ld.textContent = JSON.stringify(about); } catch (e) { /* left as it is */ }
     Array.prototype.forEach.call(document.querySelectorAll('[data-fill=others]'), function (el) { el.textContent = String(others.length); });
-    Array.prototype.forEach.call(document.querySelectorAll('[data-fill=hoods]'), function (el) { el.innerHTML = '<a href="nyc/">' + esc(el.textContent) + '</a>'; }); // New York's neighborhood pages
-    fetch(HERE + 'cities/', { method: 'HEAD' }).then(function (r) { // the list of city pages, once it has been built
-      var nav = document.querySelector('.bar nav a[href="nyc/"]');
-      if (r.ok && nav) { nav.setAttribute('href', 'cities/'); nav.textContent = 'Cities'; }
-      if (r.ok) Array.prototype.forEach.call(document.querySelectorAll('[data-fill=pages]'), function (el) { el.innerHTML = ' <a href="cities/">The list of cities</a> has a page for each.'; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-fill=hoods]'), function (el) { el.innerHTML = '<a href="' + esc(SITE) + 'nyc/">' + esc(el.textContent) + '</a>'; }); // New York's neighborhood pages
+    fetch(SITE + 'cities/', { method: 'HEAD' }).then(function (r) { // the list of city pages, once it has been built
+      var nav = document.querySelector('.bar nav a[href$="nyc/"]');
+      if (r.ok && nav) { nav.setAttribute('href', SITE + 'cities/'); nav.textContent = 'Cities'; }
+      if (r.ok) Array.prototype.forEach.call(document.querySelectorAll('[data-fill=pages]'), function (el) { el.innerHTML = ' <a href="' + esc(SITE) + 'cities/">The list of cities</a> has a page for each.'; });
     }).catch(function () {});
   }
   function start() {

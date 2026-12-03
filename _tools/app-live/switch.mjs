@@ -68,7 +68,13 @@ export function switchPage(html, app, page) {
       swap(old, () => storeRow(app, lang, ct, { apos: /'/.test(strong) && !/’/.test(strong) ? "'" : '’', tail }))));
   // 2. "The apps for iPhone, iPad and Android are on their way. Until they are in the stores, …" (Latecup's map page).
   out = out.replace(/<p><strong>[^<]*\bon (?:its|their) way\.<\/strong>[^<]*<\/p>/g, (old) => swap(old, () => storeRow(app, lang, ct)));
-  // 3. The support page gets the button under its first paragraph, where Jetcalm's has it.
+  // 2b. Beli-style landing page coming-soon rows (<p class="store-row"><strong>Coming soon to the App Store.</strong></p>).
+  let storeRowCount = 0;
+  out = out.replace(/<p class="store-row"><strong>([^<]*App Store[^<]*)<\/strong>([\s\S]*?)<\/p>/g, (old, strong, tail) => {
+    const rowCt = storeRowCount++ === 0 ? ct : `${ct}-footer`;
+    return swap(old, () => storeRow(app, lang, rowCt, { apos: /'/.test(strong) && !/’/.test(strong) ? "'" : '’', tail }));
+  });
+  // 3. Legacy support page without a store-row gets the button under its first paragraph.
   if (page === '' && w && !out.includes('class="store-btn"')) {
     const m = out.match(/<\/header>\s*<p>[\s\S]*?<\/p>/);
     if (m) {

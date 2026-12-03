@@ -257,10 +257,10 @@ test('two short quotes, no scripts or trackers', () => {
   assert.ok(!/<link[^>]+rel="(stylesheet|icon)"[^>]+href="https?:/.test(html), 'a stylesheet or font from another site');
 });
 
-test('both sitemaps list it; /jetcalm/, the French forecast page and the FAQ writer link to it', () => {
+test('both sitemaps list it; the support page, the French forecast page and the FAQ writer link to it', () => {
   assert.ok(read('sitemap.xml').includes(`<loc>${URL_}</loc>`));
   assert.ok(read('sitemap.txt').split('\n').includes(URL_));
-  assert.ok(read('jetcalm/index.html').includes('<a href="fr/peur-de-l-avion/" hreflang="fr" lang="fr">'));
+  assert.ok(read('jetcalm/support.html').includes('<a href="fr/peur-de-l-avion/" hreflang="fr" lang="fr">'));
   assert.ok(read('jetcalm/fr/turbulences-avion/index.html').includes('href="../peur-de-l-avion/"'));
   assert.ok(read('_tools/jetcalm-pages/faq.mjs').includes("'/jetcalm/fr/peur-de-l-avion/'"));
 });

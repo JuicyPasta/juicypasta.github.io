@@ -3,96 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Macrospot support</title>
-<meta name="description" content="Help for Macrospot, a simple macro tracker that logs protein, carbs, fat and calories from a photo of your food, a receipt or a nutrition label.">
+<title>Macrospot: track your macros from a photo</title>
+<meta name="description" content="Macrospot is a simple macro tracker for iPhone and iPad. Log protein, carbs, fat and calories from a photo of your plate, a receipt or a nutrition label. No account, no ads.">
+<link rel="canonical" href="https://juicypasta.github.io/macrospot/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Macrospot">
+<meta property="og:title" content="Macrospot: track your macros from a photo">
+<meta property="og:description" content="A simple macro tracker for iPhone and iPad. Snap your plate, a receipt or a nutrition label. No account, no ads.">
+<meta property="og:url" content="https://juicypasta.github.io/macrospot/">
+<meta property="og:image" content="https://juicypasta.github.io/macrospot/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="landing.css">
 </head>
 <body>
-<main>
-<header>
-<img src="icon.png" alt="Macrospot app icon">
-<div><h1>Macrospot support</h1><p>A simple macro tracker</p></div>
+
+<header class="nav">
+<a class="brand" href="./"><img src="icon.png" alt="" width="38" height="38"><span>Macrospot</span></a>
+<nav aria-label="Macrospot">
+<a class="opt" href="macro-calculator/">Calculator</a>
+<a href="support.html">Support</a>
+<a class="opt" href="privacy.html">Privacy</a>
+<a href="https://apps.apple.com/app/id6841261589?pt=126820905&amp;ct=web-home-nav&amp;mt=8" rel="noopener">Download</a>
+</nav>
 </header>
 
-<p>Macrospot works out your daily protein, carbs, fat and calories once, then fills in the day from a photo of your plate, a receipt or a nutrition label. You check the numbers before anything is logged. There is no account and there are no ads. I made it because I wanted a macro tracker with nothing else in it.</p>
-<p class="store-row"><a class="store-btn" href="https://apps.apple.com/app/id6841261589?pt=126820905&amp;ct=web-support&amp;mt=8" rel="noopener">Download Macrospot on the App Store</a> <span class="store-note">iPhone and iPad.</span></p>
+<main>
+<section class="hero">
+<div class="hero-copy">
+<h1>Track your macros from a photo.</h1>
+<p class="sub">Snap your plate, a receipt or a nutrition label. <span class="nb">No account, no ads.</span></p>
+<p class="store-row"><a class="store-btn" href="https://apps.apple.com/app/id6841261589?pt=126820905&amp;ct=web-home&amp;mt=8" rel="noopener" aria-label="Download Macrospot on the App Store"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="store-txt"><small>Download on the</small>App Store</span></a></p>
+<p class="store-note">iPhone and iPad</p>
+</div>
+<div class="phone"><img src="img/hero.png" alt="Macrospot's Today screen: protein, carbs and fat against the day's targets, the meals logged so far, and a Take a photo button" width="680" height="1477" fetchpriority="high"></div>
+</section>
 
-<div class="card">
-<strong>Need help?</strong> Email <a href="mailto:dangochains@googlegroups.com?subject=Macrospot">dangochains@googlegroups.com</a> with "Macrospot" in the subject. That's my support address for all my apps. Tell me which iPhone or iPad you have and what you expected to happen.
+<hr class="rule">
+
+<section class="tour">
+<h2>Welcome to Macrospot</h2>
+
+<div class="feature">
+<p class="callout"><strong>Snap:</strong> Log lunch from a photo of <b>the receipt.</b></p>
+<div class="phone"><img src="img/feat-snap.png" alt="A photo of a restaurant receipt turned into two rows, a burrito bowl and chips, each with protein, carbs, fat and calories" width="680" height="1477" loading="lazy" decoding="async"></div>
 </div>
 
-<div class="card note">
-<strong>The numbers are estimates.</strong> The calculator uses standard formulas and a photo can only say so much about a portion. Macrospot is not medical advice. Talk to a doctor before a large change to how you eat.
+<div class="feature">
+<p class="callout"><strong>Review:</strong> Check and fix <b>every number</b> before it's logged.</p>
+<div class="phone"><img src="img/feat-review.png" alt="The review sheet for a nutrition label: set how many servings, edit the row or send a correction, then log" width="680" height="1477" loading="lazy" decoding="async"></div>
 </div>
 
-<h2>Targets</h2>
-
-<h3>How are my numbers worked out?</h3>
-<p>Resting energy comes from the Mifflin-St Jeor formula, or Katch-McArdle if you enter a body fat percentage. That is multiplied by your activity level, adjusted for your goal, and split into protein, carbs and fat. The result screen shows each step.</p>
-<p>The same calculator is on the web: <a href="macro-calculator/">macro calculator</a>.</p>
-
-<h3>Can I use my own numbers?</h3>
-<p>Yes. Settings, Edit by hand. Type the three gram numbers and the calories follow.</p>
-
-<h3>Why won't it go lower?</h3>
-<p>It never sets a target under 1,500 kcal for men or 1,200 for women, and it says so when that limit applies.</p>
-
-<h2>Logging from a photo</h2>
-
-<h3>What can I photograph?</h3>
-<p>A plate of food, a receipt from a restaurant, or a nutrition label. You don't have to say which. You can also type it ("2 eggs and toast") or enter the numbers by hand.</p>
-<p>For Chipotle there's also a web page that adds up a bowl, burrito or tacos from Chipotle's own numbers: <a href="chipotle-macros/">Chipotle macros</a>.</p>
-
-<h3>The numbers look wrong.</h3>
-<p>Fix them on the review sheet before you log: rename a row, change its numbers, scale it (half, double, your own number) or switch it off. A note like "I ate half" or "no rice" runs the estimate again with that in mind, and that doesn't use a scan. Rows the app is unsure about are marked and say what it assumed.</p>
-
-<h3>The receipt has someone else's food on it.</h3>
-<p>Switch those rows off on the review sheet.</p>
-
-<h3>It says there is a service problem.</h3>
-<p>The estimate comes from a service the app calls, so it needs a connection and the service has to be up. Nothing is logged when it fails and a failed scan doesn't count against your free scans. Try again in a bit, or enter the numbers by hand.</p>
-
-<h3>Where do my photos go?</h3>
-<p>The photo is sent for analysis and a copy stays in the app next to the entry. It is not added to your photo library. The details are in the <a href="privacy.html">privacy policy</a>.</p>
-
-<h2>Apple Health</h2>
-
-<h3>What does it write?</h3>
-<p>Protein, carbs, fat and calories for each entry you log, once you turn it on in Settings. Editing an entry updates it in Health and deleting an entry removes it.</p>
-
-<h3>Does it read my health data?</h3>
-<p>No. It only writes. It never asks for read access.</p>
-
-<h3>The numbers aren't showing up in Health.</h3>
-<p>Open the Health app, your picture, Apps, Macrospot, and check that the four food types are allowed. Then Settings in Macrospot, Sync everything again. It won't create duplicates.</p>
-
-<h2>Free and Pro</h2>
-
-<h3>What is free?</h3>
-<p>The calculator, your targets, logging by hand, the log, trends, Apple Health and export, with no limit. So are 3 scans a day. A scan is one photo or typed description that comes back with food in it.</p>
-
-<h3>What is Pro?</h3>
-<p>Unlimited scans, as one yearly subscription. There is nothing else behind it. The app shows the price before you're asked for anything.</p>
-
-<h3>How do I restore or cancel?</h3>
-<p>Restore: Settings in the app, Macrospot Pro, Restore purchases, signed in to the same Apple Account. Cancel: the Settings app on your iPhone or iPad, your name, Subscriptions. Refunds are handled by Apple.</p>
-
-<h2>Your data</h2>
-
-<h3>Where is my log?</h3>
-<p>On your iPhone or iPad. There is no account and I can't see it.</p>
-
-<h3>How do I export it?</h3>
-<p>Settings, Export the log as CSV. You get a file and the share sheet.</p>
-
-<h3>How do I delete everything?</h3>
-<p>Settings, Delete everything. It removes every entry and photo, your profile and your targets from the device, and the food it wrote to Apple Health if that was on. It can't be undone.</p>
+<div class="feature">
+<p class="callout"><strong>Calculate:</strong> Find your daily <b>protein, carbs, fat and calories.</b></p>
+<div class="phone"><img src="img/feat-targets.png" alt="The macro calculator's result: grams of protein, carbs and fat a day, calories a day, and how it got there" width="680" height="1477" loading="lazy" decoding="async"></div>
+</div>
+</section>
+</main>
 
 <footer>
-<p><a href="privacy.html">Privacy policy</a></p>
-<p>Macrospot is made by Jackson Darrow in New York City.</p>
+<p class="store-row"><a class="store-btn" href="https://apps.apple.com/app/id6841261589?pt=126820905&amp;ct=web-home-footer&amp;mt=8" rel="noopener" aria-label="Download Macrospot on the App Store"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="store-txt"><small>Download on the</small>App Store</span></a></p>
+<p class="foot-links"><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="mailto:dangochains@googlegroups.com?subject=Macrospot">Contact</a></p>
+<p class="foot-tools">Free on the web: <a href="macro-calculator/">Macro Calculator</a> · <a href="chipotle-macros/">Chipotle Macros</a></p>
 </footer>
-</main>
+
 </body>
 </html>

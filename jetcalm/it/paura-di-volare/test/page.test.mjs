@@ -220,10 +220,10 @@ test('quotes stay short, no scripts or trackers', () => {
   assert.ok(!/<link[^>]+rel="(stylesheet|icon)"[^>]+href="https?:/.test(html), 'a stylesheet or font from another site');
 });
 
-test('both sitemaps list it; /jetcalm/, the Italian forecast page, the FAQ writer and the README link to it', () => {
+test('both sitemaps list it; the support page, the Italian forecast page, the FAQ writer and the README link to it', () => {
   assert.ok(read('sitemap.xml').includes(`<loc>${URL_}</loc>`));
   assert.ok(read('sitemap.txt').split('\n').includes(URL_));
-  assert.ok(read('jetcalm/index.html').includes('<a href="it/paura-di-volare/" hreflang="it" lang="it">'));
+  assert.ok(read('jetcalm/support.html').includes('<a href="it/paura-di-volare/" hreflang="it" lang="it">'));
   assert.ok(read('jetcalm/it/turbolenze-aereo/index.html').includes('<a href="../paura-di-volare/">'));
   assert.ok(read('_tools/jetcalm-pages/faq.mjs').includes("'/jetcalm/it/paura-di-volare/'"));
   assert.ok(read('README.md').includes(URL_));

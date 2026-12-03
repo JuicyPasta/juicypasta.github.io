@@ -45,7 +45,7 @@ const EXPECT = {
     ['solei/es/indice-uv-hoy/index.html', 'es-uv-today', 'Descargar Solei en el App Store', 'iPhone y iPad. Android llegará pronto a Google Play.'],
   ],
   latecup: [
-    ['latecup/index.html', 'map', 'Download Latecup on the App Store', 'iPhone and iPad. Android is coming to Google Play.'],
+    ['latecup/index.html', 'home', 'Download Latecup on the App Store', 'iPhone and iPad. Android is coming to Google Play.'],
   ],
 };
 
@@ -187,7 +187,8 @@ test("the apps' own page tests pass after the switch too", () => {
   const dir = mkdtempSync(join(tmpdir(), 'app-live-site-'));
   for (const p of ['rotinia', 'solei', 'latecup', '_tools', 'sitemap.xml', 'sitemap.txt']) cpSync(join(REPO, p), join(dir, p), { recursive: true });
   for (const key of Object.keys(APPS)) for (const c of plan(key, dir).changes) writeFileSync(c.file, c.after);
-  const suites = ['rotinia/glp-1-injection-sites/test', 'solei/uv-tanning-calculator/test', 'solei/live-uv/test'].map((t) => join(dir, t));
+  const suites = ['rotinia/glp-1-injection-sites/test', 'solei/uv-tanning-calculator/test', 'solei/live-uv/test']
+    .flatMap((t) => readdirSync(join(dir, t)).filter((f) => f.endsWith('.test.mjs')).map((f) => join(dir, t, f)));
   // A clean environment: inside a test, NODE_TEST_CONTEXT would make the inner run report to this one instead of failing.
   const env = { ...process.env };
   delete env.NODE_TEST_CONTEXT;

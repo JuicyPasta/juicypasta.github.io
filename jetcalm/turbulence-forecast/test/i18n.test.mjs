@@ -110,10 +110,11 @@ test('App Store button and FAQ link: the app\'s listing, campaign web-<lang>', (
   }
 });
 
-test('both sitemaps list every page, and the Jetcalm page links them', () => {
+test('both sitemaps list every page, and the support page links them', () => {
   const xml = read('/sitemap.xml');
   const txt = read('/sitemap.txt').split('\n');
-  const index = read('/jetcalm/index.html');
+  // The home page is the app's landing page since 2026-12-03; the links to the translated pages moved to support.html with the FAQ.
+  const index = read('/jetcalm/support.html');
   for (const page of PAGES) {
     assert.ok(xml.includes(`<loc>${address(page)}</loc>`), page.path);
     assert.ok(txt.includes(address(page)), page.path);

@@ -1,0 +1,86 @@
+/* Solei landing page: index.html only (team/playbooks/landing-pages.md).
+   support.html, privacy.html and the UV calculator pages use style.css. */
+:root{--bg:#FFFFFF;--ink:#111111;--muted:#666666;--accent:#B85A1B;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+
+/* Quiet uppercase links: top nav and footer row */
+.nav nav a,.foot-links a{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--muted);text-decoration:none;transition:color .15s}
+.nav nav a:hover,.foot-links a:hover,.foot-tools a:hover{color:var(--ink)}
+
+/* Top nav */
+.nav{max-width:1080px;height:80px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{flex:none;display:inline-flex;align-items:center;gap:11px;font-size:20px;font-weight:700;letter-spacing:-.015em;color:var(--ink);text-decoration:none}
+.brand img{display:block;width:38px;height:38px;border-radius:9px}
+.nav nav{display:flex;gap:30px}
+
+/* Hero */
+.hero{max-width:1080px;margin:0 auto;padding:32px 24px 108px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:48px}
+.hero h1{margin:0;max-width:10em;font-size:clamp(38px,5.4vw,62px);font-weight:700;line-height:1.05;letter-spacing:-.032em;text-wrap:balance}
+.sub{margin:26px 0 0;max-width:25em;font-size:19px;line-height:1.55;color:var(--muted);text-wrap:pretty}
+
+/* Store row. Today: the coming-soon pill. On approval day the same <p class="store-row">
+   holds <a class="store-btn"> and an optional <span class="store-note">. */
+.store-row{margin:38px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.store-row strong{display:inline-flex;align-items:center;gap:10px;padding:13px 22px 13px 20px;border:1px solid #DDDDDD;border-radius:999px;font-size:15px;font-weight:600;line-height:1.2;letter-spacing:-.005em}
+.store-row strong::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.store-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:14px;background:var(--ink);color:#FFFFFF;font-size:16px;font-weight:600;letter-spacing:-.005em;text-decoration:none;transition:background .15s}
+.store-btn:hover,.store-btn:focus-visible{background:#333333}
+.store-note{flex-basis:100%;font-size:13px;color:var(--muted)}
+
+/* iPhone frame: pure CSS bezel around a real screenshot */
+.phone{--w:296px;--screen:calc(var(--w) - 22px);position:relative;width:var(--w);margin:0 auto;padding:11px;border-radius:44px;background:#111111;box-shadow:0 24px 60px rgba(0,0,0,.12)}
+.phone img{display:block;width:100%;height:auto;aspect-ratio:680/1477;border-radius:34px;background:#FFF7EE}
+.phone::after{content:"";position:absolute;left:50%;top:calc(11px + var(--screen) * .03);width:calc(var(--screen) * .28);height:calc(var(--screen) * .084);border-radius:999px;background:#000000;transform:translateX(-50%)}
+.hero .phone{--w:310px}
+
+/* Hairline between the hero and the walkthrough: the one place the accent shows */
+.rule{width:calc(100% - 48px);max-width:1032px;height:1px;margin:0 auto;border:0;background:var(--accent)}
+
+/* Walkthrough */
+.tour{max-width:720px;margin:0 auto;padding:116px 24px 132px;text-align:center}
+.tour h2{margin:0;font-size:clamp(30px,4vw,40px);font-weight:700;line-height:1.1;letter-spacing:-.028em}
+.feature{margin-top:116px}
+.tour h2 + .feature{margin-top:68px}
+.feature p{max-width:560px;margin:0 auto;font-size:19px;line-height:1.6;text-wrap:balance}
+.feature p strong,.feature p em{font-weight:700}
+.feature .phone{margin-top:44px}
+
+/* Footer */
+.foot{padding:0 24px 72px;text-align:center}
+.foot .store-row{margin:0;justify-content:center}
+.foot-links{margin-top:44px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 34px}
+.foot-tools{margin-top:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 30px;font-size:13px}
+.foot-tools span{display:inline-flex;gap:12px;white-space:nowrap}
+.foot-tools a{color:var(--muted);text-decoration:none;transition:color .15s}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr);justify-items:center;gap:60px;padding:44px 24px 80px;text-align:center}
+  .hero h1{max-width:12em}
+  .sub{margin-left:auto;margin-right:auto;text-wrap:balance}
+  .hero .store-row{justify-content:center}
+  .tour{padding:80px 24px 96px}
+  .feature{margin-top:84px}
+  .tour h2 + .feature{margin-top:52px}
+  .feature .phone{margin-top:36px}
+}
+@media (max-width:480px){
+  .nav{height:72px;padding:0 20px;gap:12px}
+  .brand{gap:9px;font-size:19px}
+  .brand img{width:36px;height:36px}
+  .nav nav{gap:22px}
+  .nav nav a{font-size:11px}
+  .nav .nav-tool{display:none}
+  .hero{padding:28px 22px 72px;gap:52px}
+  .sub{font-size:18px}
+  .phone,.hero .phone{--w:min(290px,76vw)}
+  .feature p{font-size:18px}
+  .foot-links{gap:14px 26px}
+}
+@media (max-width:359px){
+  .store-row strong{padding:12px 18px 12px 16px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

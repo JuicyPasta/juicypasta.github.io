@@ -43,10 +43,10 @@ export const APPS = {
     },
   },
   latecup: {
-    // latecup/index.html is both the web map and the support page. latecup.app mirrors it
-    // (repo latecup-site, twice a day), so the switch reaches it on its own.
+    // latecup/index.html is the app landing page; latecup/map/index.html is the interactive web map.
+    // latecup.app mirrors it (repo latecup-site, twice a day), so the switch reaches it on its own.
     name: 'Latecup', id: '6839014629', dir: 'latecup', android: 'coming',
-    ct: { '': 'map' },
+    ct: { '': 'home', 'map/': 'map' },
   },
 };
 

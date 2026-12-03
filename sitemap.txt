@@ -43,7 +43,14 @@ https://juicypasta.github.io/macrospot/
 https://juicypasta.github.io/macrospot/macro-calculator/
 https://juicypasta.github.io/macrospot/chipotle-macros/
 https://juicypasta.github.io/shortlinks/
+https://jetcalm.app/support.html
+https://juicypasta.github.io/macrospot/support.html
+https://juicypasta.github.io/solei/support.html
+https://juicypasta.github.io/rotinia/support.html
+https://juicypasta.github.io/prefetch/support.html
 https://latecup.app/
+https://latecup.app/map/
+https://latecup.app/support.html
 https://latecup.app/privacy.html
 https://latecup.app/nyc/
 https://latecup.app/nyc/arden-heights/
@@ -146,7 +153,6 @@ https://latecup.app/nyc/pelham-parkway/
 https://latecup.app/nyc/prospect-heights/
 https://latecup.app/nyc/queens-village/
 https://latecup.app/nyc/rego-park/
-https://latecup.app/nyc/richmond-hill/
 https://latecup.app/nyc/ridgewood/
 https://latecup.app/nyc/rockaway-beach/
 https://latecup.app/nyc/sheepshead-bay/
