@@ -185,7 +185,7 @@ test('rotinia: rebuilding the drug pages after the switch keeps each page its ow
 
 test("the apps' own page tests pass after the switch too", () => {
   const dir = mkdtempSync(join(tmpdir(), 'app-live-site-'));
-  for (const p of ['rotinia', 'solei', 'latecup', '_tools', 'sitemap.xml', 'sitemap.txt']) cpSync(join(REPO, p), join(dir, p), { recursive: true });
+  for (const p of ['rotinia', 'solei', 'latecup', 'prefetch', '_tools', 'sitemap.xml', 'sitemap.txt']) cpSync(join(REPO, p), join(dir, p), { recursive: true });
   for (const key of Object.keys(APPS)) for (const c of plan(key, dir).changes) writeFileSync(c.file, c.after);
   const suites = ['rotinia/glp-1-injection-sites/test', 'solei/uv-tanning-calculator/test', 'solei/live-uv/test']
     .flatMap((t) => readdirSync(join(dir, t)).filter((f) => f.endsWith('.test.mjs')).map((f) => join(dir, t, f)));

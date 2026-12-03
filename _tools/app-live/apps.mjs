@@ -50,6 +50,13 @@ export const APPS = {
     name: 'Latecup', id: '6839014629', dir: 'latecup', android: 'coming',
     ct: { '': 'home', 'map/': 'map' },
   },
+  prefetch: {
+    // Held until 1.0.1 is the live iOS version (Projects BACKLOG #104: no store link while 1.0.0 can
+    // lose a saved thread). 1.0.0 is on sale since 2026-12-02, so --write would go through: run it
+    // only on the day apps.Prefetch.ios.live >= 1.0.1. iOS only for now (Android is in Play testing).
+    name: 'Prefetch', id: '6838157855', dir: 'prefetch', android: 'none',
+    ct: { '': 'home' },
+  },
 };
 
 // a: the apostrophe the page already uses (’ or '), for l’App Store / dall’App Store / App Store'dan.
