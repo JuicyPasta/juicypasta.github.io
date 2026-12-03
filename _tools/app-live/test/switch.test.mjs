@@ -28,7 +28,7 @@ const snapshot = (dir) => Object.fromEntries(files(dir).map((f) => [f, readFileS
 const NO_PLAY = { en: 'iPhone and iPad.', pt: 'iPhone e iPad.', es: 'iPhone y iPad.', de: 'iPhone und iPad.', fr: 'iPhone et iPad.', nl: 'iPhone en iPad.', it: 'iPhone e iPad.', tr: 'iPhone ve iPad.' };
 const EXPECT = {
   rotinia: [
-    ['rotinia/index.html', 'support', 'Download Rotinia on the App Store', NO_PLAY.en],
+    ['rotinia/index.html', 'home', 'Download Rotinia on the App Store', NO_PLAY.en],
     ['rotinia/glp-1-injection-sites/index.html', 'glp1', 'Download Rotinia on the App Store', NO_PLAY.en],
     ['rotinia/pt/onde-aplicar-mounjaro/index.html', 'pt-mounjaro', 'Baixar o Rotinia na App Store', NO_PLAY.pt],
     ['rotinia/es/donde-aplicar-ozempic/index.html', 'es-ozempic', 'Descargar Rotinia en el App Store', NO_PLAY.es],
@@ -39,7 +39,7 @@ const EXPECT = {
     ['rotinia/tr/mounjaro-nasil-yapilir/index.html', 'tr', "Rotinia'yı App Store'dan indirin", NO_PLAY.tr],
   ],
   solei: [
-    ['solei/index.html', 'support', 'Download Solei on the App Store', 'iPhone and iPad. Android is coming to Google Play.'],
+    ['solei/index.html', 'home', 'Download Solei on the App Store', 'iPhone and iPad. Android is coming to Google Play.'],
     ['solei/uv-tanning-calculator/index.html', 'calculator', 'Download Solei on the App Store', 'iPhone and iPad. Android is coming to Google Play.'],
     ['solei/pt/indice-uv-hoje/index.html', 'pt-uv-today', 'Baixar o Solei na App Store', 'iPhone e iPad. O Android chega em breve ao Google Play.'],
     ['solei/es/indice-uv-hoy/index.html', 'es-uv-today', 'Descargar Solei en el App Store', 'iPhone y iPad. Android llegará pronto a Google Play.'],

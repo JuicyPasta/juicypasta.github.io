@@ -12,7 +12,8 @@ export const APPS = {
   solei: {
     name: 'Solei', id: '6838112156', dir: 'solei', android: 'coming',
     ct: {
-      '': 'support',
+      // index.html is the app's landing page since the 2026-12-03 redesign (web-home, web-home-footer).
+      '': 'home',
       'uv-tanning-calculator/': 'calculator',
       'uv-index-today/': 'uv-today',
       'pt/indice-uv-para-bronzear/': 'pt-calculator',
@@ -23,7 +24,8 @@ export const APPS = {
   rotinia: {
     name: 'Rotinia', id: '6838128762', dir: 'rotinia', android: 'none',
     ct: {
-      '': 'support',
+      // index.html is the app's landing page since the 2026-12-03 redesign (web-home, web-home-footer).
+      '': 'home',
       // The four drug pages are built from this page's app-cta section by
       // _tools/rotinia-drug-pages/build.mjs, which swaps glp1 for the drug's name.
       'glp-1-injection-sites/': 'glp1',
