@@ -77,7 +77,7 @@ for (const path of pages) {
     const app = blocks.find((b) => ['WebApplication', 'WebPage', 'Article'].includes(b['@type']));
     assert.ok(app);
     assert.equal(app.image['@type'], 'ImageObject');
-    assert.equal(app.image.contentUrl, `https://juicypasta.github.io/rotinia/${path}injection-sites-diagram.svg`);
+    assert.equal(app.image.contentUrl, `https://rotinia.ottoapp.dev/${path}injection-sites-diagram.svg`);
     assert.equal(app.image.inLanguage, lang);
     assert.match(app.image.caption, WORDS[lang]);
   });

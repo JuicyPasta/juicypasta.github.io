@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url';
 import { diagramSvg, DIAGRAM_SIZE } from './diagram.mjs';
 
 const DIAGRAM = 'injection-sites-diagram.svg';
-const SITE = 'https://juicypasta.github.io/rotinia/';
+const SITE = 'https://rotinia.ottoapp.dev/';
 const N = ' '; // French spacing, as on the French page
 
 // head: the bold start of the caption (and the SVG's <title>); rest: the label's own words.

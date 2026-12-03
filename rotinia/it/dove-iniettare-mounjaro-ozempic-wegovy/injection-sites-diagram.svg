@@ -34,5 +34,5 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 <path class="lead" d="M106.9 118.2H145M295.1 118.2H257"/><circle class="dot" cx="106.9" cy="118.2" r="2.6"/><circle class="dot" cx="295.1" cy="118.2" r="2.6"/>
 <text x="201" y="123.2" text-anchor="middle" class="lbl">Braccio</text><text x="201" y="137.7" text-anchor="middle" class="sub">Wegovy: davanti</text><text x="201" y="152.2" text-anchor="middle" class="sub">Mounjaro: dietro,</text><text x="201" y="166.7" text-anchor="middle" class="sub">la fa un’altra persona</text>
 <text x="68" y="346" class="cap">Davanti</text><text x="334" y="346" class="cap">Dietro</text>
-<text x="200" y="372" class="src">juicypasta.github.io/rotinia</text>
+<text x="200" y="372" class="src">rotinia.ottoapp.dev</text>
 </svg>

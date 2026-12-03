@@ -32,5 +32,5 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 <path class="lead" d="M295.1 118.2H277"/><circle class="dot" cx="295.1" cy="118.2" r="2.6"/>
 <text x="272" y="123.2" text-anchor="end" class="lbl">Upper arm</text><text x="272" y="137.7" text-anchor="end" class="sub">Mounjaro, Zepbound:</text><text x="272" y="152.2" text-anchor="end" class="sub">another person injects</text>
 <text x="68" y="346" class="cap">Front</text><text x="334" y="346" class="cap">Back</text>
-<text x="200" y="372" class="src">juicypasta.github.io/rotinia</text>
+<text x="200" y="372" class="src">rotinia.ottoapp.dev</text>
 </svg>

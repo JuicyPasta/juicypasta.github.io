@@ -229,7 +229,7 @@ test('findCity and linkId: ids, short names, ambiguity', () => {
 
 test('the three UV pages name each other in hreflang, both ways, and the FAQ markup matches', async () => {
   const { faqLd } = await import('../../../_tools/solei-pages/faq.mjs');
-  const urls = { en: 'https://juicypasta.github.io/solei/uv-index-today/', es: 'https://juicypasta.github.io/solei/es/indice-uv-hoy/', 'pt-BR': 'https://juicypasta.github.io/solei/pt/indice-uv-hoje/' };
+  const urls = { en: 'https://solei.ottoapp.dev/uv-index-today/', es: 'https://solei.ottoapp.dev/es/indice-uv-hoy/', 'pt-BR': 'https://solei.ottoapp.dev/pt/indice-uv-hoje/' };
   for (const page of PAGES) {
     const html = readFileSync(new URL(page, import.meta.url), 'utf8');
     const alts = Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => [m[1], m[2]]));

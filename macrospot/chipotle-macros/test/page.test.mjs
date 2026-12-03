@@ -10,7 +10,7 @@ import { withFaqLd, faqOf } from '../../../_tools/solei-pages/faq.mjs';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const html = read('../index.html');
-const URL_ = 'https://juicypasta.github.io/macrospot/chipotle-macros/';
+const URL_ = 'https://macrospot.ottoapp.dev/chipotle-macros/';
 const SHIPPED = { 'index.html': html, 'app.js': read('../app.js'), 'menu.js': read('../menu.js'), 'page.css': read('../page.css') };
 const plain = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const body = html.split('<body>')[1];

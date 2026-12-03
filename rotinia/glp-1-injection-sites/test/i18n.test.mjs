@@ -98,10 +98,10 @@ for (const [lang, rel, brand, generic, english] of PAGES) {
     assert.ok(title.includes(`${brand} (${generic})`), `${rel} title`);
     assert.ok(html.match(/<h1>(.*?)<\/h1>/)[1].includes(`${brand} (${generic})`), `${rel} h1`);
     // The page, its English page and the other language all list each other.
-    const self = `https://juicypasta.github.io/rotinia/${rel.replace('index.html', '')}`;
+    const self = `https://rotinia.ottoapp.dev/${rel.replace('index.html', '')}`;
     assert.ok(html.includes(`<link rel="canonical" href="${self}">`), `${rel} canonical`);
     assert.ok(html.includes(`<link rel="alternate" hreflang="${lang}" href="${self}">`), `${rel} lists itself`);
-    assert.ok(html.includes(`<link rel="alternate" hreflang="en" href="https://juicypasta.github.io/rotinia/${english}">`), `${rel} lists its English page`);
+    assert.ok(html.includes(`<link rel="alternate" hreflang="en" href="https://rotinia.ottoapp.dev/${english}">`), `${rel} lists its English page`);
     assert.ok(readFileSync(rotinia + english + 'index.html', 'utf8').includes(`<link rel="alternate" hreflang="${lang}" href="${self}">`), `${english} lists ${rel}`);
     assert.ok(readFileSync(rotinia + '../sitemap.xml', 'utf8').includes(`<loc>${self}</loc>`), `${rel} in sitemap`);
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">\n([\s\S]*?)\n<\/script>/g)].map((m) => JSON.parse(m[1]));
@@ -119,7 +119,7 @@ for (const [lang, rel, brand, generic, english] of PAGES) {
   });
 }
 
-const SITE = 'https://juicypasta.github.io/rotinia/';
+const SITE = 'https://rotinia.ottoapp.dev/';
 for (const [lang, rel, generics, other] of MULTI) {
   test(`${rel}: all three pens, FAQ markup says what the page shows, no doses, hreflang both ways, coming soon`, () => {
     const { html } = pageStrings(rel);
@@ -187,7 +187,7 @@ for (const rel of DRUG_PAGES) {
     assert.match(html, /<script type="module" src="\.\.\/glp-1-injection-sites\/app\.js"><\/script>/);
     assert.equal((html.match(/<script type="module"/g) || []).length, 1);
     const dir = rel.replace('index.html', '');
-    assert.ok(html.includes(`<link rel="canonical" href="https://juicypasta.github.io/rotinia/${dir}">`), `${rel} canonical`);
+    assert.ok(html.includes(`<link rel="canonical" href="https://rotinia.ottoapp.dev/${dir}">`), `${rel} canonical`);
     // Only the Ozempic page has translations (pt/onde-aplicar-ozempic, es/donde-aplicar-ozempic).
     const alternates = (html.match(/<link rel="alternate" hreflang="[^"]*" href=/g) || []).length;
     assert.equal(alternates, rel.startsWith('ozempic') ? 4 : 0, `${rel}: alternates`);
@@ -197,7 +197,7 @@ for (const rel of DRUG_PAGES) {
     assert.match(html, /Coming soon to the App Store for iPhone\.|Download Rotinia on the App Store/);
     assert.doesNotMatch(html, /googletagmanager|google-analytics|gtag\(/);
     const sitemap = readFileSync(rotinia + '../sitemap.xml', 'utf8');
-    assert.ok(sitemap.includes(`<loc>https://juicypasta.github.io/rotinia/${dir}</loc>`), `${rel} in sitemap`);
+    assert.ok(sitemap.includes(`<loc>https://rotinia.ottoapp.dev/${dir}</loc>`), `${rel} in sitemap`);
     for (const other of DRUG_PAGES) {
       if (other !== rel) assert.ok(html.includes(`href="../${other.replace('index.html', '')}"`), `${rel} links ${other}`);
     }

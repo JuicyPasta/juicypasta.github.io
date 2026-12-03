@@ -17,7 +17,7 @@ const cta = generic.match(/<section class="app-cta card">[\s\S]*?\n<\/section>/)
 // Once the App Store button is in (_tools/app-live), each drug page keeps its own campaign token: ct=web-mounjaro, not web-glp1.
 const ctaFor = (d) => cta.replace('ct=web-glp1&', `ct=web-${d.slug.replace(/-injection-sites$/, '')}&`);
 
-const SITE = 'https://juicypasta.github.io/rotinia/';
+const SITE = 'https://rotinia.ottoapp.dev/';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 // Plain text of a block of page HTML, so the FAQ markup says exactly what the page shows.
 const text = (h) => h.replace(/<\/(p|li)>/g, ' ').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
@@ -35,7 +35,7 @@ for (const d of DRUGS) {
   const log = logTpl
     .replace(/<p class="print-title">[^<]*<\/p>/, `<p class="print-title">${d.name} injection site rotation log</p>`)
     .replace(/<p class="print-sub">[^<]*<\/p>/, `<p class="print-sub">${d.printSub}</p>`)
-    .replace(/<p class="print-foot">[^<]*<\/p>/, `<p class="print-foot">Free planner and log: juicypasta.github.io/rotinia/${d.slug}/ · Rotinia is not affiliated with Eli Lilly or Novo Nordisk.</p>`)
+    .replace(/<p class="print-foot">[^<]*<\/p>/, `<p class="print-foot">Free planner and log: rotinia.ottoapp.dev/${d.slug}/ · Rotinia is not affiliated with Eli Lilly or Novo Nordisk.</p>`)
     .replace('<h2 id="log-h">Printable injection site rotation log</h2>', `<h2 id="log-h">Printable ${d.name} injection site log</h2>`);
   const ld = {
     '@context': 'https://schema.org', '@type': 'WebApplication',

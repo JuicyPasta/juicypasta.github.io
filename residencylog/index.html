@@ -3,90 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ResidencyLog support</title>
-<meta name="description" content="Help for ResidencyLog, an iPhone app that keeps a day-by-day record of which state you were in and shows the count beside each state's own rule, with the source. No account, no server.">
-<link rel="stylesheet" href="style.css">
+<title>ResidencyLog: a day log for state tax residency</title>
+<meta name="description" content="ResidencyLog is an iPhone app that records which state your iPhone was in each day and shows the count beside each state's own rule, with the source. No account, no server.">
+<link rel="canonical" href="https://residencylog.ottoapp.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ResidencyLog">
+<meta property="og:title" content="ResidencyLog: a day log for state tax residency">
+<meta property="og:description" content="Records which state your iPhone was in each day and shows the count beside each state's own rule, with the source. No account, no server.">
+<meta property="og:url" content="https://residencylog.ottoapp.dev/">
+<meta property="og:image" content="https://residencylog.ottoapp.dev/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="landing.css">
 </head>
 <body>
-<main>
-<header>
-<h1>ResidencyLog support</h1>
-<p>A day log for state tax residency</p>
+<!-- Not on sale yet. On approval day each store-row line below becomes the App Store button
+     (campaign tokens web-home in the hero, web-home-footer in the footer). No store link before that. -->
+<header class="nav">
+<a class="brand" href="./"><img src="icon.png" alt="" width="38" height="38">ResidencyLog</a>
+<nav class="links" aria-label="Site">
+<a href="support.html">Support</a>
+<a class="opt" href="privacy.html">Privacy</a>
+</nav>
 </header>
 
-<p>ResidencyLog keeps a day-by-day record of which state your iPhone was in, and how it knows each day. It shows the count beside each state's own rule, with a link to where the rule comes from, and it exports the whole record when your return or an auditor asks for it. There is no account and no server. I made it for my parents and myself, because counting days from credit card statements in March is no way to live.</p>
-
-<div class="card">
-<strong>Need help?</strong> Email <a href="mailto:dangochains@googlegroups.com?subject=ResidencyLog">dangochains@googlegroups.com</a> with "ResidencyLog" in the subject. That's my support address for all my apps. Tell me your iPhone model, your iOS version and what you expected to happen.
+<main>
+<section class="hero">
+<div class="hero-copy">
+<h1>A day log for<br class="lg"> state tax residency.</h1>
+<p class="sub">It records which state your iPhone was in each day and shows the count beside each state's own rule. No account, no server.</p>
+<p class="store-row"><strong>Coming soon to the App Store.</strong></p>
 </div>
+<div class="phone"><img src="img/hero.png" alt="ResidencyLog's Year screen: recording is on, and New York State shows 136 days with any presence beside the rule quoted from the state, 47 days below 183." width="680" height="1477" fetchpriority="high"></div>
+</section>
 
-<div class="card note">
-<strong>It counts days. It doesn't decide anything.</strong> ResidencyLog records where the iPhone was and shows counts and rules. Whether you are a resident of a state also turns on things a phone can't know, like where your home is and where you mean to stay, so the app never says whether you are one. For that, ask whoever does your taxes.
-</div>
+<hr class="rule">
 
-<h2>Recording</h2>
+<section class="tour" aria-labelledby="tour-title">
+<h2 id="tour-title">ResidencyLog, at a glance</h2>
 
-<h3>How does it record?</h3>
-<p>With location set to Always, the app notes where the iPhone is when you arrive somewhere or move a long way, once when you open it, and at most once a day in the background. It uses the two low-power location services iOS has for this. It does not follow you in between, so a short trip can go unrecorded. You can add any day by hand.</p>
+<figure class="feature">
+<figcaption><strong>Record:</strong> Every day goes on a calendar with its state and <strong><em>how it was recorded</em></strong>.</figcaption>
+<div class="phone"><img src="img/feat-calendar.png" alt="The Calendar for April 2026: a bar under each day for the state it counts for, two days shared with New Jersey, one day to check, and a legend for recorded, carried forward and by hand." width="680" height="1477" loading="lazy" decoding="async"></div>
+</figure>
 
-<h3>Why does it need Always?</h3>
-<p>Because the point is a record you don't have to remember to keep. With While Using, it only knows where you were on days you opened it. iPhone asks twice: choose Allow While Using App, then Always when it asks again. Weeks later iPhone may ask whether to keep Always. Keep it, or recording stops.</p>
+<figure class="feature">
+<figcaption><strong>Compare:</strong> See your days beside the rule, <strong><em>in the state's own words</em></strong>, with a link to its source.</figcaption>
+<div class="phone"><img src="img/feat-rules.png" alt="The Rules tab: New York, New York City, Florida and New Jersey as home states, then the rule cards for Connecticut, Massachusetts, Minnesota and Pennsylvania, each with a one-line summary." width="680" height="1477" loading="lazy" decoding="async"></div>
+</figure>
 
-<h3>What does it cost in battery?</h3>
-<p>A little. The location arrow shows now and then. It never runs GPS continuously.</p>
-
-<h3>It says recording stopped.</h3>
-<p>The Year screen and Settings say what is off. Usually it's one of these: location is no longer set to Always, Location Services are off, or Background App Refresh is off for the app. Open Settings in the app and it takes you to the right switch. If you turn on the alert, the app sends one notification when nothing has been recorded for 36 hours.</p>
-
-<h3>A day says "to check".</h3>
-<p>A position close to a state line can't be placed on one side for sure, so it counts for neither until you answer. Open the day and pick the state. Your answer is saved with the date you gave it.</p>
-
-<h3>What about days before I installed it?</h3>
-<p>Add them by hand: open the day, add a state and a note saying how you know (a receipt, a calendar entry). Days added by hand are marked as such everywhere, the export included.</p>
-
-<h3>The phone wasn't with me that day.</h3>
-<p>Tag the day "phone not with me". Days can also be tagged in transit or in-patient care. Tags don't remove anything from the counts. They are listed with the day so whoever reads the record knows.</p>
-
-<h2>Counts and rules</h2>
-
-<h3>How are days counted?</h3>
-<p>A day counts for a state when the record shows any presence there that calendar day, by the local date at that place. One day can count for two states. Each day says how it was learned: recorded that day, during a stay between an arrival and a departure, carried forward when the phone didn't move and the days around it are in the same state, or added by hand.</p>
-
-<h3>Which rules does it show?</h3>
-<p>Eight rule cards: New York State, New York City and Yonkers, New Jersey, Connecticut, Massachusetts, Minnesota, Pennsylvania and California. Each quotes the state's own rule and links to its source, with the date it was read. Days in every other state are counted too, they just don't have a card.</p>
-
-<h3>Why doesn't my state have a card?</h3>
-<p>A card is only there when its words come from the state itself and I've checked them. Email me if you want one added.</p>
-
-<h2>Free and Pro</h2>
-
-<h3>What is free?</h3>
-<p>Recording, the calendar, every day's details, hand entries and tags, the stopped-recording alert, the full CSV export and Delete everything. You never lose the record or the way to take it somewhere else.</p>
-
-<h3>What is Pro?</h3>
-<p>The counts beside the rules, the days left before a line, and the PDF and CSV report of the year. It comes two ways: a yearly subscription, with a free first month for new subscribers, or a one-time purchase that never renews. The app shows both prices before you're asked for anything.</p>
-
-<h3>How do I restore or cancel?</h3>
-<p>Restore: Settings in the app, ResidencyLog Pro, Restore purchases, signed in to the same Apple Account. Cancel the yearly subscription: the iPhone's Settings, your name, Subscriptions. Buying once doesn't cancel a subscription you already have, so cancel it there if you switch. Refunds are handled by Apple.</p>
-
-<h2>Your record</h2>
-
-<h3>Where is it?</h3>
-<p>On your iPhone, and in your own iPhone backups (iCloud Backup or a computer). There is no account and I can't see it. If the phone is lost and there's no backup, the record is lost with it. The CSV export is a second copy.</p>
-
-<h3>New iPhone?</h3>
-<p>Restore the new one from a backup of the old one and the record comes along. Keep a CSV export too, it doesn't hurt.</p>
-
-<h3>How do I export it?</h3>
-<p>Settings, Export everything as CSV (free): every recorded position with its coordinates, and every change. With Pro, the Report tab makes the year's PDF and CSV. Both go to the share sheet, so you choose where they go. The report shows a fingerprint of the CSV, so anyone can check later that the file hasn't been changed.</p>
-
-<h3>How do I delete everything?</h3>
-<p>Settings, Delete everything. It removes every recorded position, hand entry, tag, note and setting from the iPhone. It can't be undone, so export first if you want a copy.</p>
-
-<footer>
-<p><a href="privacy.html">Privacy policy</a></p>
-<p>ResidencyLog is made by Jackson Darrow in New York City.</p>
-</footer>
+<figure class="feature">
+<figcaption><strong>Export:</strong> Take the year as a <strong><em>PDF and CSV report</em></strong>, for your return or whoever does your taxes.</figcaption>
+<div class="phone"><img src="img/feat-report.png" alt="The Report for tax year 2026: days with any presence in each state, split into recorded, during a stay, carried forward and by hand." width="680" height="1477" loading="lazy" decoding="async"></div>
+</figure>
+</section>
 </main>
+
+<footer class="foot">
+<p class="store-row"><strong>Coming soon to the App Store.</strong></p>
+<nav class="foot-links" aria-label="Footer">
+<a href="support.html">Support</a>
+<a href="privacy.html">Privacy Policy</a>
+<a href="mailto:dangochains@googlegroups.com?subject=ResidencyLog">Contact</a>
+</nav>
+<p class="fine">ResidencyLog counts days. It is not tax or legal advice.</p>
+</footer>
 </body>
 </html>

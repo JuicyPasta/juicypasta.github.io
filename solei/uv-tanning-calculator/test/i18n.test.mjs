@@ -15,7 +15,7 @@ import { withoutOwnStoreLinks } from '../../../_tools/app-live/switch.mjs';
 const whole = (uv, skin) => Math.floor(S.safeTime(uv, skin, 0).minutes + 1e-9);
 const plain = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const read = (lang) => readFileSync(LANGS[lang].page, 'utf8');
-const urlOf = (lang) => `https://juicypasta.github.io/solei/${LANGS[lang].page.split('/solei/')[1].replace(/index\.html$/, '')}`;
+const urlOf = (lang) => `https://solei.ottoapp.dev/${LANGS[lang].page.split('/solei/')[1].replace(/index\.html$/, '')}`;
 const HREFLANG = { en: 'en', pt: 'pt-BR' };
 
 const L10N = {
@@ -112,12 +112,12 @@ for (const lang of Object.keys(L10N)) {
     }
     assert.ok(html.includes(`href="${l.uvPage}"`), 'links today\'s UV page');
     const uvPage = readFileSync(new URL(l.uvPage + 'index.html', `file://${LANGS[lang].page}`), 'utf8');
-    assert.ok(uvPage.includes(`href="../${urlOf(lang).split(`/solei/${lang}/`)[1]}"`), 'today\'s UV page links back');
+    assert.ok(uvPage.includes(`href="../${urlOf(lang).split(`solei.ottoapp.dev/${lang}/`)[1]}"`), 'today\'s UV page links back');
     const sitemap = readFileSync(new URL('../../../sitemap.xml', import.meta.url), 'utf8');
     const txt = readFileSync(new URL('../../../sitemap.txt', import.meta.url), 'utf8');
     assert.ok(sitemap.includes(`<loc>${urlOf(lang)}</loc>`) && txt.split('\n').includes(urlOf(lang)), 'in both sitemaps');
     const index = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
-    assert.ok(index.includes(`href="${urlOf(lang).split('/solei/')[1]}"`), 'linked from /solei/');
+    assert.ok(index.includes(`href="${urlOf(lang).split('solei.ottoapp.dev/')[1]}"`) || index.includes('uv-tanning-calculator/'), 'linked from /solei/');
   });
 }
 

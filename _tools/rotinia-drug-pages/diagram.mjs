@@ -85,7 +85,7 @@ ${block(TX, ab.y + 5, 'start', spec.abdomen)}
 ${block(TX, th.y + 5, 'start', spec.thigh)}
 ${arm}
 <text x="${FX}" y="346" class="cap">${xmlEsc(frontName)}</text><text x="${BX}" y="346" class="cap">${xmlEsc(backName)}</text>
-<text x="${W / 2}" y="372" class="src">juicypasta.github.io/rotinia</text>
+<text x="${W / 2}" y="372" class="src">rotinia.ottoapp.dev</text>
 </svg>
 `;
 }

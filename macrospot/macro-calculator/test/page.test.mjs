@@ -9,7 +9,7 @@ import { withFaqLd, faqOf } from '../../../_tools/solei-pages/faq.mjs';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const html = read('../index.html');
-const URL_ = 'https://juicypasta.github.io/macrospot/macro-calculator/';
+const URL_ = 'https://macrospot.ottoapp.dev/macro-calculator/';
 const SHIPPED = { 'index.html': html, 'app.js': read('../app.js'), 'calc.js': read('../calc.js'), 'page.css': read('../page.css') };
 const plain = (h) => h.replace(/<[^>]+>/g, '').replace(/&times;/g, '\u00d7').replace(/&minus;/g, '\u2212').replace(/\s+/g, ' ').trim();
 const whole = (n) => C.round(n).toLocaleString('en-US');
