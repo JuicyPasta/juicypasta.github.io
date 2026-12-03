@@ -12,11 +12,11 @@ You must be at least 4 years old to use our services. By using YomuNews, you rep
 
 ### Account Creation
 
-To access certain features of YomuNews, you must create an account. You agree to provide accurate, current, and complete information during the registration process and to update such information to keep it accurate, current, and complete.
+You can use YomuNews without an account. Signing in keeps your progress across devices; if you create an account, you agree to provide accurate, current, and complete information.
 
 ### Subscription Services
 
-YomuNews offers subscription services that provide additional features such as ad removal and other premium content. By subscribing, you agree to pay the subscription fees and any applicable taxes.
+YomuNews Premium is an optional subscription, monthly or yearly. Every article stays free; a subscription supports the daily article and shows a Premium badge on your profile. By subscribing, you agree to pay the subscription fees and any applicable taxes.
 
 ## User Responsibilities
 
