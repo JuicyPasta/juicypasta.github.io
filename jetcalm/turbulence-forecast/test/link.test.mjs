@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { readLink, writeLink } from '../link.js';
+import { readLink, writeLink, adStoreHref } from '../link.js';
 import * as Fl from '../flights.js';
 import { ENGLISH, PAGES, address, oldAddress } from '../../../_tools/jetcalm-pages/pages.mjs';
 
@@ -120,4 +120,13 @@ test('the address the page writes reads back the same', () => {
   assert.deepEqual(readLink(writeLink(a)), { ...a, open: true });
   assert.equal(writeLink({ ...a, flight: null }), '?from=JFK&to=LHR&date=2026-11-23&time=18%3A30');
   assert.deepEqual(readLink(writeLink({ ...a, flight: null })), { ...a, flight: null, open: true });
+});
+
+test('an ad visit gets its own App Store token; every other visit and link stays as it is', () => {
+  const store = 'https://apps.apple.com/app/id6838153728?pt=126820905&ct=web-forecast&mt=8';
+  const ad = '?utm_source=google&utm_medium=cpc&utm_campaign=A-jetcalm-web-forecast&gclid=abc';
+  assert.equal(adStoreHref(store, ad), 'https://apps.apple.com/app/id6838153728?pt=126820905&ct=gads-forecast&mt=8');
+  assert.equal(adStoreHref(store, ''), store);
+  assert.equal(adStoreHref(store, '?from=JFK&to=LHR&utm_medium=social'), store);
+  assert.equal(adStoreHref('https://jetcalm.app/', ad), 'https://jetcalm.app/');
 });

@@ -40,3 +40,17 @@ export function writeLink({ from, to, date, time, flight }) {
   if (flight) q.set('flight', flight);
   return `?${q}`;
 }
+
+// An ad click carries utm_medium=cpc (the ads' final URL suffix). Its App Store links get their own
+// campaign token, so App Store analytics can tell ad downloads from the page's other downloads.
+// Nothing is stored or sent: the link on the page changes, no more.
+export const AD_TOKEN = 'gads-forecast';
+
+/** An App Store link as this visit should show it; any other link, and any other visit, unchanged. */
+export function adStoreHref(href, search) {
+  if (new URLSearchParams(search).get('utm_medium') !== 'cpc') return href;
+  const url = new URL(href, 'https://jetcalm.app/');
+  if (url.hostname !== 'apps.apple.com') return href;
+  url.searchParams.set('ct', AD_TOKEN);
+  return url.toString();
+}

@@ -2,8 +2,11 @@
 // (flights.js for the flight-number box, link.js for the page's own address).
 import * as F from './forecast.js';
 import * as Fl from './flights.js';
-import { readLink, writeLink } from './link.js';
+import { readLink, writeLink, adStoreHref } from './link.js';
 import { EN } from './strings.js';
+
+// First, before a shown forecast rewrites the address and drops the ad's parameters.
+for (const a of document.querySelectorAll('a[href^="https://apps.apple.com/"]')) a.href = adStoreHref(a.href, location.search);
 
 const DATA_BASE = 'https://juicypasta.github.io/jetcalm-data/v1/';
 
