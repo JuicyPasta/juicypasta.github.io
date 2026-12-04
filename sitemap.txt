@@ -47,6 +47,8 @@ https://jetcalm.app/support.html
 https://macrospot.ottoapp.dev/support.html
 https://residencylog.ottoapp.dev/
 https://residencylog.ottoapp.dev/support.html
+https://lapsebook.ottoapp.dev/
+https://lapsebook.ottoapp.dev/support.html
 https://solei.ottoapp.dev/support.html
 https://rotinia.ottoapp.dev/support.html
 https://prefetch.ottoapp.dev/support.html
