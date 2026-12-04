@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How accurate is a turbulence forecast? Scored against pilot reports</title>
-<meta name="description" content="Jetcalm's turbulence forecast, checked against 18,141 pilot reports since 2026-11-23: how often it matched, where it misses, and how it is scored. Updated daily.">
+<meta name="description" content="Jetcalm's turbulence forecast, checked against 19,721 pilot reports since 2026-11-23: how often it matched, where it misses, and how it is scored. Updated daily.">
 <link rel="canonical" href="https://jetcalm.app/turbulence-forecast-accuracy/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Jetcalm">
 <meta property="og:title" content="How accurate is a turbulence forecast? Scored against pilot reports">
-<meta property="og:description" content="Jetcalm's turbulence forecast, checked against 18,141 pilot reports since 2026-11-23: how often it matched, where it misses, and how it is scored. Updated daily.">
+<meta property="og:description" content="Jetcalm's turbulence forecast, checked against 19,721 pilot reports since 2026-11-23: how often it matched, where it misses, and how it is scored. Updated daily.">
 <meta property="og:url" content="https://jetcalm.app/turbulence-forecast-accuracy/">
 <meta property="og:image" content="https://jetcalm.app/icon.png">
 <meta name="twitter:card" content="summary">
@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="../turbulence-forecast/page.css">
 <style>.scroll{overflow-x:auto}.scroll table{min-width:520px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}.big div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.big b{display:block;font-size:30px;line-height:1.1}.big span{color:var(--muted);font-size:15px}</style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How accurate is a turbulence forecast?","acceptedAnswer":{"@type":"Answer","text":"Since 2026-11-23 I have scored this one against 18,141 pilot reports, mostly over the United States. The expected level matched what the pilot reported 51% of the time, and the report fell inside the range the forecast shows (expected to could reach) 69% of the time. Of the reports of moderate or worse turbulence, the forecast showed moderate or more 46% of the time on the expected level and 76% on could reach."}},{"@type":"Question","name":"Why did the forecast show bumps that never came?","acceptedAnswer":{"@type":"Answer","text":"It errs toward warning you. Of 2,962 reports of smooth air, the forecast said calm for only 39% and calm or light for 84%. A forecast describes a patch of sky about 55 km across over a three-hour step, and pilots climb, descend or go around rough air using reports from the aircraft ahead, so your flight is often smoother than the patch it flew through."}},{"@type":"Question","name":"Can it be bumpy where the forecast says calm?","acceptedAnswer":{"@type":"Answer","text":"Yes. Of the 3,927 pilot reports from places where the forecast said calm, 19% were of moderate or worse turbulence. Pilots mostly report when there are bumps, so the real share is lower than that, but it is not zero. The forecast maps also draw nothing below a set strength, so the lightest bumps show as calm. Keep your seatbelt fastened whenever you are seated."}},{"@type":"Question","name":"Where do the pilot reports come from?","acceptedAnswer":{"@type":"Answer","text":"From the NOAA/NWS Aviation Weather Center, which publishes the reports pilots radio in (PIREPs and AIREPs). Most of the ones with a turbulence note are over North America, so these scores say more about flights there than anywhere else."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How accurate is a turbulence forecast?","acceptedAnswer":{"@type":"Answer","text":"Since 2026-11-23 I have scored this one against 19,721 pilot reports, mostly over the United States. The expected level matched what the pilot reported 51% of the time, and the report fell inside the range the forecast shows (expected to could reach) 69% of the time. Of the reports of moderate or worse turbulence, the forecast showed moderate or more 46% of the time on the expected level and 75% on could reach."}},{"@type":"Question","name":"Why did the forecast show bumps that never came?","acceptedAnswer":{"@type":"Answer","text":"It errs toward warning you. Of 3,277 reports of smooth air, the forecast said calm for only 40% and calm or light for 85%. A forecast describes a patch of sky about 55 km across over a three-hour step, and pilots climb, descend or go around rough air using reports from the aircraft ahead, so your flight is often smoother than the patch it flew through."}},{"@type":"Question","name":"Can it be bumpy where the forecast says calm?","acceptedAnswer":{"@type":"Answer","text":"Yes. Of the 4,435 pilot reports from places where the forecast said calm, 19% were of moderate or worse turbulence. Pilots mostly report when there are bumps, so the real share is lower than that, but it is not zero. The forecast maps also draw nothing below a set strength, so the lightest bumps show as calm. Keep your seatbelt fastened whenever you are seated."}},{"@type":"Question","name":"Where do the pilot reports come from?","acceptedAnswer":{"@type":"Answer","text":"From the NOAA/NWS Aviation Weather Center, which publishes the reports pilots radio in (PIREPs and AIREPs). Most of the ones with a turbulence note are over North America, so these scores say more about flights there than anywhere else."}}]}
 </script>
 </head>
 <body>
@@ -30,13 +30,13 @@
 </header>
 
 <h1>How accurate is a turbulence forecast?</h1>
-<p class="lead">I make Jetcalm, a turbulence forecast for passengers. Four times a day a script compares what the forecast showed with what pilots reported from the air, and this page prints the result, the misses included. Numbers as of 2026-12-03, from 18,141 pilot reports since 2026-11-23.</p>
+<p class="lead">I make Jetcalm, a turbulence forecast for passengers. Four times a day a script compares what the forecast showed with what pilots reported from the air, and this page prints the result, the misses included. Numbers as of 2026-12-04, from 19,721 pilot reports since 2026-11-23.</p>
 
 <div class="big">
 <div><b>51%</b><span>of reports matched the expected level</span></div>
 <div><b>69%</b><span>fell inside the range the forecast shows</span></div>
-<div><b>76%</b><span>of moderate-or-worse reports had "could reach" at moderate or more</span></div>
-<div><b>39%</b><span>of smooth reports had a calm forecast</span></div>
+<div><b>75%</b><span>of moderate-or-worse reports had "could reach" at moderate or more</span></div>
+<div><b>40%</b><span>of smooth reports had a calm forecast</span></div>
 </div>
 
 <div class="card">
@@ -45,10 +45,10 @@
 
 <h2 id="short">The short version</h2>
 <ul>
-<li><strong>Rough air is usually inside the range.</strong> Of 6,078 reports of moderate or worse turbulence, the forecast showed moderate or more 46% of the time on the expected level and 76% on could reach. Counting any turbulence at all, the forecast showed light or more for 82% of the reports.</li>
-<li><strong>It warns too often.</strong> Of 2,962 reports of smooth air, the forecast said calm for 39%, and calm or light for 84%. When the forecast showed moderate or more, 8% of the 6,056 reports from those places said the air was smooth.</li>
-<li><strong>Calm is not a promise.</strong> Of the 3,927 reports from places where the forecast said calm, 70% were smooth or light and 19% were moderate or worse. Pilots mostly report when there are bumps, so the real share of rough air under a calm forecast is lower than that.</li>
-<li><strong>Strong and severe are rare, and uncertain.</strong> The forecast showed strong or severe for 691 of the 18,141 reports. In 58% of those the pilot reported moderate or worse.</li>
+<li><strong>Rough air is usually inside the range.</strong> Of 6,510 reports of moderate or worse turbulence, the forecast showed moderate or more 46% of the time on the expected level and 75% on could reach. Counting any turbulence at all, the forecast showed light or more for 81% of the reports.</li>
+<li><strong>It warns too often.</strong> Of 3,277 reports of smooth air, the forecast said calm for 40%, and calm or light for 85%. When the forecast showed moderate or more, 8% of the 6,449 reports from those places said the air was smooth.</li>
+<li><strong>Calm is not a promise.</strong> Of the 4,435 reports from places where the forecast said calm, 70% were smooth or light and 19% were moderate or worse. Pilots mostly report when there are bumps, so the real share of rough air under a calm forecast is lower than that.</li>
+<li><strong>Strong and severe are rare, and uncertain.</strong> The forecast showed strong or severe for 718 of the 19,721 reports. In 59% of those the pilot reported moderate or worse.</li>
 </ul>
 
 <h2 id="flight">What that means for your flight</h2>
@@ -58,11 +58,11 @@
 <p>How often the expected level agreed with the report, for each strength of turbulence the pilot gave.</p>
 <div class="scroll"><table>
 <tr><th>Pilot reported</th><th class="num">Reports</th><th class="num">Forecast agreed</th></tr>
-<tr><td>Smooth</td><td class="num">2,962</td><td class="num">39%</td></tr>
-<tr><td>Light</td><td class="num">6,298</td><td class="num">49%</td></tr>
-<tr><td>Light to moderate</td><td class="num">2,803</td><td class="num">80%</td></tr>
-<tr><td>Moderate</td><td class="num">5,955</td><td class="num">45%</td></tr>
-<tr><td>Severe</td><td class="num">123</td><td class="num">23%</td></tr>
+<tr><td>Smooth</td><td class="num">3,277</td><td class="num">40%</td></tr>
+<tr><td>Light</td><td class="num">6,895</td><td class="num">49%</td></tr>
+<tr><td>Light to moderate</td><td class="num">3,039</td><td class="num">80%</td></tr>
+<tr><td>Moderate</td><td class="num">6,376</td><td class="num">45%</td></tr>
+<tr><td>Severe</td><td class="num">134</td><td class="num">23%</td></tr>
 </table></div>
 <p class="small muted">"Agreed" allows the neighbouring word where two scales overlap: a calm forecast agrees with a smooth report, light with light or light to moderate, moderate with light to moderate or moderate, strong with moderate or severe, severe with severe.</p>
 
@@ -70,18 +70,19 @@
 <p>Each row is what the forecast expected at that place, time and height. Each column is what the pilot said.</p>
 <div class="scroll"><table>
 <tr><th>Forecast</th><th class="num">Smooth</th><th class="num">Light</th><th class="num">Light to moderate</th><th class="num">Moderate</th><th class="num">Severe</th><th class="num">All</th></tr>
-<tr><td><span class="lvl" style="background:#6fbf9b"></span>Calm</td><td class="num">1,164</td><td class="num">1,567</td><td class="num">438</td><td class="num">751</td><td class="num">7</td><td class="num">3,927</td></tr>
-<tr><td><span class="lvl" style="background:#cfe36a"></span>Light</td><td class="num">1,312</td><td class="num">3,083</td><td class="num">1,257</td><td class="num">2,479</td><td class="num">27</td><td class="num">8,158</td></tr>
-<tr><td><span class="lvl" style="background:#f2c14e"></span>Moderate</td><td class="num">437</td><td class="num">1,537</td><td class="num">980</td><td class="num">2,350</td><td class="num">61</td><td class="num">5,365</td></tr>
-<tr><td><span class="lvl" style="background:#ee8a3c"></span>Strong</td><td class="num">47</td><td class="num">105</td><td class="num">121</td><td class="num">351</td><td class="num">26</td><td class="num">650</td></tr>
-<tr><td><span class="lvl" style="background:#c9503c"></span>Severe</td><td class="num">2</td><td class="num">6</td><td class="num">7</td><td class="num">24</td><td class="num">2</td><td class="num">41</td></tr>
+<tr><td><span class="lvl" style="background:#6fbf9b"></span>Calm</td><td class="num">1,320</td><td class="num">1,768</td><td class="num">488</td><td class="num">849</td><td class="num">10</td><td class="num">4,435</td></tr>
+<tr><td><span class="lvl" style="background:#cfe36a"></span>Light</td><td class="num">1,451</td><td class="num">3,355</td><td class="num">1,359</td><td class="num">2,642</td><td class="num">30</td><td class="num">8,837</td></tr>
+<tr><td><span class="lvl" style="background:#f2c14e"></span>Moderate</td><td class="num">457</td><td class="num">1,660</td><td class="num">1,059</td><td class="num">2,492</td><td class="num">63</td><td class="num">5,731</td></tr>
+<tr><td><span class="lvl" style="background:#ee8a3c"></span>Strong</td><td class="num">47</td><td class="num">106</td><td class="num">126</td><td class="num">368</td><td class="num">29</td><td class="num">676</td></tr>
+<tr><td><span class="lvl" style="background:#c9503c"></span>Severe</td><td class="num">2</td><td class="num">6</td><td class="num">7</td><td class="num">25</td><td class="num">2</td><td class="num">42</td></tr>
 </table></div>
 
 <h2 id="days">By day</h2>
-<p>The last 11 days with reports, newest first. Days are UTC.</p>
+<p>The last 12 days with reports, newest first. Days are UTC.</p>
 <div class="scroll"><table>
 <tr><th>Day</th><th class="num">Reports</th><th class="num">Agreed</th><th class="num">In range</th><th class="num">Moderate or worse: expected / could reach</th><th class="num">Smooth: forecast calm</th></tr>
-<tr><td>2026-12-03</td><td class="num">287</td><td class="num">49%</td><td class="num">75%</td><td class="num">36% / 69%</td><td class="num">62%</td></tr>
+<tr><td>2026-12-04</td><td class="num">354</td><td class="num">49%</td><td class="num">68%</td><td class="num">38% / 64%</td><td class="num">39%</td></tr>
+<tr><td>2026-12-03</td><td class="num">1,513</td><td class="num">49%</td><td class="num">68%</td><td class="num">38% / 63%</td><td class="num">53%</td></tr>
 <tr><td>2026-12-02</td><td class="num">1,747</td><td class="num">46%</td><td class="num">68%</td><td class="num">29% / 63%</td><td class="num">45%</td></tr>
 <tr><td>2026-12-01</td><td class="num">1,617</td><td class="num">50%</td><td class="num">73%</td><td class="num">45% / 74%</td><td class="num">58%</td></tr>
 <tr><td>2026-11-30</td><td class="num">1,713</td><td class="num">52%</td><td class="num">69%</td><td class="num">50% / 80%</td><td class="num">46%</td></tr>
@@ -110,17 +111,17 @@
 <li><strong>A report is a point and the forecast is a patch.</strong> The forecast grid is about 55 km across and steps three hours at a time, so an exact match is a strict test.</li>
 <li><strong>The lightest bumps are invisible.</strong> The forecast maps draw nothing below a set strength, so some light turbulence shows as calm.</li>
 <li><strong>Aircraft differ.</strong> The same air is a light report from a large jet and a moderate one from a small turboprop.</li>
-<li><strong>It started on 2026-11-23.</strong> 9 days of reports is a short record, and one season. 71% of the reports are from cruising heights; the rest are from climb and descent.</li>
+<li><strong>It started on 2026-11-23.</strong> 10 days of reports is a short record, and one season. 71% of the reports are from cruising heights; the rest are from climb and descent.</li>
 </ul>
 
 <section id="faq" class="faq">
 <h2>Questions people ask</h2>
 <h3>How accurate is a turbulence forecast?</h3>
-<p>Since 2026-11-23 I have scored this one against 18,141 pilot reports, mostly over the United States. The expected level matched what the pilot reported 51% of the time, and the report fell inside the range the forecast shows (expected to could reach) 69% of the time. Of the reports of moderate or worse turbulence, the forecast showed moderate or more 46% of the time on the expected level and 76% on could reach.</p>
+<p>Since 2026-11-23 I have scored this one against 19,721 pilot reports, mostly over the United States. The expected level matched what the pilot reported 51% of the time, and the report fell inside the range the forecast shows (expected to could reach) 69% of the time. Of the reports of moderate or worse turbulence, the forecast showed moderate or more 46% of the time on the expected level and 75% on could reach.</p>
 <h3>Why did the forecast show bumps that never came?</h3>
-<p>It errs toward warning you. Of 2,962 reports of smooth air, the forecast said calm for only 39% and calm or light for 84%. A forecast describes a patch of sky about 55 km across over a three-hour step, and pilots climb, descend or go around rough air using reports from the aircraft ahead, so your flight is often smoother than the patch it flew through.</p>
+<p>It errs toward warning you. Of 3,277 reports of smooth air, the forecast said calm for only 40% and calm or light for 85%. A forecast describes a patch of sky about 55 km across over a three-hour step, and pilots climb, descend or go around rough air using reports from the aircraft ahead, so your flight is often smoother than the patch it flew through.</p>
 <h3>Can it be bumpy where the forecast says calm?</h3>
-<p>Yes. Of the 3,927 pilot reports from places where the forecast said calm, 19% were of moderate or worse turbulence. Pilots mostly report when there are bumps, so the real share is lower than that, but it is not zero. The forecast maps also draw nothing below a set strength, so the lightest bumps show as calm. Keep your seatbelt fastened whenever you are seated.</p>
+<p>Yes. Of the 4,435 pilot reports from places where the forecast said calm, 19% were of moderate or worse turbulence. Pilots mostly report when there are bumps, so the real share is lower than that, but it is not zero. The forecast maps also draw nothing below a set strength, so the lightest bumps show as calm. Keep your seatbelt fastened whenever you are seated.</p>
 <h3>Where do the pilot reports come from?</h3>
 <p>From the NOAA/NWS Aviation Weather Center, which publishes the reports pilots radio in (PIREPs and AIREPs). Most of the ones with a turbulence note are over North America, so these scores say more about flights there than anywhere else.</p>
 </section>
