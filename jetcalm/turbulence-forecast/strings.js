@@ -15,7 +15,7 @@ export const EN = {
   headlineNoData: 'No forecast data for this flight',
   descriptions: [
     'Nothing to notice, or an occasional gentle wobble.',
-    'Small bumps, like a car on a gravel road. Drinks stay in the cup. Very common.',
+    'Small bumps, like a car on a gravel road. Drinks stay in the cup. Common.',
     'Clear bumps and some jolts. Drinks can spill and walking is awkward. The seatbelt sign is usually on.',
     'Firm jolts that press you against the belt. Loose items move. Service stops. Uncommon.',
     'Abrupt, large movements. Rare, and pilots plan routes to stay away from areas where it is forecast.',

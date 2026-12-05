@@ -51,7 +51,7 @@ test('title fits in 60 characters and leads with the top search; canonical; one 
 test('the level texts are the app\'s, word for word (Jetcalm/CLAUDE.md, tool/en_strings.py desc*)', () => {
   const levels = {
     l0: ['Calm', 'Nothing to notice, or an occasional gentle wobble.'],
-    l1: ['Light', 'Small bumps, like a car on a gravel road. Drinks stay in the cup. Very common.'],
+    l1: ['Light', 'Small bumps, like a car on a gravel road. Drinks stay in the cup. Common.'],
     l2: ['Moderate', 'Clear bumps and some jolts. Drinks can spill and walking is awkward. The seatbelt sign is usually on.'],
     l3: ['Strong', 'Firm jolts that press you against the belt. Loose items move. Service stops. Uncommon.'],
     l4: ['Severe', 'Abrupt, large movements. Rare, and pilots plan routes to stay away from areas where it is forecast.'],
