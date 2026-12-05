@@ -1025,5 +1025,15 @@ await ta('the hourly check: a page switch.mjs cannot change stops it, with nothi
   const before = tree(root), r = await hourly({ root, feed: APP_FEED, fetch: reply(FOUND), ...quiet });
   assert.deepEqual([r.action, r.changed, r.code], ['switch', false, 1]); assert.deepEqual(tree(root), before);
 });
+await ta('the hourly check: a build that breaks halfway for another reason than the feed ends red, with nothing to commit, after the switch or on a rebuild', async () => {
+  const root = hourlyRoot('hourly-crash'), crash = join(scratch, 'crash.mjs'), errs = [];
+  // a build.mjs that has dropped New York's neighborhood pages (as it does before writing them again) and then throws
+  writeFileSync(crash, `import { rmSync } from 'node:fs';\nrmSync(process.argv[process.argv.indexOf('--out') + 1] + '/latecup/nyc/hood-0', { recursive: true });\nthrow new TypeError('boom');\n`);
+  let r = await hourly({ root, feed: APP_FEED, fetch: reply(FOUND), builder: crash, log: () => {}, err: (m) => errs.push(m) });
+  assert.deepEqual([r.action, r.changed, r.code], ['switch', false, 1], 'red, and changed=false: the workflow commits nothing, the switch included');
+  assert.match(errs.join('\n'), /TypeError: boom/); assert.match(errs.join('\n'), /build\.mjs failed \(exit 1\)/);
+  r = await hourly({ root, feed: APP_FEED, fetch: reply(FOUND), builder: crash, ...quiet }); // the landing page is switched on this disk: the rebuild path
+  assert.deepEqual([r.action, r.changed, r.code], ['rebuild', false, 1]);
+});
 rmSync(scratch, { recursive: true });
 console.log(`ok: ${n} tests`);

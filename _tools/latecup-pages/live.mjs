@@ -6,10 +6,11 @@
 //   build.mjs again. A feed it still refuses (exit 3) leaves the pages for the next hour.
 // - No button yet: ask Apple's public lookup (switch.mjs → lookup). Not on sale, or the lookup failed: nothing changes.
 //   On sale: switch.mjs latecup --write (the landing page, the map page, style.css), then build.mjs, which adds the
-//   line to each page (app-line.mjs). If the build can't run now, the switch is kept and a later hour builds.
+//   line to each page (app-line.mjs). If the feed stops the build (exit 3, nothing touched), the switch is kept and a
+//   later hour builds; if the build fails any other way it may have stopped halfway, so nothing is to be committed.
 // It says what it did and, under GitHub Actions, writes action=none|wait|switch|rebuild and changed=true|false to
-// $GITHUB_OUTPUT: the workflow tests and commits only when changed is true. Exit 1 when a person should look
-// (switch.mjs can't change a page, or a rebuild fails for another reason than the feed).
+// $GITHUB_OUTPUT: the workflow tests and commits only when changed is true. Exit 1, with changed=false, when a person
+// should look: switch.mjs can't change a page, or build.mjs fails for another reason than the feed.
 // --out and --feed are build.mjs's: a look or a test on another folder or another copy of the feed.
 import { appendFileSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -33,9 +34,10 @@ export function missingLine(root) {
     .map(([path]) => path);
 }
 
-export async function run({ root = REPO, feed = null, fetch = globalThis.fetch, log = console.log, err = console.error } = {}) {
+// builder: the build script to run (build.mjs; tests give another).
+export async function run({ root = REPO, feed = null, fetch = globalThis.fetch, log = console.log, err = console.error, builder = BUILD } = {}) {
   const build = () => {
-    const r = spawnSync(process.execPath, [BUILD, '--out', root, ...(feed ? ['--feed', feed] : [])], { encoding: 'utf8' });
+    const r = spawnSync(process.execPath, [builder, '--out', root, ...(feed ? ['--feed', feed] : [])], { encoding: 'utf8' });
     if (r.stdout) log(r.stdout.trimEnd());
     if (r.stderr) err(r.stderr.trimEnd());
     return r.status;
@@ -69,7 +71,14 @@ export async function run({ root = REPO, feed = null, fetch = globalThis.fetch, 
     return { action: 'switch', changed: false, code: 1 };
   }
   const code = build();
-  if (code !== 0) err(`build.mjs exit ${code}: the switch is kept, and a later hour adds the line to the pages.`);
+  if (code === 3) { // build.mjs refused the feed before touching a file: commit the switch, a later hour adds the lines
+    err('The feed is not usable right now: the switch is kept, and a later hour adds the line to the pages.');
+    return { action: 'switch', changed: true, code: 0 };
+  }
+  if (code !== 0) { // it may have stopped halfway (New York's neighborhood pages are dropped before they are written again)
+    err(`build.mjs failed (exit ${code}) after the switch: nothing is to be committed, the switch included. A person should look.`);
+    return { action: 'switch', changed: false, code: 1 };
+  }
   return { action: 'switch', changed: true, code: 0 };
 }
 

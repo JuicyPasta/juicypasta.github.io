@@ -5,7 +5,8 @@
 # neighborhood page and the list of cities offers the app in one line. Then the tests, and a commit:
 # Pages publishes main, and latecup.app's mirror (JuicyPasta/latecup-site, hourly at :25) follows.
 # Once switched it asks Apple nothing and changes nothing. If the feed stops the rebuild, the switch is
-# committed anyway and a later hour adds the lines. The twice-daily rebuild (latecup-pages.yml) keeps
+# committed anyway and a later hour adds the lines; if the build fails any other way, the run is red and
+# nothing is committed (live.mjs exits 1 with changed=false). The twice-daily rebuild (latecup-pages.yml) keeps
 # them: the builder reads the landing page's button, not the network.
 name: Latecup on the App Store
 
