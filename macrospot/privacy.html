@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Macrospot privacy policy</title>
-<meta name="description" content="Privacy policy for Macrospot, the macro tracker: no account, no ads, no analytics. Your log stays on your device. A photo you choose to analyze is sent to the analysis service and to Anthropic's Claude.">
+<meta name="description" content="Privacy policy for Macrospot, the macro tracker: no account, no ads, no tracking. Your log stays on your device. A photo you choose to analyze is sent to the analysis service and to Anthropic's Claude.">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -16,7 +16,7 @@
 </header>
 
 <div class="card">
-<strong>In short:</strong> Macrospot has no account, no ads, no analytics and no tracking. Your log, your targets and your photos stay on your iPhone or iPad. One thing leaves it: when you ask the app to analyze a photo or a description of food, that photo or text is sent to my analysis service, which passes it to Anthropic's Claude to work out the numbers. My service keeps no photo and no text. Anthropic deletes what it receives within 30 days. The request arrives from your internet address, which the service's host logs like any web service. The app asks you before the first one is sent.
+<strong>In short:</strong> Macrospot has no account, no ads and no tracking, and no analytics software in the app. Your log, your targets and your photos stay on your iPhone or iPad. One thing leaves it: when you ask the app to analyze a photo or a description of food, that photo or text is sent to my analysis service, which passes it to Anthropic's Claude to work out the numbers. My service keeps no photo and no text. Anthropic deletes what it receives within 30 days. The request arrives from your internet address, which the service's host logs like any web service. The app asks you before the first one is sent.
 </div>
 
 <p>This policy covers the Macrospot app for iPhone and iPad ("Macrospot", "the app"), made by Jackson Darrow ("I").</p>
@@ -48,7 +48,7 @@
 
 <h2>Where it goes and how long it is kept</h2>
 <ul>
-<li><strong>My analysis service.</strong> It receives the request, passes the photo or text to Anthropic's Claude, and sends the answer back to the app. It keeps no photo and no text once it has answered. It does keep two small things, both tied only to the random ID: a count of how many requests that ID made today (to stop abuse), and a log line with the size of the request, how long it took, whether it worked, what kind of picture it was (a meal, a receipt, a label or none) and how many foods were found.</li>
+<li><strong>My analysis service.</strong> It receives the request, passes the photo or text to Anthropic's Claude, and sends the answer back to the app. It keeps no photo and no text once it has answered. It does keep two small things, both tied only to the random ID: a count of how many requests that ID made today and how many of them found food (to stop abuse, and for the day totals below), and a log line with the size of the request, how long it took, whether it worked, what kind of picture it was (a meal, a receipt, a label or none) and how many foods were found. Once a day the service adds the counts up into totals for that day, with no ID in them: how many copies of the app sent a request, how many of those had also sent one in the six days before, how many got three answers that found food, and how many scans of each kind there were. I keep those totals. They are how I find out whether anyone comes back.</li>
 <li><strong>Anthropic.</strong> The photo or text goes to Anthropic's Claude through its API. Anthropic deletes API inputs and outputs within 30 days and does not use them to train its models. If something is flagged as breaking its usage policy, Anthropic may keep that content for up to 2 years. See <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>.</li>
 </ul>
 <p><strong>Your internet address.</strong> The service runs on Supabase. Every request arrives from your IP address, and Supabase's gateway logs it, along with the city that address maps to, the way web hosts do. My own code does not record it and it is not attached to the photo, the text or the random ID in anything I keep. It is the one thing here that says roughly where you are, so I'd rather say it than not. See <a href="https://supabase.com/privacy">Supabase's privacy policy</a>.</p>
@@ -60,12 +60,12 @@
 <h2>Purchases</h2>
 <p>Macrospot Pro is bought through Apple's App Store. Apple processes the payment under its own privacy policy. I never see your name, email address or payment details. The app only learns from the App Store whether Pro is active.</p>
 
-<h2>No ads, no analytics, no tracking</h2>
-<p>The app contains no advertising, analytics, crash-reporting or tracking software. I don't sell or share personal data.</p>
+<h2>No ads, no tracking, no analytics software</h2>
+<p>The app contains no advertising, analytics, crash-reporting or tracking software. The only counting is the service's day totals above, which carry no ID. I don't sell or share personal data.</p>
 
 <h2>Deleting your data</h2>
 <p>Settings, Delete everything removes every entry and photo, your profile and your targets from the device. If Apple Health was on, it also removes the food Macrospot wrote there. Deleting the app erases everything the app stored, the random ID included.</p>
-<p>There is nothing on a server to delete. The service holds no photo, no text, no log and no profile. The request counts and log lines carry only the random ID and I can't tell whose it is. The host's gateway log (IP address and city) is kept by Supabase for a limited time under its own terms. It holds none of your food, and I can't single out your lines in it without knowing your IP address. If you want that looked at, email me. Photos and text that Anthropic received are deleted by Anthropic on the schedule above.</p>
+<p>There is nothing on a server to delete. The service holds no photo, no text, no log and no profile. The request counts and log lines carry only the random ID and I can't tell whose it is. The day totals carry no ID at all. The host's gateway log (IP address and city) is kept by Supabase for a limited time under its own terms. It holds none of your food, and I can't single out your lines in it without knowing your IP address. If you want that looked at, email me. Photos and text that Anthropic received are deleted by Anthropic on the schedule above.</p>
 
 <h2>Children</h2>
 <p>Macrospot is for people 18 and over. It is not directed at children, and the calculator does not accept an age under 18.</p>
