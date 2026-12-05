@@ -46,7 +46,8 @@ export const APPS = {
   },
   latecup: {
     // latecup/index.html is the app landing page; latecup/map/index.html is the interactive web map.
-    // latecup.app mirrors it (repo latecup-site, twice a day), so the switch reaches it on its own.
+    // latecup.app mirrors it (repo latecup-site, hourly), so the switch reaches it on its own. The switch itself runs
+    // by itself too: .github/workflows/latecup-live.yml, hourly (_tools/latecup-pages/live.mjs).
     name: 'Latecup', id: '6839014629', dir: 'latecup', android: 'coming',
     ct: { '': 'home', 'map/': 'map' },
   },

@@ -12,7 +12,9 @@ node _tools/app-live/switch.mjs <solei|rotinia|latecup> --write   # do it
 node --test _tools/app-live/test/ rotinia/glp-1-injection-sites/test/ solei/uv-tanning-calculator/test/ solei/live-uv/test/
 ```
 
-Then commit and push; Pages publishes `main`. latecup.app mirrors `latecup/` twice a day by itself.
+Then commit and push; Pages publishes `main`.
+
+**Latecup needs none of this by hand:** `.github/workflows/latecup-live.yml` runs the switch the first hour the lookup finds it, rebuilds the Latecup pages so each city and neighborhood page offers the app, and commits (`_tools/latecup-pages/README.md`). latecup.app mirrors `latecup/` every hour.
 
 - `--write` refuses (exit 2, nothing written) until `https://itunes.apple.com/lookup?id=<id>` finds the app. Approved isn't enough: the lookup only has it once it's on sale, and that can lag the release by an hour or so. Rerun later.
 - It stops (exit 1, nothing written) if a page would still say "coming soon" afterwards, or a page is in a language it has no words for. Add the words to `WORDS` in `apps.mjs`.
