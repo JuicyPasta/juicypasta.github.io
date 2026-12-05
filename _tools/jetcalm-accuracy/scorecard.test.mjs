@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { figures, render, faq, PAGE, URL_ } from './scorecard.mjs';
+import { block as redirectBlock } from '../jetcalm-pages/redirect.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const row = (none, light, lm, moderate, severe) => ({ none, light, 'light-moderate': lm, moderate, severe });
@@ -118,4 +119,9 @@ test('the press kit: facts page with working local files, in both sitemaps, no c
   assert.ok(read('sitemap.xml').includes('<loc>https://jetcalm.app/press/</loc>'));
   assert.ok(read('sitemap.txt').split('\n').includes('https://jetcalm.app/press/'));
   assert.ok(read('jetcalm/index.html').includes('href="press/"'));
+});
+
+test('at juicypasta.github.io the page it writes sends visitors to its jetcalm.app address (the mirror takes the block out)', () => {
+  assert.ok(render(summary).includes(`<meta charset="utf-8">\n${redirectBlock('turbulence-forecast-accuracy/index.html')}`));
+  assert.ok(redirectBlock('turbulence-forecast-accuracy/index.html').includes(`url=${URL_}`));
 });

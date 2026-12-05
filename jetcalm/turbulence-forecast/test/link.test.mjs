@@ -11,6 +11,8 @@ import { fileURLToPath } from 'node:url';
 import { readLink, writeLink, adStoreHref } from '../link.js';
 import * as Fl from '../flights.js';
 import { ENGLISH, PAGES, address, oldAddress } from '../../../_tools/jetcalm-pages/pages.mjs';
+import { withoutRedirect } from '../../../_tools/jetcalm-pages/redirect.mjs';
+import { runInNewContext } from 'node:vm';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const airports = new Set(JSON.parse(readFileSync(new URL('../airports.json', import.meta.url), 'utf8')).a.map((a) => a[0]));
@@ -129,4 +131,23 @@ test('an ad visit gets its own App Store token; every other visit and link stays
   assert.equal(adStoreHref(store, ''), store);
   assert.equal(adStoreHref(store, '?from=JFK&to=LHR&utm_medium=social'), store);
   assert.equal(adStoreHref('https://jetcalm.app/', ad), 'https://jetcalm.app/');
+});
+
+test('a link an old build shared to juicypasta.github.io opens the same forecast at jetcalm.app', () => {
+  // Builds up to 15 share the old host. There the page sends the visitor on (_tools/jetcalm-pages/redirect.mjs):
+  // its script runs first and keeps the query, so the meta refresh (the bare page, for browsers without
+  // scripts) never fires.
+  const old = linksOn(oldAddress);
+  const now = linksOn(address);
+  for (const [i, [link]] of old.entries()) {
+    const html = readFileSync(fileOf(link), 'utf8');
+    const script = html.match(/<!-- old-host-redirect -->[\s\S]*?<script>([\s\S]*?)<\/script>/)[1];
+    const url = new URL(link);
+    let went = null;
+    runInNewContext(script, { location: { search: url.search, hash: url.hash, replace: (to) => { went = to; } } });
+    assert.equal(went, now[i][0], link);
+    assert.deepEqual(readLink(new URL(went).search), old[i][1], link);
+    // jetcalm.app serves the page without the redirect, so the link stops there.
+    assert.ok(!withoutRedirect(html).includes('location.replace'), link);
+  }
 });

@@ -5,8 +5,9 @@
 // and the tests (jetcalm/turbulence-forecast/test/i18n.test.mjs). Keyword Planner volumes that
 // picked the first four: Jetcalm/marketing/keyword-volumes-2026-11-29-localized.md.
 // Where the pages are read. They are written here, under /jetcalm/, and JuicyPasta/jetcalm-site copies them to the
-// root of jetcalm.app, which is their canonical address (canonical, hreflang, og:url, the sitemaps). The old address
-// keeps working, unchanged: versions of the app in people's hands link to it.
+// root of jetcalm.app, which is their canonical address (canonical, hreflang, og:url, the sitemaps). At the old
+// address the pages send visitors on to jetcalm.app, query and # kept (redirect.mjs): versions of the app in people's
+// hands link there.
 export const SITE = 'https://jetcalm.app';
 export const OLD_SITE = 'https://juicypasta.github.io';
 /** A page's canonical address: '/jetcalm/de/x/' -> 'https://jetcalm.app/de/x/'. */

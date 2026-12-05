@@ -2,6 +2,8 @@
 // scorecard (headline numbers, by reported intensity, forecast level against report, by day), the
 // method and its limits. Every number on the page comes from the summary, so the daily workflow
 // (.github/workflows/jetcalm-accuracy.yml) can rewrite it without anyone typing a number.
+// At juicypasta.github.io the page sends visitors to jetcalm.app (the block from
+// _tools/jetcalm-pages/redirect.mjs, which jetcalm-site's mirror takes out).
 //
 //   node _tools/jetcalm-accuracy/scorecard.mjs                  # fetch latest.json, write the page
 //   node _tools/jetcalm-accuracy/scorecard.mjs --summary f.json # use a local summary (tests)
@@ -12,6 +14,7 @@
 import { readFileSync, writeFileSync, mkdirSync, realpathSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { block } from '../jetcalm-pages/redirect.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
@@ -124,7 +127,7 @@ export function render(summary) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+${block('turbulence-forecast-accuracy/index.html')}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${URL_}">

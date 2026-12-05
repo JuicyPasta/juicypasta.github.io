@@ -8,10 +8,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { faqLd, faqOf } from '../../../_tools/solei-pages/faq.mjs';
 import { BANNED } from '../../../_tools/jetcalm-pages/pages.mjs';
+import { withoutRedirect } from '../../../_tools/jetcalm-pages/redirect.mjs';
 
 const root = new URL('../../../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
-const html = read('jetcalm/turbulence-anxiety/index.html');
+// The page as jetcalm.app serves it: the old host's redirect block is checked by _tools/jetcalm-pages/domain.test.mjs.
+const html = withoutRedirect(read('jetcalm/turbulence-anxiety/index.html'));
 const URL_ = 'https://jetcalm.app/turbulence-anxiety/';
 const visible = (h) => h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
 const ldBlocks = () => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);

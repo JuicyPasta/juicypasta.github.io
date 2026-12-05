@@ -10,10 +10,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { faqLd, faqOf } from '../../../../_tools/solei-pages/faq.mjs';
 import { BANNED } from '../../../../_tools/jetcalm-pages/pages.mjs';
+import { withoutRedirect } from '../../../../_tools/jetcalm-pages/redirect.mjs';
 
 const root = new URL('../../../../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
-const html = read('jetcalm/pt/medo-de-voar/index.html');
+// The page as jetcalm.app serves it: the old host's redirect block is checked by _tools/jetcalm-pages/domain.test.mjs.
+const html = withoutRedirect(read('jetcalm/pt/medo-de-voar/index.html'));
 const URL_ = 'https://jetcalm.app/pt/medo-de-voar/';
 const EN_URL = 'https://jetcalm.app/turbulence-anxiety/';
 // Every language the anxiety page exists in: hreflang code, URL, file. A new language is added here.
