@@ -1,0 +1,61 @@
+# Latecup on the App Store, checked every hour (_tools/latecup-pages/live.mjs).
+# Until Apple's public lookup finds the app this changes nothing; a lookup that fails is "not yet".
+# The first hour it finds it, the check switches the landing page and the map page to the App Store
+# button (_tools/app-live/switch.mjs latecup --write) and rebuilds the Latecup pages, so each city and
+# neighborhood page and the list of cities offers the app in one line. Then the tests, and a commit:
+# Pages publishes main, and latecup.app's mirror (JuicyPasta/latecup-site, hourly at :25) follows.
+# Once switched it asks Apple nothing and changes nothing. If the feed stops the rebuild, the switch is
+# committed anyway and a later hour adds the lines. The twice-daily rebuild (latecup-pages.yml) keeps
+# them: the builder reads the landing page's button, not the network.
+name: Latecup on the App Store
+
+on:
+  schedule:
+    - cron: '15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# The pages rebuild's group, so the two never build or commit at the same time.
+concurrency:
+  group: latecup-pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: On sale, and do the pages say so?
+        id: live
+        run: node _tools/latecup-pages/live.mjs
+      - name: Tests
+        if: steps.live.outputs.changed == 'true'
+        run: |
+          node _tools/latecup-pages/test.mjs
+          node --test _tools/latecup-pages/domain.test.mjs _tools/app-live/test/
+      - name: Commit
+        if: steps.live.outputs.changed == 'true'
+        env:
+          ACTION: ${{ steps.live.outputs.action }}
+        run: |
+          git add -A latecup sitemap.xml sitemap.txt
+          if git diff --cached --quiet; then
+            echo "Nothing changed on disk. No commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$ACTION" = switch ]; then
+            git commit -q -m "Latecup is on the App Store: the App Store button and a line on each Latecup page"
+          else
+            git commit -q -m "Latecup pages: the App Store line on each page (rebuilt from the feed)"
+          fi
+          git pull -q --rebase origin "${GITHUB_REF_NAME}"
+          git push -q origin "HEAD:${GITHUB_REF_NAME}"
+          git show --stat --oneline HEAD | tail -3

@@ -959,5 +959,61 @@ t('once the app is on sale: one line on each built page, with its own token, und
   // the next rebuild keeps the line: the builder reads the landing page, not the network
   assert.equal(build(APP_FEED, out).status, 0); assert.deepEqual(builtFiles(out), files);
 });
+
+// ---------- the hourly check (live.mjs): nothing until Apple's lookup finds the app, then the switch and the line on each page ----------
+import { run as hourly, missingLine } from './live.mjs';
+import { CSS_MARK } from '../app-live/switch.mjs';
+const ta = async (name, fn) => { await fn(); n++; };
+const reply = (...answers) => { // a stand-in for fetch: each call gets the next answer, the last one again after that
+  const f = async () => { const a = answers[Math.min(f.calls++, answers.length - 1)]; if (a instanceof Error) throw a; return { ok: a.status === 200, status: a.status, json: async () => a.body }; };
+  f.calls = 0; return f;
+};
+const ok = (body) => ({ status: 200, body }), FOUND = ok({ resultCount: 1, results: [{ trackId: 6839014629, version: '1.1.0' }] }), NONE = ok({ resultCount: 0, results: [] });
+const quiet = { log: () => {}, err: () => {} };
+const tree = (dir) => Object.fromEntries(ls(dir, { recursive: true }).filter((f) => /\.(html|css|json|xml|txt)$/.test(f)).sort().map((f) => [f, readFileSync(join(dir, f), 'utf8')]));
+const hourlyRoot = (name) => { const root = handWritten(join(scratch, name), LANDING_SOON); assert.equal(build(APP_FEED, root).status, 0); return root; };
+
+await ta('the hourly check: nothing while Apple\'s lookup does not find the app or fails; on sale, the switch and the line on each page; then nothing, and no lookup', async () => {
+  const root = hourlyRoot('hourly'), before = tree(root);
+  for (const notYet of [reply(NONE), reply({ status: 503, body: {} }), reply(new Error('getaddrinfo ENOTFOUND itunes.apple.com')), reply(ok({ resultCount: 1, results: [{ trackId: 1, version: '9.9' }] })),
+    reply(FOUND, NONE)]) { // found once, then not by switch.mjs's own lookup a moment later
+    const r = await hourly({ root, feed: APP_FEED, fetch: notYet, ...quiet });
+    assert.deepEqual([r.action, r.changed, r.code], ['wait', false, 0]); assert.ok(notYet.calls > 0);
+  }
+  assert.deepEqual(tree(root), before, 'nothing written');
+  assert.equal(missingLine(root).length, 15, 'before the switch no page has the line');
+
+  let r = await hourly({ root, feed: APP_FEED, fetch: reply(FOUND), ...quiet });
+  assert.deepEqual([r.action, r.changed, r.code], ['switch', true, 0]);
+  const after = tree(root);
+  assert.ok(onSale(after['latecup/index.html']), 'the landing page has the button'); assert.ok(after['latecup/index.html'].includes('ct=web-home-footer'));
+  assert.doesNotMatch(after['latecup/map/index.html'], /on their way/); assert.match(after['latecup/map/index.html'], /ct=web-map&amp;/); assert.ok(after['latecup/style.css'].includes(CSS_MARK));
+  const pages = builtPages(root); assert.equal(pages.length, 15);
+  for (const [p, html] of pages) assert.ok(html.includes(appLine(p)), p);
+  assert.deepEqual(missingLine(root), []);
+
+  const idle = reply(FOUND);
+  r = await hourly({ root, feed: APP_FEED, fetch: idle, ...quiet });
+  assert.deepEqual([r.action, r.changed, r.code, idle.calls], ['none', false, 0, 0]); assert.deepEqual(tree(root), after, 'once switched it changes nothing');
+});
+await ta('the hourly check: a switch whose rebuild a bad feed stops is kept, and a later hour adds the lines', async () => {
+  const root = hourlyRoot('hourly-bad-feed'), bad = join(scratch, 'feed-bad'), errs = [];
+  mk(bad, { recursive: true }); writeFileSync(join(bad, 'manifest.json'), '<html>503</html>');
+  let r = await hourly({ root, feed: bad, fetch: reply(FOUND), log: () => {}, err: (m) => errs.push(m) });
+  assert.deepEqual([r.action, r.changed, r.code], ['switch', true, 0], 'the landing page and the map page are switched and committed');
+  assert.match(errs.join('\n'), /FEED NOT USABLE/); assert.ok(onSaleAt(root)); assert.equal(missingLine(root).length, 15, 'the pages wait for a build');
+  const held = tree(root);
+  r = await hourly({ root, feed: bad, fetch: reply(FOUND), ...quiet });
+  assert.deepEqual([r.action, r.changed, r.code], ['rebuild', false, 0], 'the feed still bad: nothing to commit, and not an error'); assert.deepEqual(tree(root), held);
+  const idle = reply(FOUND);
+  r = await hourly({ root, feed: APP_FEED, fetch: idle, ...quiet });
+  assert.deepEqual([r.action, r.changed, r.code, idle.calls], ['rebuild', true, 0, 0]); assert.deepEqual(missingLine(root), []);
+});
+await ta('the hourly check: a page switch.mjs cannot change stops it, with nothing written and an exit code a person sees', async () => {
+  const root = hourlyRoot('hourly-stuck');
+  writeFileSync(join(root, 'latecup', 'support.html'), '<!doctype html>\n<html lang="en">\n<body>\n<p>Coming soon to the App Store, really.</p>\n</body>\n</html>\n');
+  const before = tree(root), r = await hourly({ root, feed: APP_FEED, fetch: reply(FOUND), ...quiet });
+  assert.deepEqual([r.action, r.changed, r.code], ['switch', false, 1]); assert.deepEqual(tree(root), before);
+});
 rmSync(scratch, { recursive: true });
 console.log(`ok: ${n} tests`);
