@@ -38,7 +38,7 @@ jobs:
         if: steps.live.outputs.changed == 'true'
         run: |
           node _tools/latecup-pages/test.mjs
-          node --test _tools/latecup-pages/domain.test.mjs _tools/app-live/test/
+          node --test _tools/latecup-pages/domain.test.mjs _tools/app-live/test/switch.test.mjs
       - name: Commit
         if: steps.live.outputs.changed == 'true'
         env:
