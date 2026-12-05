@@ -13,9 +13,9 @@
 // that keeps the query and the # (a forecast shared by an old build of the app carries its route in
 // the query: turbulence-forecast/link.js). The refresh comes first, so the script's navigation is
 // the later one: WebKit's navigation scheduler lets a later navigation of equal or shorter delay
-// replace a pending one (with the script first, the bare refresh would win there; read from its
-// source, not run here), and headless Chromium drops the refresh once the script navigates, the
-// target slow or not (jetcalm-site docs/qa/2026-12-05-eng5/).
+// replace a pending one (with the script first, the bare refresh would win there), and Chromium
+// drops the refresh once the script navigates. Checked 2026-12-05 (jetcalm-site docs/qa/2026-12-05-eng5/):
+// iOS Safari on a simulator and headless Chromium, a slow jetcalm.app included, land on the same forecast.
 //
 // jetcalm-site's mirror.py takes the block out and publishes nothing if a page there would still
 // redirect. The home page, support and privacy answer here as they are (KEEP): the apps and the store
