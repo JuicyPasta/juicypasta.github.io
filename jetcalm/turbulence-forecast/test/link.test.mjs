@@ -135,8 +135,8 @@ test('an ad visit gets its own App Store token; every other visit and link stays
 
 test('a link an old build shared to juicypasta.github.io opens the same forecast at jetcalm.app', () => {
   // Builds up to 15 share the old host. There the page sends the visitor on (_tools/jetcalm-pages/redirect.mjs):
-  // its script runs first and keeps the query, so the meta refresh (the bare page, for browsers without
-  // scripts) never fires.
+  // the meta refresh comes first (the bare page, for browsers without scripts), then the script, whose
+  // navigation keeps the query and replaces the pending refresh (checked in iOS Safari and Chromium).
   const old = linksOn(oldAddress);
   const now = linksOn(address);
   for (const [i, [link]] of old.entries()) {
