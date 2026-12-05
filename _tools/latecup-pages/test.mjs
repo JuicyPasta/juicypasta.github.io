@@ -959,6 +959,16 @@ t('once the app is on sale: one line on each built page, with its own token, und
   // the next rebuild keeps the line: the builder reads the landing page, not the network
   assert.equal(build(APP_FEED, out).status, 0); assert.deepEqual(builtFiles(out), files);
 });
+t('a city page the builder keeps as it was (its file failed a check) still gets the line once the app is on sale, and nothing else of it changes', () => {
+  const out = handWritten(join(scratch, 'kept'), LANDING_SOON);
+  assert.equal(build(APP_FEED, out).status, 0);
+  const was = page(out, 'chicago');
+  writeFileSync(join(out, 'latecup', 'index.html'), LANDING_LIVE);
+  const r = build(fakeFeed(join(scratch, 'feed-app-kept'), { areas: [['chicago', 30], ['la', 25]], breakSha: ['chicago'] }), out);
+  assert.equal(r.status, 0, r.stderr); assert.match(r.stderr, /chicago: chicago\.json does not match the manifest's sha256; its page is left as it is/);
+  const chi = page(out, 'chicago');
+  assert.equal(chi.split(appLine('chicago/')).length - 1, 1, 'the line, once'); assert.equal(chi.replace(`${appLine('chicago/')}\n`, ''), was, 'and the rest as it was');
+});
 
 // ---------- the hourly check (live.mjs): nothing until Apple's lookup finds the app, then the switch and the line on each page ----------
 import { run as hourly, missingLine } from './live.mjs';

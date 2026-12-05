@@ -414,6 +414,10 @@ ${foot('../')}`;
   mkdirSync(join(ROOT, 'latecup', a.id), { recursive: true });
   writeFileSync(join(ROOT, 'latecup', a.id, 'index.html'), html);
 }
+for (const a of kept) { // a page left as it was offers the app all the same: the line does not come from the feed
+  const f = join(ROOT, 'latecup', a.id, 'index.html'), line = app(`${a.id}/`), html = readFileSync(f, 'utf8');
+  if (line && !html.includes(line)) writeFileSync(f, html.replace(/(\n<p><a class="btn" href="[^"]*">[^<]*<\/a><\/p>\n)/, `$1${line}`));
+}
 for (const id of onDisk) if (!cityPages.some((a) => a.id === id)) rmSync(join(ROOT, 'latecup', id), { recursive: true }); // an area the manifest no longer lists
 
 // ---------- the metros the site names: New York, and each one at half confirmed until it falls under 45 % ----------
