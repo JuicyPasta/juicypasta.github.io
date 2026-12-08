@@ -2,10 +2,11 @@
 // the App Store button Jetcalm's pages have (same markup, same ct=web-<page> token, words in the
 // page's language), the support page gets the button under its first paragraph, and the app's
 // style.css gets the button's rules. Usage, from the repo root:
-//   node _tools/app-live/switch.mjs <solei|rotinia|latecup>           dry run: what would change
-//   node _tools/app-live/switch.mjs <solei|rotinia|latecup> --write   change the files
+//   node _tools/app-live/switch.mjs <solei|rotinia|latecup|prefetch>           dry run: what would change
+//   node _tools/app-live/switch.mjs <solei|rotinia|latecup|prefetch> --write   change the files
 // It stops (exit 1) when a page still says "coming soon" in a way it can't change, and --write
-// refuses (exit 2) until the public lookup (itunes.apple.com/lookup?id=…) finds the app on sale.
+// refuses (exit 2) until the public lookup (itunes.apple.com/lookup?id=…) finds the app on sale,
+// and, for an app with a minVersion in apps.mjs (Prefetch: 1.0.1), on sale at that version or later.
 // Running it again after --write changes nothing. Apps, ids and words: apps.mjs.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, relative, dirname, sep } from 'node:path';
@@ -49,7 +50,22 @@ export function storeRow(app, lang, ct, { apos = '’', tail = '' } = {}) {
   return `<p class="store-row"><a class="store-btn" href="${storeUrl(app, ct)}" rel="noopener">${w.button(app.name, apos)}</a> <span class="store-note">${note}</span>${tail}</p>`;
 }
 
-// One page. page: its path inside the app's folder ('' for index.html at the top, the support page).
+// A dotted version as numbers ('1.0.10' → [1, 0, 10]); null for anything else (missing, '', '1.0.1b', 'v1', 101).
+export function versionParts(v) {
+  if (typeof v !== 'string' || !/^\d+(\.\d+)*$/.test(v.trim())) return null;
+  return v.trim().split('.').map(Number);
+}
+
+// v is min or later, part by part as numbers (1.0.10 > 1.0.9, 1.1 > 1.0.1, 1.0 = 1.0.0). False when either one
+// isn't a dotted version: an answer it can't read is "not yet".
+export function atLeast(v, min) {
+  const a = versionParts(v), b = versionParts(min);
+  if (!a || !b) return false;
+  for (let i = 0; i < Math.max(a.length, b.length); i++) if ((a[i] ?? 0) !== (b[i] ?? 0)) return (a[i] ?? 0) > (b[i] ?? 0);
+  return true;
+}
+
+// One page. page: its path inside the app's folder ('' for index.html at the top).
 export function switchPage(html, app, page) {
   const lang = pageLang(html);
   const ct = campaign(app, page, lang);
@@ -74,8 +90,9 @@ export function switchPage(html, app, page) {
     const rowCt = storeRowCount++ === 0 ? ct : `${ct}-footer`;
     return swap(old, () => storeRow(app, lang, rowCt, { apos: /'/.test(strong) && !/’/.test(strong) ? "'" : '’', tail }));
   });
-  // 3. Legacy support page without a store-row gets the button under its first paragraph.
-  if (page === '' && w && !out.includes('class="store-btn"')) {
+  // 3. The support page (app.support, else index.html, the support page before the 2026-12-03 redesign) has no
+  //    coming-soon line: it gets the button under its first paragraph, unless it has one already.
+  if (page === (app.support ?? '') && w && !out.includes('class="store-btn"')) {
     const m = out.match(/<\/header>\s*<p>[\s\S]*?<\/p>/);
     if (m) {
       const row = storeRow(app, lang, ct);
@@ -121,7 +138,10 @@ export function plan(appKey, root = REPO) {
   return { app, changes, problems };
 }
 
-// Is the app on sale? The public lookup returns 0 results until it is.
+// Is the app on sale? The public lookup returns 0 results until it is. The first storefront that has the app
+// answers. With a minVersion (apps.mjs) the app counts only at that version or later: below it, with no version, or
+// with one that isn't dotted numbers, it is { live: false, below: true, version, country, why }, why saying which
+// version is on sale against the minimum.
 export async function lookup(app, fetchImpl = globalThis.fetch) {
   const tried = [];
   for (const country of COUNTRIES) {
@@ -130,6 +150,13 @@ export async function lookup(app, fetchImpl = globalThis.fetch) {
       if (!res.ok) { tried.push(`${country}: HTTP ${res.status}`); continue; }
       const body = await res.json();
       const hit = (body.results || []).find((r) => String(r.trackId) === app.id);
+      if (hit && app.minVersion && !atLeast(hit.version, app.minVersion)) {
+        const v = hit.version;
+        const why = v == null ? `${app.name} is on sale (lookup, ${country}) with no version given, so it counts as below the minimum ${app.minVersion}`
+          : !versionParts(v) ? `${app.name} is on sale (lookup, ${country}) as "${v}", not a dotted version, so it counts as below the minimum ${app.minVersion}`
+          : `${app.name} ${v} is on sale (lookup, ${country}), below the minimum ${app.minVersion}`;
+        return { live: false, below: true, version: v, country, why };
+      }
       if (hit) return { live: true, version: hit.version, country };
       tried.push(`${country}: ${body.resultCount ?? 0} results`);
     } catch (e) {
@@ -162,13 +189,16 @@ export async function main(args, { root = REPO, fetch: fetchImpl = globalThis.fe
     return 1;
   }
   const sale = await lookup(app, fetchImpl);
-  log(sale.live ? `App Store: ${app.name} ${sale.version} is on sale (lookup, ${sale.country}).` : `App Store: ${app.name} is not on sale yet (lookup: ${sale.why}).`);
+  log(sale.live ? `App Store: ${app.name} ${sale.version} is on sale (lookup, ${sale.country}).`
+    : sale.below ? `App Store: ${sale.why} (minVersion in apps.mjs).` : `App Store: ${app.name} is not on sale yet (lookup: ${sale.why}).`);
   if (!write) {
-    log(`Dry run: nothing written.${changes.length ? (sale.live ? ' Run again with --write to switch.' : ' --write refuses until the lookup finds the app.') : ' Already switched.'}`);
+    const refuses = app.minVersion ? `the lookup shows ${app.name} ${app.minVersion} or later` : 'the lookup finds the app';
+    log(`Dry run: nothing written.${changes.length ? (sale.live ? ' Run again with --write to switch.' : ` --write refuses until ${refuses}.`) : ' Already switched.'}`);
     return 0;
   }
   if (!sale.live) {
-    err(`Refusing to write: the App Store lookup can't confirm ${app.name} is on sale. Nothing written.`);
+    err(sale.below ? `Refusing to write: ${sale.why}. Nothing written.`
+      : `Refusing to write: the App Store lookup can't confirm ${app.name} is on sale. Nothing written.`);
     return 2;
   }
   for (const c of changes) writeFileSync(c.file, c.after);

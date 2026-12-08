@@ -8,6 +8,13 @@
 // isn't in production (the note says Android is coming), 'none' for an iOS-only app.
 // ct: campaign token per page (path inside dir, '' for the support page index.html), so App
 // Store Connect can tell the pages apart. A page not listed gets web-[lang-]<folder>.
+// support: the support page, when it isn't index.html (the landing page since the 2026-12-03
+// redesign): it has no coming-soon line, so the button goes under its first paragraph. Without
+// it that rule looks at index.html, as it always has.
+// minVersion: the app counts as on sale only once Apple's lookup shows this version or later
+// (dotted, compared part by part as numbers: 1.0.10 > 1.0.9, 1.1 > 1.0.1). Below it, with no
+// version, or with one that isn't plain dotted numbers, it is "not yet": the dry run says so,
+// --write refuses (exit 2) and the hourly check waits. Without it any version on sale counts.
 export const APPS = {
   solei: {
     // The switch runs by itself: .github/workflows/app-live.yml, hourly (live.mjs). solei.ottoapp.dev mirrors solei/
@@ -54,12 +61,16 @@ export const APPS = {
     ct: { '': 'home', 'map/': 'map' },
   },
   prefetch: {
-    // Held until 1.0.1 is the live iOS version (Projects BACKLOG #104: no store link while 1.0.0 can
-    // lose a saved thread). 1.0.0 is on sale since 2026-12-02, so --write would go through: run it
-    // only on the day apps.Prefetch.ios.live >= 1.0.1, and add it to app-live.yml's matrix only then. iOS only for now
-    // (Android is in Play testing).
-    name: 'Prefetch', id: '6838157855', dir: 'prefetch', android: 'none',
-    ct: { '': 'home' },
+    // 1.0.0 has been on sale since 2026-12-02, unannounced: it can blank a downloaded thread, and the
+    // fix ships in 1.0.1 (item #104). So the pages switch only once the lookup shows 1.0.1 or later
+    // (minVersion): .github/workflows/app-live.yml checks hourly (live.mjs), and prefetch.ottoapp.dev
+    // mirrors prefetch/ (repo prefetch-site, hourly), so it follows. iOS only for now (Android is in
+    // Play testing).
+    name: 'Prefetch', id: '6838157855', dir: 'prefetch', android: 'none', minVersion: '1.0.1',
+    support: 'support.html',
+    // index.html is the landing page (web-home, web-home-footer); support.html gets web-support, as
+    // Rotinia's and Macrospot's support pages have.
+    ct: { '': 'home', 'support.html': 'support' },
   },
 };
 

@@ -5,8 +5,9 @@
 // - A page the switch can't change (a coming-soon wording it doesn't know, a language without words): nothing is
 //   written and it exits 1, so the run is red and a person looks. This shows before the sale day too.
 // - Otherwise ask Apple's public lookup (switch.mjs → lookup). Not on sale, or the lookup failed: nothing changes,
-//   and a later hour asks again. On sale: switch.mjs <app> --write. If its own lookup a moment later misses the app
-//   (exit 2), nothing is written and a later hour tries again.
+//   and a later hour asks again. The same for an app with a minVersion in apps.mjs (Prefetch: 1.0.1) on sale below
+//   it, or with no readable version: it says which version is on sale against the minimum. On sale: switch.mjs <app>
+//   --write. If its own lookup a moment later misses the app (exit 2), nothing is written and a later hour tries again.
 // It says what it did and, under GitHub Actions, writes action=none|wait|switch, changed=true|false, name and dir
 // (the app's name and folder, for the commit) to $GITHUB_OUTPUT: the workflow tests and commits only when changed is
 // true. The app is one of switch.mjs's (apps.mjs), except Latecup, whose own check (_tools/latecup-pages/live.mjs)
@@ -35,7 +36,7 @@ export async function run({ app: key, root = REPO, fetch = globalThis.fetch, log
   }
   const sale = await lookup(app, fetch);
   if (!sale.live) {
-    log(`${app.name} is not on sale yet (lookup: ${sale.why}). Nothing changed.`);
+    log(sale.below ? `${sale.why}. Nothing changed; a later hour asks again.` : `${app.name} is not on sale yet (lookup: ${sale.why}). Nothing changed.`);
     return { action: 'wait', changed: false, code: 0 };
   }
   log(`${app.name} ${sale.version} is on sale (lookup, ${sale.country}): switching ${changes.length} files.`);

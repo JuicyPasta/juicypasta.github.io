@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { plan, main, lookup, REPO, CSS_MARK, withoutOwnStoreLinks } from '../switch.mjs';
+import { plan, main, lookup, atLeast, versionParts, REPO, CSS_MARK, withoutOwnStoreLinks } from '../switch.mjs';
 import { APPS, COMING_SOON } from '../apps.mjs';
 
 const FIX = fileURLToPath(new URL('./fixtures/', import.meta.url));
@@ -195,4 +195,65 @@ test("the apps' own page tests pass after the switch too", () => {
   const out = execFileSync(process.execPath, ['--test', '--test-reporter=tap', ...suites], { cwd: dir, env, encoding: 'utf8' });
   assert.match(out, /# fail 0/);
   assert.ok(Number(out.match(/# pass (\d+)/)[1]) > 50, 'the page tests ran');
+});
+
+// A minimum version (apps.mjs minVersion, Prefetch's since #104): the lookup counts the app as on sale only at or above
+// it. live-fixtures/prefetch/ holds Prefetch's pages before the switch (live.test.mjs).
+const prefetchPages = () => {
+  const dir = mkdtempSync(join(tmpdir(), 'app-live-prefetch-'));
+  cpSync(fileURLToPath(new URL('./live-fixtures/prefetch/', import.meta.url)), join(dir, 'prefetch'), { recursive: true });
+  return dir;
+};
+const prefetchAt = (...version) => reply({ resultCount: 1, results: [{ trackId: Number(APPS.prefetch.id), ...(version.length ? { version: version[0] } : {}) }] });
+
+test('atLeast: a dotted version compared part by part as numbers; anything else is not yet', () => {
+  for (const [v, min] of [['1.0.1', '1.0.1'], ['1.0.2', '1.0.1'], ['1.0.10', '1.0.9'], ['1.1', '1.0.1'], ['1.0', '1.0.0'], ['1.0.0', '1.0'], ['2', '1.9.9'], ['10.0', '9.9'], [' 1.0.1 ', '1.0.1']]) {
+    assert.equal(atLeast(v, min), true, `${v} >= ${min}`);
+  }
+  for (const [v, min] of [['1.0.0', '1.0.1'], ['1.0.9', '1.0.10'], ['1.0.1', '1.1'], ['0.9.9', '1'], [undefined, '1.0.1'], [null, '1.0.1'], ['', '1.0.1'], ['1.0.1b', '1.0.1'], ['v1.0.1', '1.0.1'], ['1..1', '1.0.1'], [101, '1.0.1'], ['1.0.1', 'one']]) {
+    assert.equal(atLeast(v, min), false, `${v} vs ${min}`);
+  }
+});
+
+test('every minVersion in apps.mjs is a plain dotted version (a typo would hold the app forever)', () => {
+  for (const [key, app] of Object.entries(APPS)) if (Object.hasOwn(app, 'minVersion')) assert.ok(versionParts(app.minVersion), `${key}: ${app.minVersion}`);
+  assert.equal(APPS.prefetch.minVersion, '1.0.1');
+  assert.ok(!Object.hasOwn(APPS.solei, 'minVersion'), 'Solei switches the first hour it is on sale, any version');
+});
+
+test('lookup: with a minimum, on sale counts only at or above it, and says which version is on sale against the minimum', async () => {
+  const below = await lookup(APPS.prefetch, prefetchAt('1.0.0'));
+  assert.equal(below.live, false);
+  assert.equal(below.version, '1.0.0');
+  assert.match(below.why, /Prefetch 1\.0\.0 is on sale \(lookup, us\), below the minimum 1\.0\.1/);
+  for (const v of ['1.0.1', '1.0.2', '1.1']) assert.deepEqual(await lookup(APPS.prefetch, prefetchAt(v)), { live: true, version: v, country: 'us' }, v);
+  const none = await lookup(APPS.prefetch, prefetchAt());
+  assert.equal(none.live, false);
+  assert.match(none.why, /no version[^\n]*minimum 1\.0\.1/);
+  const odd = await lookup(APPS.prefetch, prefetchAt('1.0.1b'));
+  assert.equal(odd.live, false);
+  assert.match(odd.why, /"1\.0\.1b"[^\n]*minimum 1\.0\.1/);
+  // Without a minimum, as before: any version, or none, is on sale.
+  for (const v of [['0.1'], []]) {
+    const r = await lookup(APPS.solei, reply({ resultCount: 1, results: [{ trackId: Number(APPS.solei.id), ...(v.length ? { version: v[0] } : {}) }] }));
+    assert.deepEqual(r, { live: true, version: v[0], country: 'us' });
+  }
+});
+
+test('prefetch by hand: below 1.0.1 the dry run says why and --write refuses (exit 2, nothing written); at 1.0.1 --write switches', async () => {
+  const dir = prefetchPages(), before = snapshot(dir);
+  const out = [], errs = [];
+  assert.equal(await main(['prefetch'], { root: dir, fetch: prefetchAt('1.0.0'), log: (m) => out.push(m), err: () => {} }), 0);
+  assert.match(out.join('\n'), /Prefetch 1\.0\.0 is on sale \(lookup, us\), below the minimum 1\.0\.1[\s\S]*--write refuses until the lookup shows Prefetch 1\.0\.1 or later/);
+  for (const v of [['1.0.0'], [], ['1.0.1b']]) {
+    assert.equal(await main(['prefetch', '--write'], { root: dir, fetch: prefetchAt(...v), log: () => {}, err: (m) => errs.push(m) }), 2, JSON.stringify(v));
+  }
+  assert.match(errs.join('\n'), /Refusing to write: Prefetch 1\.0\.0 is on sale \(lookup, us\), below the minimum 1\.0\.1/);
+  assert.deepEqual(snapshot(dir), before);
+  const log = [];
+  assert.equal(await main(['prefetch', '--write'], { root: dir, fetch: prefetchAt('1.0.1'), log: (m) => log.push(m), err: () => {} }), 0);
+  assert.match(log.join('\n'), /Prefetch 1\.0\.1 is on sale/);
+  const after = snapshot(dir);
+  assert.deepEqual(Object.keys(after).filter((f) => after[f] !== before[f]).sort(), ['prefetch/index.html', 'prefetch/style.css', 'prefetch/support.html']);
+  assert.equal(plan('prefetch', dir).changes.length, 0);
 });

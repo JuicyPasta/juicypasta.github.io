@@ -222,3 +222,100 @@ test('the real Solei pages before the sale: not on sale leaves them as they are,
     for (const f of htmlUnder(join(root, 'solei'))) assert.doesNotMatch(readFileSync(join(root, 'solei', f), 'utf8'), /apps\.apple\.com/, `solei/${f}`);
   }
 });
+
+// Prefetch (#104): on sale since 2026-12-02 as 1.0.0, which can blank a downloaded thread, so its pages may link the
+// App Store only once the lookup shows 1.0.1 or later (minVersion in apps.mjs). live-fixtures/prefetch/ holds its
+// pages on 2026-12-08 (commit e9a0c51), before the switch: the landing page (two "Coming soon" rows), the support
+// page (no coming-soon line: the button goes under its first paragraph), the privacy page and style.css.
+const PREFETCH = APPS.prefetch;
+const prefetchOnSale = (...version) => ok({ resultCount: 1, results: [{ trackId: Number(PREFETCH.id), ...(version.length ? { version: version[0] } : {}) }] });
+const PREFETCH_PAGES = [['prefetch/index.html', ['home', 'home-footer']], ['prefetch/support.html', ['support']]]; // [file, [ct, …] in page order]
+const PREFETCH_SWITCHED = ['prefetch/index.html', 'prefetch/style.css', 'prefetch/support.html'];
+const prefetchButton = (ct) => `<a class="store-btn" href="https://apps.apple.com/app/id${PREFETCH.id}?pt=126820905&amp;ct=web-${ct}&amp;mt=8" rel="noopener">Download Prefetch on the App Store</a> <span class="store-note">iPhone and iPad.</span>`;
+const realPrefetch = () => { const dir = scratch(); cpSync(join(REPO, 'prefetch'), join(dir, 'prefetch'), { recursive: true }); return dir; };
+
+// Each Prefetch page with a button offers the app once per ct, with pt=; no other store link; no page under prefetch/
+// says the App Store version is coming.
+function offersPrefetch(root) {
+  for (const [f, cts] of PREFETCH_PAGES) {
+    const html = readFileSync(join(root, f), 'utf8');
+    for (const ct of cts) assert.equal(html.split(prefetchButton(ct)).length - 1, 1, `${f}: once, ${prefetchButton(ct)}`);
+    assert.equal((html.match(/apps\.apple\.com/g) || []).length, cts.length, `${f}: no other App Store link`);
+    assert.doesNotMatch(html, /play\.google\.com/, `${f}: no Play link`);
+  }
+  for (const f of htmlUnder(join(root, 'prefetch'))) {
+    const html = readFileSync(join(root, 'prefetch', f), 'utf8');
+    for (const re of COMING_SOON) assert.doesNotMatch(html, re, `prefetch/${f}`);
+    assert.doesNotMatch(html, /coming soon/i, `prefetch/${f}`);
+  }
+}
+
+test('prefetch on sale as 1.0.0, below its minimum 1.0.1: nothing changes, action wait, and it says the version against the minimum', async () => {
+  const root = fixture(), before = tree(root), out = [];
+  const fetch = reply(prefetchOnSale('1.0.0'));
+  const r = await run({ app: 'prefetch', root, fetch, log: (m) => out.push(m), err: (m) => out.push(m) });
+  assert.deepEqual([r.action, r.changed, r.code], ['wait', false, 0]);
+  assert.ok(fetch.calls > 0, 'Apple was asked');
+  assert.match(out.join('\n'), /Prefetch 1\.0\.0 is on sale[^\n]*below the minimum 1\.0\.1/);
+  assert.deepEqual(tree(root), before, 'nothing written');
+  // the workflow's view: wait, nothing to commit
+  const gh = join(scratch(), 'github-output');
+  writeFileSync(gh, '');
+  assert.equal(await cli(['prefetch'], { root, fetch: reply(prefetchOnSale('1.0.0')), env: { GITHUB_OUTPUT: gh }, ...quiet }), 0);
+  assert.equal(readFileSync(gh, 'utf8'), 'action=wait\nchanged=false\nname=Prefetch\ndir=prefetch\n');
+  assert.deepEqual(tree(root), before);
+});
+
+test('prefetch: a lookup with no version, or one that is not a plain dotted version, waits too', async () => {
+  const root = fixture(), before = tree(root);
+  for (const v of [[], [null], [''], ['1.0.1b'], ['v1.0.1'], ['1..1'], [101], ['1.0.1 beta']]) {
+    const out = [];
+    const r = await run({ app: 'prefetch', root, fetch: reply(prefetchOnSale(...v)), log: (m) => out.push(m), err: (m) => out.push(m) });
+    assert.deepEqual([r.action, r.changed, r.code], ['wait', false, 0], JSON.stringify(v));
+    assert.match(out.join('\n'), /minimum 1\.0\.1/, JSON.stringify(v));
+    assert.deepEqual(tree(root), before, JSON.stringify(v));
+  }
+});
+
+test('prefetch on sale as 1.0.1 or later: index, support and style.css switch, each page links with pt= and its own ct=, nothing says coming', async () => {
+  for (const v of ['1.0.1', '1.0.2', '1.0.10', '1.1', '2.0']) {
+    const root = fixture(), before = tree(root);
+    assert.deepEqual(plan('prefetch', root).changes.map((c) => c.rel).sort(), PREFETCH_SWITCHED, 'the dry run lists these three');
+    const r = await run({ app: 'prefetch', root, fetch: reply(prefetchOnSale(v)), ...quiet });
+    assert.deepEqual([r.action, r.changed, r.code], ['switch', true, 0], v);
+    const after = tree(root);
+    assert.deepEqual(Object.keys(after).filter((f) => after[f] !== before[f]).sort(), PREFETCH_SWITCHED, v);
+    offersPrefetch(root);
+    // the support page: the button right under its first paragraph
+    assert.match(readFileSync(join(root, 'prefetch/support.html'), 'utf8'), new RegExp(`</header>\\n\\n<p>Prefetch is a reader[^\\n]*</p>\\n<p class="store-row">${prefetchButton('support').replace(/[.?*+()[\]$^|\\]/g, '\\$&')}</p>\\n`));
+    assert.match(readFileSync(join(root, 'prefetch/style.css'), 'utf8'), /\.store-btn\{/);
+    // the next hour: Apple not asked, nothing changes
+    const once = tree(root), idle = reply(prefetchOnSale('1.0.0'));
+    const again = await run({ app: 'prefetch', root, fetch: idle, ...quiet });
+    assert.deepEqual([again.action, again.changed, again.code, idle.calls], ['none', false, 0, 0]);
+    assert.deepEqual(tree(root), once);
+  }
+});
+
+// The real pages, as they are in this checkout: switched or not, below 1.0.1 nothing changes, and at 1.0.1 every page
+// offers the app and none says coming.
+test('the real Prefetch pages: below 1.0.1 they stay as they are; at 1.0.1 every page offers the app; then the check does nothing', async () => {
+  const root = realPrefetch(), before = tree(root), was = plan('prefetch', root);
+  assert.deepEqual(was.problems, []);
+  const below = await run({ app: 'prefetch', root, fetch: reply(prefetchOnSale('1.0.0')), ...quiet });
+  assert.equal(below.changed, false);
+  assert.deepEqual(tree(root), before);
+  if (was.changes.length) { // still saying coming soon: none of the pages links the App Store yet
+    assert.equal(below.action, 'wait');
+    for (const f of htmlUnder(join(root, 'prefetch'))) assert.doesNotMatch(readFileSync(join(root, 'prefetch', f), 'utf8'), /apps\.apple\.com/, `prefetch/${f}`);
+  }
+  const fetch = reply(prefetchOnSale('1.0.1'));
+  const r = await run({ app: 'prefetch', root, fetch, ...quiet });
+  if (was.changes.length) assert.deepEqual([r.action, r.changed, r.code], ['switch', true, 0]);
+  else assert.deepEqual([r.action, r.changed, r.code, fetch.calls], ['none', false, 0, 0]);
+  offersPrefetch(root);
+  const once = tree(root), idle = reply(prefetchOnSale('1.0.1'));
+  const again = await run({ app: 'prefetch', root, fetch: idle, ...quiet });
+  assert.deepEqual([again.action, again.changed, again.code, idle.calls], ['none', false, 0, 0]);
+  assert.deepEqual(tree(root), once);
+});
