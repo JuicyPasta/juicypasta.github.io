@@ -43,12 +43,14 @@ jobs:
         env:
           APP: ${{ matrix.app }}
         run: node _tools/app-live/live.mjs "$APP"
-      # Test files named one by one: node 22 and 24 run a folder given to --test as a file and fail.
+      # The switched pages' own tests and the check's, and only these: switch.test.mjs also checks every other
+      # app's real pages, and a break there must not hold this app's switch. Test files named one by one:
+      # node 22 and 24 run a folder given to --test as a file and fail.
       - name: Tests
         if: steps.live.outputs.changed == 'true'
         env:
           DIR: ${{ steps.live.outputs.dir }}
-        run: node --test _tools/app-live/test/*.test.mjs $(find "$DIR" -path '*/test/*.test.mjs' | sort)
+        run: node --test _tools/app-live/test/live.test.mjs $(find "$DIR" -path '*/test/*.test.mjs' | sort)
       - name: Commit
         if: steps.live.outputs.changed == 'true'
         env:
@@ -63,6 +65,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -q -m "$NAME is on the App Store: the App Store button on every $NAME page"
-          git pull -q --rebase origin "${GITHUB_REF_NAME}"
-          git push -q origin "HEAD:${GITHUB_REF_NAME}"
-          git show --stat --oneline HEAD | tail -9
+          # Other bots commit to main too (latecup-*, jetcalm-accuracy): a push that loses the race tries again.
+          for try in 1 2 3; do
+            if git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"; then
+              git show --stat --oneline HEAD | tail -9
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep 15
+          done
+          echo "Could not push after 3 tries. Nothing is on main; the next hour switches again."
+          exit 1
