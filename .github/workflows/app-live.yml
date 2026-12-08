@@ -1,0 +1,78 @@
+# Each app below on the App Store, checked every hour (_tools/app-live/live.mjs): Solei today.
+# Until Apple's public lookup finds the app this changes nothing; a lookup that fails is "not yet".
+# The first hour it finds it, the check turns every "coming soon" line on the app's pages into the
+# App Store button in the page's language (_tools/app-live/switch.mjs <app> --write), then the tests,
+# then a commit: Pages publishes main, and solei.ottoapp.dev's mirror (JuicyPasta/solei-site, hourly
+# at :29) follows. Once switched it asks Apple nothing and changes nothing. A page the switch can't
+# change, or a test that fails, makes the run red with nothing committed; a later hour tries again.
+#
+# Adding an app is one word in the matrix, once its pages may link to the App Store. Not here:
+# Latecup has its own check (latecup-live.yml), which also rebuilds its pages from the feed, and
+# Prefetch is held until 1.0.1 is the live iOS version (the note in _tools/app-live/apps.mjs).
+name: Apps on the App Store
+
+on:
+  schedule:
+    - cron: '20 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Two runs of this never switch or commit at the same time.
+concurrency:
+  group: app-live
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        app: [solei]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: On sale, and do the pages say so?
+        id: live
+        env:
+          APP: ${{ matrix.app }}
+        run: node _tools/app-live/live.mjs "$APP"
+      # The switched pages' own tests and the check's, and only these: switch.test.mjs also checks every other
+      # app's real pages, and a break there must not hold this app's switch. Test files named one by one:
+      # node 22 and 24 run a folder given to --test as a file and fail.
+      - name: Tests
+        if: steps.live.outputs.changed == 'true'
+        env:
+          DIR: ${{ steps.live.outputs.dir }}
+        run: node --test _tools/app-live/test/live.test.mjs $(find "$DIR" -path '*/test/*.test.mjs' | sort)
+      - name: Commit
+        if: steps.live.outputs.changed == 'true'
+        env:
+          DIR: ${{ steps.live.outputs.dir }}
+          NAME: ${{ steps.live.outputs.name }}
+        run: |
+          git add -A "$DIR"
+          if git diff --cached --quiet; then
+            echo "Nothing changed on disk. No commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "$NAME is on the App Store: the App Store button on every $NAME page"
+          # Other bots commit to main too (latecup-*, jetcalm-accuracy): a push that loses the race tries again.
+          for try in 1 2 3; do
+            if git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"; then
+              git show --stat --oneline HEAD | tail -9
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep 15
+          done
+          echo "Could not push after 3 tries. Nothing is on main; the next hour switches again."
+          exit 1

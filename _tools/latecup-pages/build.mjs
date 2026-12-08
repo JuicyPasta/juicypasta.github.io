@@ -10,6 +10,8 @@
 //                                            next run reads back (a small file, rewritten only when it changes)
 // and rewrites the Latecup lines of sitemap.xml, and one sentence of the map page (latecup/index.html,
 // the <span data-built="named"> in its "about" text) that names those metros with a link to each.
+// Once Latecup is on the App Store, which here means its landing page has the button switch.mjs writes, each of these
+// pages also has one line offering the app, with its own campaign token (app-line.mjs); live.mjs makes the switch.
 //
 // Named (SPEC.md → Areas → Announced, decision A): New York, the launch city, always; another metro once
 // at least half of its late independents are confirmed (indie_confirmed × 2 ≥ indie), and from then on
@@ -44,6 +46,7 @@ import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { onSaleAt, appLine } from './app-line.mjs';
 
 const HERE = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const H = createRequire(import.meta.url)(join(HERE, 'latecup', 'hours.js'));
@@ -70,6 +73,9 @@ const get = async (name) => JSON.parse((await raw(name)).toString('utf8'));
 const MIN_PLACES_IN_FEED = 200, MIN_HOODS = 10, MAX_MALFORMED = 0.05;
 const MIN_PLACES_IN_AREA = 20, AREA_MARK = (id, n) => `<!-- area: ${id} · places: ${n} -->`;
 const RESERVED = new Set(['nyc', 'cities', 'lib']); // folders of latecup/ that an area's page may not take
+// Once the landing page has the App Store button (switch.mjs latecup --write), each page built here gets one line that
+// offers the app, under its map button (app-line.mjs). Before that, nothing: the pages are what they always were.
+const ON_SALE = onSaleAt(ROOT), app = (path) => (ON_SALE ? appLine(path) + '\n' : '');
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -257,7 +263,7 @@ for (const h of hoods) {
 <p>Latecup lists ${plural(f.n, 'coffee shop, tea house or dessert café', 'coffee shops, tea houses and dessert cafés')} ${esc(w)} that ${f.n === 1 ? 'closes' : 'close'} at 8 PM or later on at least one night${bits.length ? ': ' + esc(list(bits)) : ''}. ${esc(latestText)}.</p>
 <p>${esc((sent || conf) + visitors)}</p>
 <p><a class="btn" href="../../#hood=${encodeURIComponent(h.name)}">See them on the map, with tonight's closing times</a></p>
-
+${app(path)}
 <h2>Usual closing times ${esc(w)}</h2>
 <table class="places">
 <tr><th>Place</th><th>Closes</th><th>Hours</th></tr>
@@ -299,7 +305,7 @@ ${foot('../../')}`;
 ${A.coverage(city) ? `<div class="card note"><strong>${esc(A.coverage(city).text)}</strong></div>\n` : ''}
 <p>Latecup lists ${moreThan(f.n)} coffee shops, tea houses and dessert cafés across the five boroughs that close at 8 PM or later on at least one night. ${cap(moreThan(f.ten))} of them are open past 10 PM on some night, and ${moreThan(f.midnight)} past midnight. Pick a neighborhood for the usual closing times, or open <a href="../map/">the map</a> to see what is open tonight and until when.</p>
 <p><a class="btn" href="../map/">Open the map</a></p>
-${BOROS.map((b) => {
+${app('nyc/')}${BOROS.map((b) => {
     const hs = hoods.filter((h) => h.boro === b);
     return hs.length ? `
 <h2>${b === 'Bronx' ? 'The Bronx' : b}</h2>
@@ -375,7 +381,7 @@ ${AREA_MARK(a.id, ps.length)}
 
 <p>Latecup lists ${num(ps.length)} coffee shops, tea houses and dessert cafés in ${esc(name)} that close at 8 PM or later on at least one night: ${esc(kinds)}${bits.length ? '. ' + esc(list(bits).replace(/^./, (x) => x.toUpperCase())) : ''}. ${esc(latestText)}.</p>
 <p><a class="btn" href="../#a=${a.id}">See them on the map, with tonight's closing times</a></p>
-${indie.length ? `
+${app(path)}${indie.length ? `
 <h2>Independent shops (${indie.length})</h2>
 <table class="places">
 <tr><th>Place</th><th>Closes</th><th>Hours</th></tr>
@@ -407,6 +413,10 @@ ${elsewhere.map((o) => `<li><a href="../${o.id}/">${esc(o.name)}</a><span class=
 ${foot('../')}`;
   mkdirSync(join(ROOT, 'latecup', a.id), { recursive: true });
   writeFileSync(join(ROOT, 'latecup', a.id, 'index.html'), html);
+}
+for (const a of kept) { // a page left as it was offers the app all the same: the line does not come from the feed
+  const f = join(ROOT, 'latecup', a.id, 'index.html'), line = app(`${a.id}/`), html = readFileSync(f, 'utf8');
+  if (line && !html.includes(line)) writeFileSync(f, html.replace(/(\n<p><a class="btn" href="[^"]*">[^<]*<\/a><\/p>\n)/, `$1${line}`));
 }
 for (const id of onDisk) if (!cityPages.some((a) => a.id === id)) rmSync(join(ROOT, 'latecup', id), { recursive: true }); // an area the manifest no longer lists
 
@@ -467,7 +477,7 @@ let mapChanged = false;
 
 <p>Latecup started in New York City, where we have been confirming hours the longest. The map also lists late coffee shops, tea houses and dessert cafés in the metro areas below. For each one the table says how many independent shops are listed and how many of them have confirmed hours. Where few are confirmed, the hours come from OpenStreetMap: take them as a first guess and check with the shop before a late trip. Chain stores are listed with hours from the chains' own store locators.</p>
 <p><a class="btn" href="../map/">Open the map</a></p>
-
+${app('cities/')}
 <table class="cities">
 <thead><tr><th>City</th><th>Late independents</th><th>Confirmed</th><th>All late places</th></tr></thead>
 ${group('Where Latecup started', [{ id: 'nyc', name: 'New York City' }])}${group('About half or more confirmed', namedOthers)}${group('Under half confirmed so far', cityList.filter((a) => !isNamed.has(a.id)))}</table>

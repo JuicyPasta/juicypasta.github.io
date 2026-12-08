@@ -1,4 +1,4 @@
-// Tests for switch.mjs: node --test _tools/app-live/test/
+// Tests for switch.mjs: node --test _tools/app-live/test/switch.test.mjs (name the file: node 22 and 24 fail on a folder)
 // fixtures/ holds copies of real pages (2026-11-30), one per language per app (Turkish added the same morning), plus the support
 // pages and each app's style.css. The lookup is stubbed; nothing here touches the network.
 import { test } from 'node:test';

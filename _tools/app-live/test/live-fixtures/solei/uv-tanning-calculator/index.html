@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UV Index for Tanning: Calculator and Burn Times | Solei</title>
+<meta name="description" content="Free UV tanning calculator: how long to tan in UV 3 to 11 before you burn, for skin types I to VI, with or without sunscreen, and sunbeds vs the sun.">
+<link rel="canonical" href="https://solei.ottoapp.dev/uv-tanning-calculator/">
+<link rel="alternate" hreflang="en" href="https://solei.ottoapp.dev/uv-tanning-calculator/">
+<link rel="alternate" hreflang="pt-BR" href="https://solei.ottoapp.dev/pt/indice-uv-para-bronzear/">
+<link rel="alternate" hreflang="x-default" href="https://solei.ottoapp.dev/uv-tanning-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Solei">
+<meta property="og:title" content="UV index for tanning: calculator and burn times">
+<meta property="og:description" content="UV index, skin type and sunscreen in; minutes until your safe sun limit and when to reapply out. Tan without burning.">
+<meta property="og:url" content="https://solei.ottoapp.dev/uv-tanning-calculator/">
+<meta property="og:image" content="https://solei.ottoapp.dev/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b5d6e">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="page.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Solei UV tanning calculator","url":"https://solei.ottoapp.dev/uv-tanning-calculator/","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator: estimated minutes in the sun before your safe limit, from the UV index, your skin type and your sunscreen."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What UV index is best for tanning?","acceptedAnswer":{"@type":"Answer","text":"There isn't one. No UV level makes a tan safe: skin tans and burns from the same UV, and a tan is a sign of skin damage. The WHO advises protection from UV 3 up. A higher index only means fewer minutes before you burn; at UV 8, unprotected type II skin reaches its safe limit in about 13 min."}},{"@type":"Question","name":"Can you tan in UV 4?","acceptedAnswer":{"@type":"Answer","text":"Yes. UV 4 is moderate on the WHO scale, and UV 3 to 5 still tans skin, and burns fair skin, given time. Without sunscreen, type I skin reaches its safe limit after about 22 min and type II after about 27 min. It's the same UV as at UV 10, just less of it each minute, so a tan and a burn both take longer to build. The WHO advises sun protection from UV 3 up."}},{"@type":"Question","name":"Is UV 6 good for tanning?","acceptedAnswer":{"@type":"Answer","text":"No UV level is good for tanning: the UV that tans skin is the UV that damages it. UV 6 is high on the WHO scale. Without sunscreen, type II skin reaches its safe limit after about 18 min and type III after about 22 min. Skin does tan at UV 6, and fair skin burns fast. The WHO advises shade around midday, a shirt, a hat and sunscreen."}},{"@type":"Question","name":"Is UV 7 good for tanning?","acceptedAnswer":{"@type":"Answer","text":"A higher index doesn't give a better tan, only fewer minutes before a burn. UV 7 is high on the WHO scale. Without sunscreen, type II skin reaches its safe limit after about 15 min and type IV after about 28 min. If you're out anyway, the morning and late afternoon have a lower index and give you more time, and sunscreen gives you more again."}},{"@type":"Question","name":"Is a tanning bed worse than the sun?","acceptedAnswer":{"@type":"Answer","text":"It isn't safer. The WHO's 2017 report on sunbeds lists \"sunbeds are safer than going out into the sun\" among the claims it rebuts: the idea that their mostly UVA light is safe \"is now known to be untrue\", and many devices give off more UV than safety limits allow. In 2009 the WHO's cancer agency, IARC, classified UV-emitting tanning devices as carcinogenic to humans (Group 1). The report cites a systematic review: people who have ever used a sunbed have a 20% higher risk of melanoma than people who never have, and first use before age 35 raises it by 59%. It adds that sunbeds pose a risk for melanoma of their own, independent of skin type and of time in the sun, and that a sunbed tan protects against sunburn about as much as an SPF 3 sunscreen. The WHO's advice is to avoid sunbeds."}},{"@type":"Question","name":"What UV index is a tanning bed?","acceptedAnswer":{"@type":"Answer","text":"There's no one number: it depends on the lamps. The same WHO report says most tanning beds in Europe give off UV at levels equivalent to the midday tropical sun, and some of the more powerful ones at an intensity equivalent to an \"extreme\" UV index above 11, with UVA \"well above anything experienced in nature\". This calculator is for sunlight only: its minutes don't apply to a sunbed."}}]}
+</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+<header>
+<a href="../"><img src="../icon.png" alt="Solei" width="64" height="64"></a>
+<div><p class="brand"><a href="../">Solei</a></p><p>Free, no ads, no sign-up</p></div>
+</header>
+<p class="langs">Also in: <a href="../pt/indice-uv-para-bronzear/" hreflang="pt-BR" lang="pt-BR">Português</a></p>
+
+<h1>UV tanning calculator: how long in the sun at your UV index</h1>
+<p class="lead">Enter the UV index, your skin type and your sunscreen. You get an estimate of how long your skin can stay in the sun before it reaches its safe limit, when to reapply, and the time at every UV level. For a tan without burning, with the same maths as the Solei app.</p>
+
+<form id="calc" class="card" autocomplete="off" novalidate>
+  <fieldset class="field">
+    <legend><label for="uv">UV index</label> <span id="uv-cat" class="cat-chip" hidden></span></legend>
+    <div class="uv-row">
+      <input id="uv" name="uv" type="number" inputmode="decimal" min="0" max="15" step="0.1" value="7">
+      <input id="uv-range" type="range" min="0" max="15" step="1" value="7" aria-label="UV index slider">
+    </div>
+    <p class="hint">Today's UV index is in your phone's weather app (use the highest value for the hours you'll be outside; it peaks around midday) or in Solei.</p>
+    <p class="hint">Today's UV by the hour for your city: <a href="../uv-index-today/">UV index today</a> (Melbourne, Sydney, Perth, Auckland, Cape Town…), also in Spanish and Portuguese: <a href="../es/indice-uv-hoy/" hreflang="es" lang="es">Índice UV hoy</a> · <a href="../pt/indice-uv-hoje/" hreflang="pt-BR" lang="pt-BR">Índice UV hoje</a>.</p>
+  </fieldset>
+
+  <fieldset class="field">
+    <legend>Skin type</legend>
+    <div class="skins" id="skins">
+      <label class="skin"><input type="radio" name="skin" value="1"><span><b>Type I</b> Very fair. Always burns, never tans.</span></label>
+      <label class="skin"><input type="radio" name="skin" value="2"><span><b>Type II</b> Fair. Burns easily, tans a little.</span></label>
+      <label class="skin"><input type="radio" name="skin" value="3" checked><span><b>Type III</b> Medium. Sometimes burns, tans gradually.</span></label>
+      <label class="skin"><input type="radio" name="skin" value="4"><span><b>Type IV</b> Olive. Rarely burns, tans easily.</span></label>
+      <label class="skin"><input type="radio" name="skin" value="5"><span><b>Type V</b> Brown. Very rarely burns, tans very easily.</span></label>
+      <label class="skin"><input type="radio" name="skin" value="6"><span><b>Type VI</b> Dark brown or black. Almost never burns.</span></label>
+    </div>
+    <details class="quiz" id="quiz">
+      <summary>Not sure? Three quick questions</summary>
+      <p class="hint">Three quick questions to estimate how your skin reacts to the sun.</p>
+      <label for="q1">What is your natural skin colour?</label>
+      <select id="q1"><option value="">Choose…</option><option value="0">Very fair, often with freckles</option><option value="1">Fair</option><option value="2">Light to medium</option><option value="3">Olive or light brown</option><option value="4">Brown</option><option value="5">Dark brown or black</option></select>
+      <label for="q2">What happens after an hour of strong sun without protection?</label>
+      <select id="q2"><option value="">Choose…</option><option value="0">I always burn, and it hurts</option><option value="1">I burn easily</option><option value="2">I sometimes burn</option><option value="3">I rarely burn</option><option value="4">I almost never burn</option><option value="5">I never burn</option></select>
+      <label for="q3">How does your skin tan?</label>
+      <select id="q3"><option value="">Choose…</option><option value="0">It never tans</option><option value="1">It barely tans</option><option value="2">It tans gradually</option><option value="3">It tans easily</option><option value="4">It tans very easily</option><option value="5">It is naturally dark</option></select>
+      <p id="quiz-result" class="quiz-result" role="status" hidden></p>
+    </details>
+  </fieldset>
+
+  <fieldset class="field">
+    <legend>Sunscreen</legend>
+    <div class="segs" id="spfs">
+      <label><input type="radio" name="spf" value="0" checked><span>None</span></label>
+      <label><input type="radio" name="spf" value="15"><span>SPF 15</span></label>
+      <label><input type="radio" name="spf" value="30"><span>SPF 30</span></label>
+      <label><input type="radio" name="spf" value="50"><span>SPF 50</span></label>
+      <label><input type="radio" name="spf" value="60"><span>SPF 50+</span></label>
+    </div>
+  </fieldset>
+
+  <label class="check"><input type="checkbox" id="swim" name="swim"><span><b>Swimming or sweating</b><br><span class="muted small">Reapply every 80 minutes instead of every 2 hours</span></span></label>
+</form>
+<noscript><p class="card note">The calculator works in your browser and needs JavaScript. The burn-time table below works without it.</p></noscript>
+
+<section id="result" aria-live="polite" hidden></section>
+
+<section class="app-cta card">
+<h2>Solei follows the whole day's UV for you</h2>
+<p>This page holds the UV index steady. The Solei app gets the UV forecast where you are, adds up your dose minute by minute along the day's curve (so a session before noon accounts for the sun getting stronger), counts earlier time in the sun the same day, and reminds you when to reapply and, in tan mode, when to turn over. The core app is free, with no ads, no account and no tracking.</p>
+<p><strong>Coming soon to the App Store and Google Play.</strong> <a href="../">About the app</a></p>
+</section>
+
+<h2>What UV index is best for tanning?</h2>
+<p>None. No UV level makes a tan safe. Skin tans and burns from the same UV, and a tan is the skin reacting to damage that's already done. The WHO advises sun protection from UV 3 up: shade around midday, clothes, a hat and sunscreen.</p>
+<p>What the UV index changes is the minutes. Each step adds the same amount of sunburn-causing UV per minute, so UV 8 gets you to your limit in half the time UV 4 does. A higher index doesn't tan you better, it just gives you less time before you burn. Without sunscreen, going from UV 3 to UV 8 cuts the time to the safe limit from about <span data-range="3,8">29 to 11 minutes for type I, 37 to 13 for type II, 44 to 16 for type III, 66 to 25 for type IV, 88 to 33 for type V and 148 to 55 for type VI</span>.</p>
+<p>The calculator above gives the minutes for your skin type and sunscreen. If you're out anyway: lower UV in the morning and late afternoon gives you more time than the midday peak, sunscreen adds more, turning over doesn't add any, and the limit counts for the whole day.</p>
+
+<h2>Minutes to burn by UV index and skin type</h2>
+<div class="table-wrap">
+<table class="burn">
+<caption>Minutes of sun with no sunscreen until the safe limit, at a steady UV index</caption>
+<thead><tr><th scope="col">UV index</th><th scope="col">I</th><th scope="col">II</th><th scope="col">III</th><th scope="col">IV</th><th scope="col">V</th><th scope="col">VI</th></tr></thead>
+<tbody id="burn-body">
+<tr><th scope="row">1 <small>Low</small></th><td>88</td><td>111</td><td>133</td><td>200</td><td>266</td><td>444</td></tr>
+<tr><th scope="row">2 <small>Low</small></th><td>44</td><td>55</td><td>66</td><td>100</td><td>133</td><td>222</td></tr>
+<tr><th scope="row">3 <small>Moderate</small></th><td>29</td><td>37</td><td>44</td><td>66</td><td>88</td><td>148</td></tr>
+<tr><th scope="row">4 <small>Moderate</small></th><td>22</td><td>27</td><td>33</td><td>50</td><td>66</td><td>111</td></tr>
+<tr><th scope="row">5 <small>Moderate</small></th><td>17</td><td>22</td><td>26</td><td>40</td><td>53</td><td>88</td></tr>
+<tr><th scope="row">6 <small>High</small></th><td>14</td><td>18</td><td>22</td><td>33</td><td>44</td><td>74</td></tr>
+<tr><th scope="row">7 <small>High</small></th><td>12</td><td>15</td><td>19</td><td>28</td><td>38</td><td>63</td></tr>
+<tr><th scope="row">8 <small>Very high</small></th><td>11</td><td>13</td><td>16</td><td>25</td><td>33</td><td>55</td></tr>
+<tr><th scope="row">9 <small>Very high</small></th><td>9</td><td>12</td><td>14</td><td>22</td><td>29</td><td>49</td></tr>
+<tr><th scope="row">10 <small>Very high</small></th><td>8</td><td>11</td><td>13</td><td>20</td><td>26</td><td>44</td></tr>
+<tr><th scope="row">11+ <small>Extreme</small></th><td>8</td><td>10</td><td>12</td><td>18</td><td>24</td><td>40</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small muted">Skin types I to VI are the Fitzpatrick types in the calculator above. The safe limit stops at two thirds of the dose that typically causes the first redness, as a margin: skin can start to burn soon after it. The 11+ row is UV 11; above that the times are shorter still. Worked out by the same code as the calculator. Estimates only, not medical advice.</p>
+
+<h2 id="uv-levels">How long to tan at each UV index</h2>
+<p>Each answer below is the time with no sunscreen, at a steady UV index, until skin reaches the calculator's safe limit: two thirds of the dose that typically causes the first redness. That's the time before a burn, not a time that makes a tan safe. No level does that: at every UV index a tan is the skin responding to damage. Sunscreen stretches the time, and the calculator above works it out for yours. The WHO groups the index as low (0 to 2), moderate (3 to 5), high (6 and 7), very high (8 to 10) and extreme (11 and up).</p>
+<p class="small">Jump to UV <a href="#uv-3">3</a> · <a href="#uv-4">4</a> · <a href="#uv-5">5</a> · <a href="#uv-6">6</a> · <a href="#uv-7">7</a> · <a href="#uv-8">8</a> · <a href="#uv-9">9</a> · <a href="#uv-10">10</a> · <a href="#uv-11">11+</a></p>
+<h3 id="uv-3">How long to tan in UV 3</h3>
+<p>UV 3 is <span data-cat="3">moderate</span>, the level where the WHO starts advising sun protection. Without sunscreen, skin reaches its safe limit after about <span data-list="3">29 minutes for type I, 37 for type II, 44 for type III, 66 for type IV, 88 for type V and 148 for type VI</span>. Fair skin still burns here, it just takes longer. What to do: shade around midday, a shirt, a hat and sunscreen.</p>
+<h3 id="uv-4">How long to tan in UV 4</h3>
+<p>UV 4 is <span data-cat="4">moderate</span>. Without sunscreen, skin reaches its safe limit after about <span data-list="4">22 minutes for type I, 27 for type II, 33 for type III, 50 for type IV, 66 for type V and 111 for type VI</span>. That's a quarter less time than at UV 3. What to do: the same as at UV 3. Fair skin can tan and burn at this level.</p>
+<h3 id="uv-5">How long to tan in UV 5</h3>
+<p>UV 5 is <span data-cat="5">moderate</span>, the top of that band. Without sunscreen, skin reaches its safe limit after about <span data-list="5">17 minutes for type I, 22 for type II, 26 for type III, 40 for type IV, 53 for type V and 88 for type VI</span>. What to do: shade around midday, a shirt, a hat and sunscreen, and don't stay out past your time because the number looks low.</p>
+<h3 id="uv-6">How long to tan in UV 6</h3>
+<p>UV 6 is <span data-cat="6">high</span>. Without sunscreen, skin reaches its safe limit after about <span data-list="6">14 minutes for type I, 18 for type II, 22 for type III, 33 for type IV, 44 for type V and 74 for type VI</span>. That's half the time skin has at UV 3. What to do: shade around midday, a shirt, a hat and sunscreen, and keep an eye on the time.</p>
+<h3 id="uv-7">How long to tan in UV 7</h3>
+<p>UV 7 is <span data-cat="7">high</span>, the top of that band. Without sunscreen, skin reaches its safe limit after about <span data-list="7">12 minutes for type I, 15 for type II, 19 for type III, 28 for type IV, 38 for type V and 63 for type VI</span>. What to do: as at UV 6. The morning and late afternoon have a lower index and give you more time than the midday peak.</p>
+<h3 id="uv-8">How long to tan in UV 8</h3>
+<p>UV 8 is <span data-cat="8">very high</span>. Without sunscreen, skin reaches its safe limit after about <span data-list="8">11 minutes for type I, 13 for type II, 16 for type III, 25 for type IV, 33 for type V and 55 for type VI</span>. SPF 30 applied generously gives type III skin about <span data-t="8,3,30">1 h 31 min</span>, inside one 2-hour reapply window. What to do: from UV 8 the WHO advises extra protection: stay out of the midday sun if you can, and shade, a shirt, a hat and sunscreen are a must.</p>
+<h3 id="uv-9">How long to tan in UV 9</h3>
+<p>UV 9 is <span data-cat="9">very high</span>. Without sunscreen, skin reaches its safe limit after about <span data-list="9">9 minutes for type I, 12 for type II, 14 for type III, 22 for type IV, 29 for type V and 49 for type VI</span>. What to do: extra protection, as at UV 8. Put on a shirt and sunscreen before the time runs out, not after it.</p>
+<h3 id="uv-10">How long to tan in UV 10</h3>
+<p>UV 10 is <span data-cat="10">very high</span>, twice the burning UV per minute of UV 5. Without sunscreen, skin reaches its safe limit after about <span data-list="10">8 minutes for type I, 11 for type II, 13 for type III, 20 for type IV, 26 for type V and 44 for type VI</span>. SPF 30 gives type III skin about <span data-t="10,3,30">1 h 13 min</span>. What to do: avoid the midday sun; shade, a shirt, a hat and sunscreen are a must.</p>
+<h3 id="uv-11">How long to tan in UV 11 and above</h3>
+<p>UV 11 and above is <span data-cat="11">extreme</span>, the top of the WHO scale. At UV 11, without sunscreen, skin reaches its safe limit after about <span data-list="11">8 minutes for type I, 10 for type II, 12 for type III, 18 for type IV, 24 for type V and 40 for type VI</span>; at a higher index the times are shorter still. What to do: avoid being out around midday, and cover up with shade, a shirt, a hat and sunscreen for any time outside.</p>
+
+<h2>How sunscreen changes the time</h2>
+<p>Sunscreen counts as the square root of its SPF (SPF 30 counts as about 5.5×), because most people apply far less than the amount used in lab tests. It only counts until it's time to reapply: every 2 hours, or every 80 minutes when you swim or sweat, and right after a swim. SPF 50+ counts as SPF 60.</p>
+<p>So the calculator never shows more than one reapply interval with sunscreen: if your limit lies further out, it says "2 h, then reapply" and how long the limit would take if you reapply on time. Reapplying keeps the protection going; it doesn't reset the limit, which counts for the whole day.</p>
+
+<h2>Questions</h2>
+<section id="faq" class="faq">
+<h3>What UV index is best for tanning?</h3>
+<p>There isn't one. No UV level makes a tan safe: skin tans and burns from the same UV, and a tan is a sign of skin damage. The WHO advises protection from UV 3 up. A higher index only means fewer minutes before you burn; at UV 8, unprotected type II skin reaches its safe limit in about <span data-t="8,2,0">13 min</span>.</p>
+<h3>Can you tan in UV 4?</h3>
+<p>Yes. UV 4 is <span data-cat="4">moderate</span> on the WHO scale, and UV 3 to 5 still tans skin, and burns fair skin, given time. Without sunscreen, type I skin reaches its safe limit after about <span data-t="4,1,0">22 min</span> and type II after about <span data-t="4,2,0">27 min</span>. It's the same UV as at UV 10, just less of it each minute, so a tan and a burn both take longer to build. The WHO advises sun protection from UV 3 up.</p>
+<h3>Is UV 6 good for tanning?</h3>
+<p>No UV level is good for tanning: the UV that tans skin is the UV that damages it. UV 6 is <span data-cat="6">high</span> on the WHO scale. Without sunscreen, type II skin reaches its safe limit after about <span data-t="6,2,0">18 min</span> and type III after about <span data-t="6,3,0">22 min</span>. Skin does tan at UV 6, and fair skin burns fast. The WHO advises shade around midday, a shirt, a hat and sunscreen.</p>
+<h3>Is UV 7 good for tanning?</h3>
+<p>A higher index doesn't give a better tan, only fewer minutes before a burn. UV 7 is <span data-cat="7">high</span> on the WHO scale. Without sunscreen, type II skin reaches its safe limit after about <span data-t="7,2,0">15 min</span> and type IV after about <span data-t="7,4,0">28 min</span>. If you're out anyway, the morning and late afternoon have a lower index and give you more time, and sunscreen gives you more again.</p>
+<h3>Is a tanning bed worse than the sun?</h3>
+<p>It isn't safer. The WHO's <a href="https://www.who.int/publications/i/item/9789241512596">2017 report on sunbeds</a> lists "sunbeds are safer than going out into the sun" among the claims it rebuts: the idea that their mostly UVA light is safe "is now known to be untrue", and many devices give off more UV than safety limits allow. In 2009 the WHO's cancer agency, IARC, classified UV-emitting tanning devices as carcinogenic to humans (Group 1).</p>
+<p>The report cites a systematic review: people who have ever used a sunbed have a 20% higher risk of melanoma than people who never have, and first use before age 35 raises it by 59%. It adds that sunbeds pose a risk for melanoma of their own, independent of skin type and of time in the sun, and that a sunbed tan protects against sunburn about as much as an SPF 3 sunscreen. The WHO's advice is to avoid sunbeds.</p>
+<h3>What UV index is a tanning bed?</h3>
+<p>There's no one number: it depends on the lamps. The same WHO report says most tanning beds in Europe give off UV at levels equivalent to the midday tropical sun, and some of the more powerful ones at an intensity equivalent to an "extreme" UV index above 11, with UVA "well above anything experienced in nature". This calculator is for sunlight only: its minutes don't apply to a sunbed.</p>
+</section>
+<p class="small muted">Sources: <a href="https://www.who.int/news-room/questions-and-answers/item/radiation-the-ultraviolet-(uv)-index">WHO, the UV index</a> and the <a href="https://www.who.int/publications/i/item/9241590076">Global Solar UV Index guide</a>. Sunbeds: WHO, <a href="https://www.who.int/publications/i/item/9789241512596">Artificial tanning devices: public health interventions to manage sunbeds</a> (2017), the WHO <a href="https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation">fact sheet on ultraviolet radiation</a> (2022) and IARC Monographs <a href="https://publications.iarc.who.int/121">Volume 100D, Radiation</a>.</p>
+
+<h2>About the estimates</h2>
+<p>Safe sun time is how long it takes to reach two thirds of the dose that typically causes the first redness for your skin type. Each step of the UV index adds 1.5 J/m² of sunburn-weighted UV per minute, and the doses used for skin types I to VI are 200, 250, 300, 450, 600 and 1,000 J/m², the cautious low ends of the published ranges. This page assumes the UV index stays the same for the whole time; real UV rises toward midday and falls after it, which the Solei app follows along the forecast.</p>
+<p>These are estimates for healthy skin. Altitude, snow, water and sand add extra UV. Some medicines and skin conditions make skin far more sensitive. Keep babies out of direct sun.</p>
+<p>Solei is not medical advice. If you're unsure, ask a doctor or pharmacist.</p>
+
+<footer>
+<p>No ads, no cookies, no tracking: everything is worked out in your browser, and nothing you enter is sent anywhere. <a href="../">Solei</a> · <a href="../privacy.html">Privacy</a></p>
+<p>Solei is made by Jackson Darrow in New York City.</p>
+</footer>
+</main>
+</body>
+</html>

@@ -10,6 +10,8 @@
 // Store Connect can tell the pages apart. A page not listed gets web-[lang-]<folder>.
 export const APPS = {
   solei: {
+    // The switch runs by itself: .github/workflows/app-live.yml, hourly (live.mjs). solei.ottoapp.dev mirrors solei/
+    // (repo solei-site, hourly), so it follows.
     name: 'Solei', id: '6838112156', dir: 'solei', android: 'coming',
     ct: {
       // index.html is the app's landing page since the 2026-12-03 redesign (web-home, web-home-footer).
@@ -46,14 +48,16 @@ export const APPS = {
   },
   latecup: {
     // latecup/index.html is the app landing page; latecup/map/index.html is the interactive web map.
-    // latecup.app mirrors it (repo latecup-site, twice a day), so the switch reaches it on its own.
+    // latecup.app mirrors it (repo latecup-site, hourly), so the switch reaches it on its own. The switch itself runs
+    // by itself too: .github/workflows/latecup-live.yml, hourly (_tools/latecup-pages/live.mjs).
     name: 'Latecup', id: '6839014629', dir: 'latecup', android: 'coming',
     ct: { '': 'home', 'map/': 'map' },
   },
   prefetch: {
     // Held until 1.0.1 is the live iOS version (Projects BACKLOG #104: no store link while 1.0.0 can
     // lose a saved thread). 1.0.0 is on sale since 2026-12-02, so --write would go through: run it
-    // only on the day apps.Prefetch.ios.live >= 1.0.1. iOS only for now (Android is in Play testing).
+    // only on the day apps.Prefetch.ios.live >= 1.0.1, and add it to app-live.yml's matrix only then. iOS only for now
+    // (Android is in Play testing).
     name: 'Prefetch', id: '6838157855', dir: 'prefetch', android: 'none',
     ct: { '': 'home' },
   },
