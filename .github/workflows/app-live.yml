@@ -1,14 +1,19 @@
-# Each app below on the App Store, checked every hour (_tools/app-live/live.mjs): Solei today.
+# Each app below on the App Store, checked every hour (_tools/app-live/live.mjs): Solei and Prefetch.
 # Until Apple's public lookup finds the app this changes nothing; a lookup that fails is "not yet".
-# The first hour it finds it, the check turns every "coming soon" line on the app's pages into the
-# App Store button in the page's language (_tools/app-live/switch.mjs <app> --write), then the tests,
-# then a commit: Pages publishes main, and solei.ottoapp.dev's mirror (JuicyPasta/solei-site, hourly
-# at :29) follows. Once switched it asks Apple nothing and changes nothing. A page the switch can't
-# change, or a test that fails, makes the run red with nothing committed; a later hour tries again.
+# An app with a minVersion in _tools/app-live/apps.mjs counts only at that version or later:
+# Prefetch (item #104) has been on sale as 1.0.0 since 2026-12-02, and its pages wait for 1.0.1,
+# which fixes a downloaded thread going blank. Below it the run says which version is on sale
+# against the minimum and changes nothing.
+# The first hour the app counts as on sale, the check turns every "coming soon" line on its pages
+# into the App Store button in the page's language (_tools/app-live/switch.mjs <app> --write; a
+# support page named in apps.mjs gets one under its first paragraph), then the tests, then a
+# commit: Pages publishes main, and the app's ottoapp.dev mirror follows within the hour
+# (JuicyPasta/solei-site at :29, JuicyPasta/prefetch-site at :47). Once switched it asks Apple
+# nothing and changes nothing. A page the switch can't change, or a test that fails, makes the run
+# red with nothing committed; a later hour tries again.
 #
 # Adding an app is one word in the matrix, once its pages may link to the App Store. Not here:
-# Latecup has its own check (latecup-live.yml), which also rebuilds its pages from the feed, and
-# Prefetch is held until 1.0.1 is the live iOS version (the note in _tools/app-live/apps.mjs).
+# Latecup has its own check (latecup-live.yml), which also rebuilds its pages from the feed.
 name: Apps on the App Store
 
 on:
@@ -32,7 +37,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        app: [solei]
+        app: [solei, prefetch]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

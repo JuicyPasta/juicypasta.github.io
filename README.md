@@ -34,4 +34,4 @@ Jetcalm's pages are written here, under `jetcalm/`, and [jetcalm.app](https://je
 
 ## Tools (not published)
 
-- [App live switch](_tools/app-live/): on the day Solei, Rotinia or Latecup goes on sale, `node _tools/app-live/switch.mjs <app> --write` turns every "coming soon" line on its pages into the App Store button. Solei's runs by itself: `.github/workflows/app-live.yml` checks Apple's lookup every hour and switches and commits the first hour it finds the app (Latecup's has its own, `latecup-live.yml`).
+- [App live switch](_tools/app-live/): on the day Solei, Rotinia, Latecup or Prefetch goes on sale, `node _tools/app-live/switch.mjs <app> --write` turns every "coming soon" line on its pages into the App Store button. Solei's and Prefetch's run by themselves: `.github/workflows/app-live.yml` checks Apple's lookup every hour and switches and commits the first hour it finds the app; Prefetch's waits for version 1.0.1 or later (`minVersion` in `apps.mjs`), since 1.0.0 can blank a downloaded thread (Latecup's has its own, `latecup-live.yml`).
