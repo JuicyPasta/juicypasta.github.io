@@ -51,6 +51,8 @@ https://lapsebook.ottoapp.dev/
 https://lapsebook.ottoapp.dev/support.html
 https://kickwerk.ottoapp.dev/
 https://kickwerk.ottoapp.dev/support.html
+https://juicypasta.github.io/wordspar/
+https://juicypasta.github.io/wordspar/support.html
 https://solei.ottoapp.dev/support.html
 https://rotinia.ottoapp.dev/support.html
 https://prefetch.ottoapp.dev/support.html

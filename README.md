@@ -29,6 +29,7 @@ Jetcalm's pages are written here, under `jetcalm/`, and [jetcalm.app](https://je
 - [Solei](https://juicypasta.github.io/solei/): UV index and sun-safe tan timer
 - [Rotinia](https://juicypasta.github.io/rotinia/): GLP-1 shot tracker
 - [Prefetch](https://juicypasta.github.io/prefetch/): offline reader for Hacker News
+- [Wordspar](https://juicypasta.github.io/wordspar/): a trainer for word hunt games
 - [Shortlinks](https://juicypasta.github.io/shortlinks/): go/ links for Chrome
 - [DangoChains](https://dangochains.com/): Japanese word puzzle
 
