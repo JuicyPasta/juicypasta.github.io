@@ -30,6 +30,7 @@ Jetcalm's pages are written here, under `jetcalm/`, and [jetcalm.app](https://je
 - [Rotinia](https://juicypasta.github.io/rotinia/): GLP-1 shot tracker
 - [Prefetch](https://juicypasta.github.io/prefetch/): offline reader for Hacker News
 - [Wordspar](https://juicypasta.github.io/wordspar/): a trainer for word hunt games
+- [Both Halves](https://juicypasta.github.io/bothhalves/): cut a flatworm, grow two (coming soon; the App Store button goes in by hand on sale day, as Wordspar's did)
 - [Shortlinks](https://juicypasta.github.io/shortlinks/): go/ links for Chrome
 - [DangoChains](https://dangochains.com/): Japanese word puzzle
 

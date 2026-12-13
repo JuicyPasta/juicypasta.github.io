@@ -1,0 +1,20 @@
+/* Both Halves support and privacy pages. The colours are the app's own (BothHalves/lib/ui/dish_screen.dart):
+   pale sand, dark brown ink, the teal of a button and the gold of a new morph. */
+:root{--bg:#ede2ce;--card:#fffdf8;--ink:#3a2b20;--muted:#6f5f50;--line:#dccdb4;--accent:#1f6b64;--mark:#c98a12}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1712;--card:#2a221b;--ink:#f3ebdf;--muted:#c3b4a2;--line:#43372c;--accent:#7cc7bd;--mark:#e8b04a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:32px 16px 56px}
+header{margin-bottom:24px}
+h1{font-size:28px;line-height:1.2;margin:0}
+header p{margin:2px 0 0;color:var(--muted)}
+h2{font-size:20px;margin:32px 0 8px}
+h3{font-size:17px;margin:20px 0 4px}
+p,ul,ol{margin:0 0 12px}
+ul,ol{padding-left:22px}
+a{color:var(--accent)}
+code{font:15px/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0}
+.note{border-left:4px solid var(--mark)}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
