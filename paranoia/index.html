@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paranoia: practice for League junglers</title>
+<meta name="description" content="Practice for League of Legends junglers. After each game it asks where their jungler was, then it shows you.">
+<link rel="canonical" href="https://paranoia.ottoapp.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paranoia">
+<meta property="og:title" content="Paranoia: practice for League junglers">
+<meta property="og:description" content="Practice for League of Legends junglers. After each game it asks where their jungler was, then it shows you.">
+<meta property="og:url" content="https://paranoia.ottoapp.dev/">
+<meta property="og:image" content="https://paranoia.ottoapp.dev/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070914">
+<!-- Not in search engines yet. When it should be, delete this on all three pages. -->
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="fonts/archivo-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+<div class="wrap">
+<a class="home" href="./"><!--drawn:logo--><svg class="logo" viewBox="0 4 263 56" role="img" aria-label="Paranoia"><g transform="translate(1 5) scale(.86)"><path class="joins" d="M10.7 50.9L14.04 39.22M16.33 30.32L19.38 16.99M27.05 9.71L36.27 8.09M42.63 11.52L45.59 18.37M40.98 27.9L19.74 33.61"/><path class="on" d="M9.3 48.8Q10.84 54.26 16.3 55.8Q10.84 57.34 9.3 62.8Q7.76 57.34 2.3 55.8Q7.76 54.26 9.3 48.8Z"/><path class="on" d="M15.3 28.8Q16.62 33.48 21.3 34.8Q16.62 36.12 15.3 40.8Q13.98 36.12 9.3 34.8Q13.98 33.48 15.3 28.8Z"/><path class="on" d="M20.8 1.3Q22.7 8.9 30.3 10.8Q22.7 12.7 20.8 20.3Q18.9 12.7 11.3 10.8Q18.9 8.9 20.8 1.3Z"/><path class="on" d="M40.8 1.3Q42.12 5.98 46.8 7.3Q42.12 8.62 40.8 13.3Q39.48 8.62 34.8 7.3Q39.48 5.98 40.8 1.3Z"/><path class="on" d="M48.8 12.8Q51.14 23.46 61.8 25.8Q51.14 28.14 48.8 38.8Q46.46 28.14 35.8 25.8Q46.46 23.46 48.8 12.8Z"/></g><path fill="currentColor" transform="translate(61 43.6) scale(.044)" d="M64.6 186.2V-527.1H196.4L210 -450.8H217.5Q249.1 -497.8 295.4 -518.4Q341.7 -539.1 396.9 -539.1Q469.5 -539.1 523 -509.4Q576.6 -479.7 606.3 -418.6Q635.9 -357.4 635.9 -263Q635.9 -169.6 606.2 -108.5Q576.4 -47.4 523.7 -17.7Q471 12 401.5 12Q367.4 12 335.7 4.5Q304.1 -3 277.9 -18.8Q251.8 -34.6 233.3 -58.7H226.3V186.2ZM349 -114.4Q391.8 -114.4 418.8 -130.6Q445.9 -146.8 458.8 -177.3Q471.7 -207.9 471.7 -251V-275.6Q471.7 -319.4 458.8 -350.2Q445.9 -380.9 418.6 -396.8Q391.3 -412.6 348.6 -412.6Q307.2 -412.6 279.7 -395.4Q252.2 -378.1 238.8 -346.4Q225.4 -314.8 225.4 -271.4V-256.1Q225.4 -224 232.9 -197.8Q240.5 -171.6 255.9 -153.2Q271.2 -134.7 294.5 -124.6Q317.8 -114.4 349 -114.4ZM883 12Q845.6 12 810.4 5.3Q775.1 -1.4 747.1 -18Q719 -34.7 702.7 -64.2Q686.4 -93.7 686.4 -139.3Q686.4 -198.4 714.7 -234.5Q743 -270.7 795.2 -289.5Q847.4 -308.3 919.7 -314.9Q991.9 -321.6 1079.6 -321.6V-350.1Q1079.6 -376.1 1068.4 -393.2Q1057.1 -410.3 1034.1 -419Q1011 -427.7 973.6 -427.7Q942.4 -427.7 918.2 -421.5Q894.1 -415.4 880.8 -403.9Q867.6 -392.5 867.6 -375.7V-366.3H707.4Q706.4 -370.7 706.2 -374.5Q706.1 -378.4 706.1 -383.7Q706.1 -430.5 737.9 -465.5Q769.8 -500.5 830.5 -519.8Q891.3 -539.1 978.1 -539.1Q1060.7 -539.1 1119.5 -521.2Q1178.3 -503.3 1209.8 -465.5Q1241.3 -427.8 1241.3 -366.9V-142.7Q1241.3 -124.9 1250.3 -115Q1259.2 -105.1 1274.9 -105.1H1316.1V-5.9Q1304.3 -0.6 1278.9 5.5Q1253.4 11.6 1220.6 11.6Q1182.3 11.6 1156.3 2.5Q1130.2 -6.6 1115.3 -23.1Q1100.3 -39.5 1094.2 -60.8H1087.2Q1064.6 -39.1 1034.5 -22.5Q1004.4 -5.8 966.7 3.1Q929.1 12 883 12ZM935.1 -99.9Q960.4 -99.9 985.9 -106.6Q1011.3 -113.4 1032.6 -126Q1053.8 -138.7 1066.7 -157.4Q1079.6 -176.2 1079.6 -199.9V-231.3Q1005 -231.3 953.3 -223.5Q901.6 -215.6 875.1 -198.5Q848.7 -181.4 848.7 -152.9Q848.7 -133.3 860.3 -121.7Q871.9 -110 891.7 -105Q911.5 -99.9 935.1 -99.9ZM1358.3 0V-527.1H1490.8L1502.4 -442H1509.9Q1522.4 -470.6 1542 -492.6Q1561.5 -514.6 1588.9 -527.1Q1616.2 -539.5 1649.7 -539.5Q1668.2 -539.5 1684.1 -536.3Q1700 -533.2 1710.4 -528.8V-391.1H1648.3Q1614.9 -391.1 1590.7 -381.3Q1566.4 -371.4 1550.8 -352.9Q1535.1 -334.3 1527.6 -308.8Q1520 -283.3 1520 -251.9V0ZM1926 12Q1888.6 12 1853.4 5.3Q1818.1 -1.4 1790.1 -18Q1762 -34.7 1745.7 -64.2Q1729.4 -93.7 1729.4 -139.3Q1729.4 -198.4 1757.7 -234.5Q1786 -270.7 1838.2 -289.5Q1890.4 -308.3 1962.7 -314.9Q2034.9 -321.6 2122.6 -321.6V-350.1Q2122.6 -376.1 2111.4 -393.2Q2100.1 -410.3 2077.1 -419Q2054 -427.7 2016.6 -427.7Q1985.4 -427.7 1961.2 -421.5Q1937.1 -415.4 1923.8 -403.9Q1910.6 -392.5 1910.6 -375.7V-366.3H1750.4Q1749.4 -370.7 1749.2 -374.5Q1749.1 -378.4 1749.1 -383.7Q1749.1 -430.5 1780.9 -465.5Q1812.8 -500.5 1873.5 -519.8Q1934.3 -539.1 2021.1 -539.1Q2103.7 -539.1 2162.5 -521.2Q2221.3 -503.3 2252.8 -465.5Q2284.3 -427.8 2284.3 -366.9V-142.7Q2284.3 -124.9 2293.3 -115Q2302.2 -105.1 2317.9 -105.1H2359.1V-5.9Q2347.3 -0.6 2321.9 5.5Q2296.4 11.6 2263.6 11.6Q2225.3 11.6 2199.3 2.5Q2173.2 -6.6 2158.3 -23.1Q2143.3 -39.5 2137.2 -60.8H2130.2Q2107.6 -39.1 2077.5 -22.5Q2047.4 -5.8 2009.7 3.1Q1972.1 12 1926 12ZM1978.1 -99.9Q2003.4 -99.9 2028.9 -106.6Q2054.3 -113.4 2075.6 -126Q2096.8 -138.7 2109.7 -157.4Q2122.6 -176.2 2122.6 -199.9V-231.3Q2048 -231.3 1996.3 -223.5Q1944.6 -215.6 1918.1 -198.5Q1891.7 -181.4 1891.7 -152.9Q1891.7 -133.3 1903.3 -121.7Q1914.9 -110 1934.7 -105Q1954.5 -99.9 1978.1 -99.9ZM2401.3 0V-527.1H2533.8L2545.4 -447.2H2553.2Q2576 -478.3 2606.3 -498.6Q2636.5 -518.9 2672.7 -529Q2708.8 -539.1 2747.3 -539.1Q2811 -539.1 2854.9 -517.3Q2898.8 -495.5 2921.7 -451.1Q2944.7 -406.6 2944.7 -337.9V0H2782.6V-314.1Q2782.6 -339.6 2776 -358Q2769.4 -376.5 2756.9 -388.4Q2744.4 -400.4 2726.2 -406.2Q2707.9 -411.9 2684.6 -411.9Q2650.5 -411.9 2623 -396.8Q2595.5 -381.7 2579.3 -355.6Q2563 -329.4 2563 -295.1V0ZM3323.3 12Q3229 12 3161.4 -18.3Q3093.7 -48.5 3057.5 -109.8Q3021.3 -171 3021.3 -263.6Q3021.3 -357.1 3057.5 -418Q3093.7 -478.9 3161.4 -509Q3229 -539.1 3323.3 -539.1Q3418 -539.1 3485.6 -509Q3553.2 -478.9 3589.3 -418Q3625.5 -357.1 3625.5 -263.6Q3625.5 -171 3589.3 -109.8Q3553.2 -48.5 3485.6 -18.3Q3418 12 3323.3 12ZM3323.3 -105.1Q3370.1 -105.1 3400.5 -122.1Q3430.9 -139.1 3445.5 -171.6Q3460.1 -204 3460.1 -250V-277.1Q3460.1 -323.3 3445.5 -355.7Q3430.9 -388.2 3400.5 -405.1Q3370.1 -422 3323.3 -422Q3276.5 -422 3246.2 -405.1Q3216 -388.2 3201.4 -355.7Q3186.8 -323.3 3186.8 -277.1V-250Q3186.8 -204 3201.4 -171.6Q3216 -139.1 3246.2 -122.1Q3276.5 -105.1 3323.3 -105.1ZM3705.3 -601.4V-724.1H3867V-601.4ZM3705.3 0V-527.1H3867V0ZM4138 12Q4100.6 12 4065.4 5.3Q4030.1 -1.4 4002.1 -18Q3974 -34.7 3957.7 -64.2Q3941.4 -93.7 3941.4 -139.3Q3941.4 -198.4 3969.7 -234.5Q3998 -270.7 4050.2 -289.5Q4102.4 -308.3 4174.7 -314.9Q4246.9 -321.6 4334.6 -321.6V-350.1Q4334.6 -376.1 4323.4 -393.2Q4312.1 -410.3 4289.1 -419Q4266 -427.7 4228.6 -427.7Q4197.4 -427.7 4173.2 -421.5Q4149.1 -415.4 4135.8 -403.9Q4122.6 -392.5 4122.6 -375.7V-366.3H3962.4Q3961.4 -370.7 3961.2 -374.5Q3961.1 -378.4 3961.1 -383.7Q3961.1 -430.5 3992.9 -465.5Q4024.8 -500.5 4085.5 -519.8Q4146.3 -539.1 4233.1 -539.1Q4315.7 -539.1 4374.5 -521.2Q4433.3 -503.3 4464.8 -465.5Q4496.3 -427.8 4496.3 -366.9V-142.7Q4496.3 -124.9 4505.3 -115Q4514.2 -105.1 4529.9 -105.1H4571.1V-5.9Q4559.3 -0.6 4533.9 5.5Q4508.4 11.6 4475.6 11.6Q4437.3 11.6 4411.3 2.5Q4385.2 -6.6 4370.3 -23.1Q4355.3 -39.5 4349.2 -60.8H4342.2Q4319.6 -39.1 4289.5 -22.5Q4259.4 -5.8 4221.7 3.1Q4184.1 12 4138 12ZM4190.1 -99.9Q4215.4 -99.9 4240.9 -106.6Q4266.3 -113.4 4287.6 -126Q4308.8 -138.7 4321.7 -157.4Q4334.6 -176.2 4334.6 -199.9V-231.3Q4260 -231.3 4208.3 -223.5Q4156.6 -215.6 4130.1 -198.5Q4103.7 -181.4 4103.7 -152.9Q4103.7 -133.3 4115.3 -121.7Q4126.9 -110 4146.7 -105Q4166.5 -99.9 4190.1 -99.9Z"/></svg><!--/drawn--></a>
+<nav aria-label="Site"><a href="#how">How it works</a><a href="#app">The app</a><a href="support.html">Questions</a></nav>
+<a class="btn small" href="https://github.com/JuicyPasta/paranoia-site/releases/latest/download/Paranoia-Setup.exe"><span>Download</span></a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="sky" id="sky" aria-hidden="true"><i class="near"></i>
+<svg class="trail" id="trail"></svg>
+<i class="stop s1"></i><i class="stop s2"></i><i class="stop s3"></i><i class="stop s4"></i><i class="stop s5"></i><i class="stop s6"></i>
+<i class="hunter at1" id="hunter"></i>
+</div>
+<div class="wrap">
+<div class="pitch">
+<h1><span>Be more</span> paranoid</h1>
+<p class="lede">Practice for League junglers. After each game it asks where their jungler was, then it shows you.</p>
+<p><a class="btn" href="https://github.com/JuicyPasta/paranoia-site/releases/latest/download/Paranoia-Setup.exe"><span>Download</span></a></p>
+<p class="aside" data-get>For Windows 10 and 11. It's early, so Windows <a href="support.html#warning">doesn't know it yet</a>.</p>
+</div>
+
+<div class="card" id="try">
+<div class="card-top"><p>Just played: Diana into Briar</p><p class="score"><span>Loss</span> 2<i>/</i>9<i>/</i>4</p></div>
+<div class="ask">
+<div class="map" id="map" tabindex="0" role="application" aria-label="A map of the jungle. Move with the arrow keys, Enter to answer.">
+<svg class="rift" viewBox="0 0 1487 1487" aria-hidden="true">
+<defs>
+<pattern id="trees" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="12" cy="12" r="5"/></pattern>
+<clipPath id="edge"><rect width="1487" height="1487" rx="40"/></clipPath>
+<radialGradient id="red"><stop offset=".2" stop-color="#eb6263" stop-opacity=".5"/><stop offset=".55" stop-color="#eb6263" stop-opacity=".17"/><stop offset="1" stop-color="#eb6263" stop-opacity="0"/></radialGradient>
+</defs>
+<g clip-path="url(#edge)">
+<rect class="ground" width="1487" height="1487"/>
+<rect class="trees" width="1487" height="1487"/>
+<g transform="matrix(.1 0 0 -.1 0 1487)">
+<path class="river" d="M2500 12400C3400 11900 3700 10600 4900 9900S6500 8500 7435 7435S8700 5700 9970 4970S11470 2970 12370 2470"/>
+<circle class="pit" cx="5007" cy="10471" r="760"/><circle class="pit" cx="9866" cy="4414" r="760"/>
+<defs><path id="walls" d="M2450 5150L3250 5050M2250 6250Q2350 7300 2850 7350M4650 5950Q5150 6350 5050 7250M3050 9000Q3700 9150 4150 8650M2350 9900L2500 10700M5350 8150L5950 7750M3350 10150L4250 9350M5100 2350Q5150 3250 5950 3350M6150 4300Q6250 5000 5750 5150M6950 2300L7150 3200M7650 5050Q8500 5050 8850 4350M8900 3850L8950 3650M9650 2350Q9500 3000 10150 3050M7850 6150L8350 5750"/></defs>
+<g class="walls edge"><use href="#walls"/><use href="#walls" transform="rotate(180 7435 7435)"/></g><g class="walls"><use href="#walls"/><use href="#walls" transform="rotate(180 7435 7435)"/></g>
+<g class="lane edge"><path d="M1250 3600V11700Q1250 13650 3200 13650H11300"/><path d="M3600 1250H11700Q13650 1250 13650 3200V11300"/><path d="M3200 3200L11700 11700"/></g>
+<g class="lane"><path d="M1250 3600V11700Q1250 13650 3200 13650H11300"/><path d="M3600 1250H11700Q13650 1250 13650 3200V11300"/><path d="M3200 3200L11700 11700"/></g>
+<path class="base" d="M0 4300A4300 4300 0 0 0 4300 0H0Z"/><path class="base" d="M14870 10570A4300 4300 0 0 0 10570 14870H14870Z"/>
+<rect class="day" width="14870" height="14870"/><path class="camps" d="M3821 7471Q3924 7798 4251 7901Q3924 8004 3821 8331Q3718 8004 3391 7901Q3718 7798 3821 7471ZM2110 8140Q2184 8376 2420 8450Q2184 8524 2110 8760Q2036 8524 1800 8450Q2036 8376 2110 8140ZM3780 6133Q3854 6369 4090 6443Q3854 6517 3780 6753Q3706 6517 3470 6443Q3706 6369 3780 6133ZM6823 5197Q6897 5433 7133 5507Q6897 5581 6823 5817Q6749 5581 6513 5507Q6749 5433 6823 5197ZM7765 3590Q7868 3917 8195 4020Q7868 4123 7765 4450Q7662 4123 7335 4020Q7662 3917 7765 3590ZM8482 2395Q8556 2631 8792 2705Q8556 2779 8482 3015Q8408 2779 8172 2705Q8408 2631 8482 2395ZM11032 6572Q11135 6899 11462 7002Q11135 7105 11032 7432Q10929 7105 10602 7002Q10929 6899 11032 6572ZM12702 6133Q12776 6369 13012 6443Q12776 6517 12702 6753Q12628 6517 12392 6443Q12628 6369 12702 6133ZM11008 8077Q11082 8313 11318 8387Q11082 8461 11008 8697Q10934 8461 10698 8387Q10934 8313 11008 8077ZM7987 9161Q8061 9397 8297 9471Q8061 9545 7987 9781Q7913 9545 7677 9471Q7913 9397 7987 9161ZM7101 10470Q7204 10797 7531 10900Q7204 11003 7101 11330Q6998 11003 6671 10900Q6998 10797 7101 10470ZM6317 11836Q6391 12072 6627 12146Q6391 12220 6317 12456Q6243 12220 6007 12146Q6243 12072 6317 11836Z"/>
+</g>
+</g>
+<g id="marks"></g>
+</svg>
+<p class="hint" id="hint">Click the map</p>
+</div>
+<div class="q">
+<p class="eyebrow">Where was their jungler? <span id="count">1 of 3</span></p>
+<h2 id="title">Briar at 4:00</h2>
+<p class="context" id="context">You were in <b>your botside jungle</b>. Kills <b>0 to 1</b>.</p>
+<div id="answer" aria-live="polite"><p class="todo">You're the blue dot. Where was Briar?</p></div>
+<p class="acts"><button type="button" class="quiet" id="go">Don't know</button></p>
+</div>
+</div>
+<h3>Next steps</h3>
+<ol class="steps" id="steps">
+<li class="ask-c now"><b>Debrief</b><span>Three here, about seven after a real game</span></li>
+<li class="them-c"><b>Review</b><span>What really happened</span></li>
+<li class="you-c"><b>Next game</b><span>One or two things to do better</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band" aria-label="In numbers">
+<div class="wrap">
+<p><b>7</b> questions after a normal game, all from memory</p>
+<p><b>2</b> habits at a time, because nobody fixes twelve</p>
+<p><b>5</b> good games in a row before you move on</p>
+</div>
+</section>
+
+<section class="block wrap" id="how">
+<h2>You already know <br>how to jungle</h2>
+<p class="lede">You've watched the videos. You know to track their jungler and not take the 2v3. Then the game starts and you don't do it. This is for that part.</p>
+<ol class="loop">
+<li class="star-c"><h3>Play</h3><p>Queue up like you always do. It notices the game and records it.</p></li>
+<li class="ask-c"><h3>Debrief</h3><p>The game ends and it asks what you remember: where you died, who was there, where their jungler was.</p></li>
+<li class="them-c"><h3>Review</h3><p>Then it puts what really happened next to what you said. This part is humbling.</p></li>
+<li class="you-c"><h3>Practice</h3><p>You score the one or two habits you're working on, 1 to 5. Five good games in a row and that one's done.</p></li>
+</ol>
+<p class="again"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-2-4.7M16.8 2.6v3.6h-3.6"/></svg>Then queue up again.</p>
+</section>
+
+<div class="wrap"><div class="rule"><!--drawn:mark-2--><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path class="joins" d="M10.7 50.9L14.04 39.22"/><path class="on" d="M9.3 48.8Q10.84 54.26 16.3 55.8Q10.84 57.34 9.3 62.8Q7.76 57.34 2.3 55.8Q7.76 54.26 9.3 48.8Z"/><path class="on" d="M15.3 28.8Q16.62 33.48 21.3 34.8Q16.62 36.12 15.3 40.8Q13.98 36.12 9.3 34.8Q13.98 33.48 15.3 28.8Z"/><path class="off" d="M20.8 1.3Q22.7 8.9 30.3 10.8Q22.7 12.7 20.8 20.3Q18.9 12.7 11.3 10.8Q18.9 8.9 20.8 1.3Z"/><path class="off" d="M40.8 1.3Q42.12 5.98 46.8 7.3Q42.12 8.62 40.8 13.3Q39.48 8.62 34.8 7.3Q39.48 5.98 40.8 1.3Z"/><path class="off" d="M48.8 12.8Q51.14 23.46 61.8 25.8Q51.14 28.14 48.8 38.8Q46.46 28.14 35.8 25.8Q46.46 23.46 48.8 12.8Z"/></svg><!--/drawn--></div></div>
+
+<section class="block wrap" id="app">
+<h2>What it looks like</h2>
+<p class="lede">Made-up games, real screens.</p>
+<div class="tabs" role="tablist" aria-label="The app" hidden>
+<button type="button" role="tab" class="star-c" id="t-play" aria-controls="p-play">Play</button><button type="button" role="tab" class="ask-c" id="t-debrief" aria-controls="p-debrief">Debrief</button><button type="button" role="tab" class="them-c" id="t-review" aria-controls="p-review">Review</button><button type="button" role="tab" class="you-c" id="t-practice" aria-controls="p-practice">Practice</button>
+</div>
+<div class="panel" role="tabpanel" id="p-play" aria-labelledby="t-play">
+<div><h3>What do I have to press?</h3><p>Nothing. It starts with your computer and sits in the tray. No overlay, no voice, no tips while you play. When the game ends, it opens with this.</p></div>
+<img src="img/play.webp" width="1600" height="1000" alt="The app right after a game. It says Good game, give it a moment, and lists three steps: saving the game, reading the game, your debrief." loading="lazy" decoding="async">
+</div>
+<div class="panel" role="tabpanel" id="p-debrief" aria-labelledby="t-debrief">
+<div><h3>Who was where when I died?</h3><p>You put everyone on the map from memory and it draws a line to where they really were. It asks about your first three deaths, then where their jungler was at three random minutes, then which side they started on.</p></div>
+<img src="img/debrief.webp" width="1600" height="1000" alt="A graded debrief: the map with guesses joined by dashed lines to where each enemy really was, and beside it each answer marked right, close or off with the distance." loading="lazy" decoding="async">
+</div>
+<div class="panel" role="tabpanel" id="p-review" aria-labelledby="t-review">
+<div><h3>Why did I lose that one?</h3><p>Every death, objective and fight on one timeline, over the gold you were sitting on. If you want, a model reads the whole game too and names up to five mistakes, each with a time you can jump to.</p></div>
+<img src="img/review.webp" width="1600" height="1000" alt="The review of a lost game: a timeline of deaths, objectives and fights above a line of unspent gold, the list of moments, the map at one of them and the habit scores." loading="lazy" decoding="async">
+</div>
+<div class="panel" role="tabpanel" id="p-practice" aria-labelledby="t-practice">
+<div><h3>Is it working?</h3><p>Each habit gets a score every game, and about half of them are scored for you from the game's own data. Five in a row at 4 or better and it graduates. If you slip later, it says so.</p></div>
+<img src="img/practice.webp" width="1600" height="1000" alt="Two habits in focus, each with its rule, how many good games in a row it has, and the scores of the last eight games." loading="lazy" decoding="async">
+</div>
+</section>
+
+<div class="wrap"><div class="rule"><!--drawn:mark-4--><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path class="joins" d="M10.7 50.9L14.04 39.22M16.33 30.32L19.38 16.99M27.05 9.71L36.27 8.09"/><path class="on" d="M9.3 48.8Q10.84 54.26 16.3 55.8Q10.84 57.34 9.3 62.8Q7.76 57.34 2.3 55.8Q7.76 54.26 9.3 48.8Z"/><path class="on" d="M15.3 28.8Q16.62 33.48 21.3 34.8Q16.62 36.12 15.3 40.8Q13.98 36.12 9.3 34.8Q13.98 33.48 15.3 28.8Z"/><path class="on" d="M20.8 1.3Q22.7 8.9 30.3 10.8Q22.7 12.7 20.8 20.3Q18.9 12.7 11.3 10.8Q18.9 8.9 20.8 1.3Z"/><path class="on" d="M40.8 1.3Q42.12 5.98 46.8 7.3Q42.12 8.62 40.8 13.3Q39.48 8.62 34.8 7.3Q39.48 5.98 40.8 1.3Z"/><path class="off" d="M48.8 12.8Q51.14 23.46 61.8 25.8Q51.14 28.14 48.8 38.8Q46.46 28.14 35.8 25.8Q46.46 23.46 48.8 12.8Z"/></svg><!--/drawn--></div></div>
+
+<section class="block wrap" id="alone">
+<h2>It leaves your game alone</h2>
+<ul class="plain">
+<li><h3>It stays outside the game</h3><p>It reads what the League client gives out on your computer, asks it to save the replay, and records the screen like any other recorder. It doesn't read memory, press keys or change anything in the game.</p></li>
+<li><h3>The video stays with you</h3><p>Recordings stay on the computer that made them, up to 20 GB. After that the oldest ones go.</p></li>
+<li><h3>No account, no key</h3><p>You don't sign in to anything or go get an API key from Riot. Install it and play a game.</p></li>
+</ul>
+</section>
+
+<section class="close">
+<div class="sky" aria-hidden="true"></div>
+<div class="wrap">
+<h2>They're probably <br>behind you</h2>
+<a class="btn" href="https://github.com/JuicyPasta/paranoia-site/releases/latest/download/Paranoia-Setup.exe"><span>Download</span></a>
+<!--drawn:mark-5--><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path class="joins" d="M10.7 50.9L14.04 39.22M16.33 30.32L19.38 16.99M27.05 9.71L36.27 8.09M42.63 11.52L45.59 18.37M40.98 27.9L19.74 33.61"/><path class="on" d="M9.3 48.8Q10.84 54.26 16.3 55.8Q10.84 57.34 9.3 62.8Q7.76 57.34 2.3 55.8Q7.76 54.26 9.3 48.8Z"/><path class="on" d="M15.3 28.8Q16.62 33.48 21.3 34.8Q16.62 36.12 15.3 40.8Q13.98 36.12 9.3 34.8Q13.98 33.48 15.3 28.8Z"/><path class="on" d="M20.8 1.3Q22.7 8.9 30.3 10.8Q22.7 12.7 20.8 20.3Q18.9 12.7 11.3 10.8Q18.9 8.9 20.8 1.3Z"/><path class="on" d="M40.8 1.3Q42.12 5.98 46.8 7.3Q42.12 8.62 40.8 13.3Q39.48 8.62 34.8 7.3Q39.48 5.98 40.8 1.3Z"/><path class="on" d="M48.8 12.8Q51.14 23.46 61.8 25.8Q51.14 28.14 48.8 38.8Q46.46 28.14 35.8 25.8Q46.46 23.46 48.8 12.8Z"/></svg><!--/drawn-->
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap">
+<div class="foot-top">
+<a class="home" href="./"><!--drawn:logo--><svg class="logo" viewBox="0 4 263 56" role="img" aria-label="Paranoia"><g transform="translate(1 5) scale(.86)"><path class="joins" d="M10.7 50.9L14.04 39.22M16.33 30.32L19.38 16.99M27.05 9.71L36.27 8.09M42.63 11.52L45.59 18.37M40.98 27.9L19.74 33.61"/><path class="on" d="M9.3 48.8Q10.84 54.26 16.3 55.8Q10.84 57.34 9.3 62.8Q7.76 57.34 2.3 55.8Q7.76 54.26 9.3 48.8Z"/><path class="on" d="M15.3 28.8Q16.62 33.48 21.3 34.8Q16.62 36.12 15.3 40.8Q13.98 36.12 9.3 34.8Q13.98 33.48 15.3 28.8Z"/><path class="on" d="M20.8 1.3Q22.7 8.9 30.3 10.8Q22.7 12.7 20.8 20.3Q18.9 12.7 11.3 10.8Q18.9 8.9 20.8 1.3Z"/><path class="on" d="M40.8 1.3Q42.12 5.98 46.8 7.3Q42.12 8.62 40.8 13.3Q39.48 8.62 34.8 7.3Q39.48 5.98 40.8 1.3Z"/><path class="on" d="M48.8 12.8Q51.14 23.46 61.8 25.8Q51.14 28.14 48.8 38.8Q46.46 28.14 35.8 25.8Q46.46 23.46 48.8 12.8Z"/></g><path fill="currentColor" transform="translate(61 43.6) scale(.044)" d="M64.6 186.2V-527.1H196.4L210 -450.8H217.5Q249.1 -497.8 295.4 -518.4Q341.7 -539.1 396.9 -539.1Q469.5 -539.1 523 -509.4Q576.6 -479.7 606.3 -418.6Q635.9 -357.4 635.9 -263Q635.9 -169.6 606.2 -108.5Q576.4 -47.4 523.7 -17.7Q471 12 401.5 12Q367.4 12 335.7 4.5Q304.1 -3 277.9 -18.8Q251.8 -34.6 233.3 -58.7H226.3V186.2ZM349 -114.4Q391.8 -114.4 418.8 -130.6Q445.9 -146.8 458.8 -177.3Q471.7 -207.9 471.7 -251V-275.6Q471.7 -319.4 458.8 -350.2Q445.9 -380.9 418.6 -396.8Q391.3 -412.6 348.6 -412.6Q307.2 -412.6 279.7 -395.4Q252.2 -378.1 238.8 -346.4Q225.4 -314.8 225.4 -271.4V-256.1Q225.4 -224 232.9 -197.8Q240.5 -171.6 255.9 -153.2Q271.2 -134.7 294.5 -124.6Q317.8 -114.4 349 -114.4ZM883 12Q845.6 12 810.4 5.3Q775.1 -1.4 747.1 -18Q719 -34.7 702.7 -64.2Q686.4 -93.7 686.4 -139.3Q686.4 -198.4 714.7 -234.5Q743 -270.7 795.2 -289.5Q847.4 -308.3 919.7 -314.9Q991.9 -321.6 1079.6 -321.6V-350.1Q1079.6 -376.1 1068.4 -393.2Q1057.1 -410.3 1034.1 -419Q1011 -427.7 973.6 -427.7Q942.4 -427.7 918.2 -421.5Q894.1 -415.4 880.8 -403.9Q867.6 -392.5 867.6 -375.7V-366.3H707.4Q706.4 -370.7 706.2 -374.5Q706.1 -378.4 706.1 -383.7Q706.1 -430.5 737.9 -465.5Q769.8 -500.5 830.5 -519.8Q891.3 -539.1 978.1 -539.1Q1060.7 -539.1 1119.5 -521.2Q1178.3 -503.3 1209.8 -465.5Q1241.3 -427.8 1241.3 -366.9V-142.7Q1241.3 -124.9 1250.3 -115Q1259.2 -105.1 1274.9 -105.1H1316.1V-5.9Q1304.3 -0.6 1278.9 5.5Q1253.4 11.6 1220.6 11.6Q1182.3 11.6 1156.3 2.5Q1130.2 -6.6 1115.3 -23.1Q1100.3 -39.5 1094.2 -60.8H1087.2Q1064.6 -39.1 1034.5 -22.5Q1004.4 -5.8 966.7 3.1Q929.1 12 883 12ZM935.1 -99.9Q960.4 -99.9 985.9 -106.6Q1011.3 -113.4 1032.6 -126Q1053.8 -138.7 1066.7 -157.4Q1079.6 -176.2 1079.6 -199.9V-231.3Q1005 -231.3 953.3 -223.5Q901.6 -215.6 875.1 -198.5Q848.7 -181.4 848.7 -152.9Q848.7 -133.3 860.3 -121.7Q871.9 -110 891.7 -105Q911.5 -99.9 935.1 -99.9ZM1358.3 0V-527.1H1490.8L1502.4 -442H1509.9Q1522.4 -470.6 1542 -492.6Q1561.5 -514.6 1588.9 -527.1Q1616.2 -539.5 1649.7 -539.5Q1668.2 -539.5 1684.1 -536.3Q1700 -533.2 1710.4 -528.8V-391.1H1648.3Q1614.9 -391.1 1590.7 -381.3Q1566.4 -371.4 1550.8 -352.9Q1535.1 -334.3 1527.6 -308.8Q1520 -283.3 1520 -251.9V0ZM1926 12Q1888.6 12 1853.4 5.3Q1818.1 -1.4 1790.1 -18Q1762 -34.7 1745.7 -64.2Q1729.4 -93.7 1729.4 -139.3Q1729.4 -198.4 1757.7 -234.5Q1786 -270.7 1838.2 -289.5Q1890.4 -308.3 1962.7 -314.9Q2034.9 -321.6 2122.6 -321.6V-350.1Q2122.6 -376.1 2111.4 -393.2Q2100.1 -410.3 2077.1 -419Q2054 -427.7 2016.6 -427.7Q1985.4 -427.7 1961.2 -421.5Q1937.1 -415.4 1923.8 -403.9Q1910.6 -392.5 1910.6 -375.7V-366.3H1750.4Q1749.4 -370.7 1749.2 -374.5Q1749.1 -378.4 1749.1 -383.7Q1749.1 -430.5 1780.9 -465.5Q1812.8 -500.5 1873.5 -519.8Q1934.3 -539.1 2021.1 -539.1Q2103.7 -539.1 2162.5 -521.2Q2221.3 -503.3 2252.8 -465.5Q2284.3 -427.8 2284.3 -366.9V-142.7Q2284.3 -124.9 2293.3 -115Q2302.2 -105.1 2317.9 -105.1H2359.1V-5.9Q2347.3 -0.6 2321.9 5.5Q2296.4 11.6 2263.6 11.6Q2225.3 11.6 2199.3 2.5Q2173.2 -6.6 2158.3 -23.1Q2143.3 -39.5 2137.2 -60.8H2130.2Q2107.6 -39.1 2077.5 -22.5Q2047.4 -5.8 2009.7 3.1Q1972.1 12 1926 12ZM1978.1 -99.9Q2003.4 -99.9 2028.9 -106.6Q2054.3 -113.4 2075.6 -126Q2096.8 -138.7 2109.7 -157.4Q2122.6 -176.2 2122.6 -199.9V-231.3Q2048 -231.3 1996.3 -223.5Q1944.6 -215.6 1918.1 -198.5Q1891.7 -181.4 1891.7 -152.9Q1891.7 -133.3 1903.3 -121.7Q1914.9 -110 1934.7 -105Q1954.5 -99.9 1978.1 -99.9ZM2401.3 0V-527.1H2533.8L2545.4 -447.2H2553.2Q2576 -478.3 2606.3 -498.6Q2636.5 -518.9 2672.7 -529Q2708.8 -539.1 2747.3 -539.1Q2811 -539.1 2854.9 -517.3Q2898.8 -495.5 2921.7 -451.1Q2944.7 -406.6 2944.7 -337.9V0H2782.6V-314.1Q2782.6 -339.6 2776 -358Q2769.4 -376.5 2756.9 -388.4Q2744.4 -400.4 2726.2 -406.2Q2707.9 -411.9 2684.6 -411.9Q2650.5 -411.9 2623 -396.8Q2595.5 -381.7 2579.3 -355.6Q2563 -329.4 2563 -295.1V0ZM3323.3 12Q3229 12 3161.4 -18.3Q3093.7 -48.5 3057.5 -109.8Q3021.3 -171 3021.3 -263.6Q3021.3 -357.1 3057.5 -418Q3093.7 -478.9 3161.4 -509Q3229 -539.1 3323.3 -539.1Q3418 -539.1 3485.6 -509Q3553.2 -478.9 3589.3 -418Q3625.5 -357.1 3625.5 -263.6Q3625.5 -171 3589.3 -109.8Q3553.2 -48.5 3485.6 -18.3Q3418 12 3323.3 12ZM3323.3 -105.1Q3370.1 -105.1 3400.5 -122.1Q3430.9 -139.1 3445.5 -171.6Q3460.1 -204 3460.1 -250V-277.1Q3460.1 -323.3 3445.5 -355.7Q3430.9 -388.2 3400.5 -405.1Q3370.1 -422 3323.3 -422Q3276.5 -422 3246.2 -405.1Q3216 -388.2 3201.4 -355.7Q3186.8 -323.3 3186.8 -277.1V-250Q3186.8 -204 3201.4 -171.6Q3216 -139.1 3246.2 -122.1Q3276.5 -105.1 3323.3 -105.1ZM3705.3 -601.4V-724.1H3867V-601.4ZM3705.3 0V-527.1H3867V0ZM4138 12Q4100.6 12 4065.4 5.3Q4030.1 -1.4 4002.1 -18Q3974 -34.7 3957.7 -64.2Q3941.4 -93.7 3941.4 -139.3Q3941.4 -198.4 3969.7 -234.5Q3998 -270.7 4050.2 -289.5Q4102.4 -308.3 4174.7 -314.9Q4246.9 -321.6 4334.6 -321.6V-350.1Q4334.6 -376.1 4323.4 -393.2Q4312.1 -410.3 4289.1 -419Q4266 -427.7 4228.6 -427.7Q4197.4 -427.7 4173.2 -421.5Q4149.1 -415.4 4135.8 -403.9Q4122.6 -392.5 4122.6 -375.7V-366.3H3962.4Q3961.4 -370.7 3961.2 -374.5Q3961.1 -378.4 3961.1 -383.7Q3961.1 -430.5 3992.9 -465.5Q4024.8 -500.5 4085.5 -519.8Q4146.3 -539.1 4233.1 -539.1Q4315.7 -539.1 4374.5 -521.2Q4433.3 -503.3 4464.8 -465.5Q4496.3 -427.8 4496.3 -366.9V-142.7Q4496.3 -124.9 4505.3 -115Q4514.2 -105.1 4529.9 -105.1H4571.1V-5.9Q4559.3 -0.6 4533.9 5.5Q4508.4 11.6 4475.6 11.6Q4437.3 11.6 4411.3 2.5Q4385.2 -6.6 4370.3 -23.1Q4355.3 -39.5 4349.2 -60.8H4342.2Q4319.6 -39.1 4289.5 -22.5Q4259.4 -5.8 4221.7 3.1Q4184.1 12 4138 12ZM4190.1 -99.9Q4215.4 -99.9 4240.9 -106.6Q4266.3 -113.4 4287.6 -126Q4308.8 -138.7 4321.7 -157.4Q4334.6 -176.2 4334.6 -199.9V-231.3Q4260 -231.3 4208.3 -223.5Q4156.6 -215.6 4130.1 -198.5Q4103.7 -181.4 4103.7 -152.9Q4103.7 -133.3 4115.3 -121.7Q4126.9 -110 4146.7 -105Q4166.5 -99.9 4190.1 -99.9Z"/></svg><!--/drawn--></a>
+<div><h2>The app</h2><a href="./#how">How it works</a><a href="./#app">What it looks like</a></div>
+<div><h2>Help</h2><a href="support.html">Questions</a><a href="mailto:dangochains@googlegroups.com?subject=Paranoia">Email</a></div>
+<div><h2>Other things</h2><a href="https://ottoapp.dev/">My other apps</a><a href="privacy.html">Privacy</a></div>
+</div>
+<p class="legal">Paranoia isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+</div>
+</footer>
+<script src="page.js"></script>
+</body>
+</html>
