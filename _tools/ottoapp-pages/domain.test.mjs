@@ -1,10 +1,10 @@
-// Six apps' pages are written here and served at two addresses: here (juicypasta.github.io/<app>/)
+// Seven apps' pages are written here and served at two addresses: here (juicypasta.github.io/<app>/)
 // and, copied every hour by JuicyPasta/<app>-site's mirror.py, at the root of <app>.ottoapp.dev,
 // which is their one canonical address (since 2026-12-03, 121a151). So that the two copies never
 // compete for the same search (Shared #169):
 //   - each page names exactly one canonical address, its <app>.ottoapp.dev one, on both hosts; the
 //     privacy policy keeps this host's address, because the store listings link it here and the
-//     mirrors copy it untouched (STAYS in mirror.py), except Lapsebook's, whose mirror moves it too;
+//     mirrors copy it untouched (STAYS in mirror.py), except Lapsebook's and Kickwerk's, whose mirrors move it too;
 //   - og:url, where a page has one, is that same address;
 //   - no other page, hreflang, JSON-LD, script or diagram names a page's old address;
 //   - both sitemaps list the pages only at <app>.ottoapp.dev, and each entry there is a page.
@@ -19,7 +19,7 @@ import { join, relative } from 'node:path';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 // app -> does its mirror keep privacy.html canonical at juicypasta.github.io (mirror.py STAYS)?
-const APPS = { rotinia: true, solei: true, macrospot: true, prefetch: true, residencylog: true, lapsebook: false };
+const APPS = { rotinia: true, solei: true, macrospot: true, prefetch: true, residencylog: true, lapsebook: false, kickwerk: false };
 
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
   if (e.name === 'test' || e.name.startsWith('.')) return [];
