@@ -12,7 +12,7 @@
   --gap: clamp(64px, 7.8vw, 112px);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: var(--plane); color-scheme: dark; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { background: var(--plane); color-scheme: dark; scrollbar-color: #5a628f var(--plane); scrollbar-width: thin; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { overflow-x: clip; color: var(--ink); font: 400 17px/1.55 "Archivo Text", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 img { display: block; max-width: 100%; height: auto; }
