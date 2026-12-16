@@ -1,12 +1,13 @@
-// The landing page's few moving parts: the question in the hero, the red star, the tabs. Without it the page still reads:
-// the question stands unanswered and the four tabs are four sections.
+// The landing page's few moving parts: the question in the hero and the habit under it, the red star, the tabs. Without
+// it the page still reads: the question stands unanswered and the four tabs are four sections.
 (() => {
   const $ = (id) => document.getElementById(id);
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
   // --- the question ---------------------------------------------------------------------------
-  // Map units are the game's own. Zones and grades are the app's rules (packages/core: analysis/zones.ts,
-  // types/quiz.ts): right within 1,500 units, close within 3,000 or in the right area.
+  // It is one of the app's habits, "Where was their jungler?" (recall_jungler), asked and scored by its rules: three
+  // random minutes, right within 1,500 units, close (half) within 3,000 or in the right area, and the share of the
+  // points is the score (packages/core: types/quiz.ts, scoreFromPct). Map units are the game's own.
   const SIZE = 14870, RIGHT = 1500, CLOSE = 3000, SIGHT = 1350;
   // `path` is her last camps in order: what the stars on the map join up once you've answered.
   const KRUGS = [6317, 12146], RED = [7101, 10900], RAPTORS = [7987, 9471], WOLVES = [11008, 8387], BLUE = [11032, 7002], GROMP = [12702, 6443];
@@ -30,8 +31,9 @@
     return `${x + y < 14900 ? "blue" : "red"}_jungle_${side}`;
   }
 
-  const map = $("map"), marks = $("marks"), answer = $("answer"), go = $("go"), steps = [...$("steps").children];
-  let round = 0, right = 0, done = false, aim = null;
+  const map = $("map"), marks = $("marks"), answer = $("answer"), go = $("go"), good = $("good"), said = $("said"), fourth = $("fourth");
+  const GOOD = good.textContent, SAID = said.textContent;
+  let round = 0, right = 0, points = 0, done = false, aim = null;
   const X = (x) => x / 10, Y = (y) => (SIZE - y) / 10;
   const at = ([x, y]) => `cx="${X(x)}" cy="${Y(y)}"`;
 
@@ -69,6 +71,7 @@
       const units = `${off.toLocaleString("en-US")} units off`;
       line = grade === "right" ? `${units}: Briar was in ${WORDS[truth]}.` : mine === truth ? `${units}, but in the right area.` : `${units}: Briar was in ${WORDS[truth]}, not in ${WORDS[mine]}.`;
       if (grade === "right") right++;
+      points += { right: 1, close: 0.5, wrong: 0 }[grade];
     }
     done = true;
     map.classList.add("done");
@@ -88,11 +91,14 @@
     $("context").innerHTML = `You knew where Briar was <b>${right === 1 ? "once" : right === 2 ? "twice" : right ? "every time" : "never"}</b>.`;
     answer.innerHTML = `<p class="dry">${END[right]}</p>`;
     go.textContent = "Again"; go.classList.remove("on");
-    steps[0].className = "ask-c done"; steps[1].className = "them-c now";
+    const share = points / ROUNDS.length, score = share >= 0.9 ? 5 : share >= 0.7 ? 4 : share >= 0.5 ? 3 : share > 0 ? 2 : 1, star = score >= 4;
+    fourth.classList.toggle("out", star);
+    good.textContent = star ? "4 of 5 good games" : GOOD;
+    said.textContent = star ? `That's a ${score} out of 5. One more good one and this habit is yours.` : `That's a ${score} out of 5, so no star. It takes a 4. There's always the next game.`;
   }
 
   go.addEventListener("click", () => {
-    if (round >= ROUNDS.length) { round = right = 0; steps[0].className = "ask-c now"; steps[1].className = "them-c"; show(); }
+    if (round >= ROUNDS.length) { round = right = points = 0; fourth.classList.remove("out"); good.textContent = GOOD; said.textContent = SAID; show(); }
     else if (!done) reveal(null);
     else if (round < ROUNDS.length - 1) { round++; show(); }
     else finish();
@@ -156,7 +162,7 @@
     if (i < 0 || n === undefined) return;
     e.preventDefault(); pick(tabs[(n + tabs.length) % tabs.length], true);
   });
-  pick(tabs[1]);
+  pick(tabs[0]);
 
   // --- the download ---------------------------------------------------------------------------
   const note = document.querySelector("[data-get]");
