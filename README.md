@@ -28,7 +28,7 @@ Jetcalm's pages are written here, under `jetcalm/`, and [jetcalm.app](https://je
 - [Jetcalm](https://jetcalm.app/): turbulence forecast for your flight
 - [Solei](https://juicypasta.github.io/solei/): UV index and sun-safe tan timer
 - [Rotinia](https://juicypasta.github.io/rotinia/): GLP-1 shot tracker
-- [Prefetch](https://juicypasta.github.io/prefetch/): offline reader for Hacker News
+- [Prefetch](https://juicypasta.github.io/prefetch/): offline reader for Hacker News (discontinued 2026-12-25)
 - [Wordspar](https://juicypasta.github.io/wordspar/): a trainer for word hunt games
 - [Both Halves](https://juicypasta.github.io/bothhalves/): cut a flatworm, grow two (coming soon; the App Store button goes in by hand on sale day, as Wordspar's did)
 - [Shortlinks](https://juicypasta.github.io/shortlinks/): go/ links for Chrome

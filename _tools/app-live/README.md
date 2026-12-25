@@ -2,6 +2,8 @@
 
 Not published (the folder starts with `_`). Run from the repo root.
 
+**Prefetch is discontinued and off the App Store since 2026-12-25:** its pages say so, and it is out of the hourly workflow. The notes on it below are history.
+
 The free pages of Solei, Rotinia, Latecup and Prefetch say the app is coming soon. The day Apple puts one on sale, this swaps every one of those lines for the App Store button Jetcalm's pages got on 2026-11-25 (commit a010e76): same markup, a `ct=web-<page>` campaign token per page, words in the page's language. The support page gets the button under its first paragraph, and the app's `style.css` gets the button's rules.
 
 **Solei, Prefetch and Latecup switch by themselves**, the first hour Apple's lookup finds the app (Prefetch: finds it at 1.0.1 or later):

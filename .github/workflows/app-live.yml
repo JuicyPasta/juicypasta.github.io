@@ -14,6 +14,7 @@
 #
 # Adding an app is one word in the matrix, once its pages may link to the App Store. Not here:
 # Latecup has its own check (latecup-live.yml), which also rebuilds its pages from the feed.
+# Prefetch left the matrix on 2026-12-25: discontinued and off sale, its pages say so.
 name: Apps on the App Store
 
 on:
@@ -37,7 +38,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        app: [solei, prefetch]
+        app: [solei]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

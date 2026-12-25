@@ -155,7 +155,8 @@ test('the lookup asks the public endpoint for the app id', async () => {
 
 // The real site: every page with a "get the app" card ends up with the button (or already has it),
 // so a new page with a new wording fails here, before approval day.
-for (const key of Object.keys(APPS)) {
+// Prefetch is discontinued (2026-12-25): its pages say so and link no store.
+for (const key of Object.keys(APPS).filter((k) => k !== 'prefetch')) {
   test(`${key}: the real pages switch cleanly`, () => {
     const { changes, problems } = plan(key, REPO);
     assert.deepEqual(problems, []);
@@ -169,6 +170,10 @@ for (const key of Object.keys(APPS)) {
     }
   });
 }
+
+test('prefetch is discontinued: no page of it links the App Store', () => {
+  for (const f of ['index.html', 'support.html', 'privacy.html']) assert.doesNotMatch(readFileSync(join(REPO, 'prefetch', f), 'utf8'), /apps\.apple\.com/, f);
+});
 
 test('rotinia: rebuilding the drug pages after the switch keeps each page its own ct', () => {
   const dir = mkdtempSync(join(tmpdir(), 'app-live-build-'));
