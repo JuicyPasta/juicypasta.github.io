@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-L+2fCj3iV2B6fHvhkkLjyVSDvmG3RqFSlCzpog1uMqU='; style-src 'unsafe-inline'; connect-src https://qxnozafuvppaykbaacjn.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qAwiOMC5enJUUFQgxUW+VKG1XUhjrCVoLp5uRZZpkyQ='; style-src 'unsafe-inline'; connect-src https://qxnozafuvppaykbaacjn.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
@@ -253,13 +253,25 @@ function run(button, work) {
 
 run(at("log"), async (key) => ["This is what your AI app reads.", await tool(key, "review")]);
 run(at("routines"), async (key) => ["These are your routines.", await tool(key, "routines")]);
+// The change is to the rest, because every lift has one: a lighter weight is refused for a lift at the empty bar
+// and for one with no weight at all, and those are what the starter programs begin with.
 run(at("change"), async (key) => {
-  const first = /^«[^»]*» \(id (\S+), rev (\d+)\): /m.exec(await tool(key, "routines"));
+  const routines = await tool(key, "routines");
+  const first = /^«[^»]*» \(id (\S+), rev (\d+)\): /m.exec(routines);
   if (!first) throw new Error("There is no routine yet. Make one in the app first.");
-  const change = { routine: first[1], edits: [{ lift: 1, weight: "-10%" }], note: "A test from the Lift Tracker website" };
+  const lift = /^ {2}(\d+)\. .*$/m.exec(routines.slice(first.index));
+  const rest = lift && lift[1] === "1" && /\. Rest (?:(\d+) s|(\d+):(\d\d))(?:\. |$)/.exec(lift[0]);
+  if (!rest) throw new Error("Your first routine has no exercises yet. Add one in the app first.");
+  const now = rest[1] ? Number(rest[1]) : Number(rest[2]) * 60 + Number(rest[3]);
+  const more = now <= 3570;
+  const change = {
+    routine: first[1],
+    edits: [{ lift: 1, rest: more ? now + 30 : now - 30 }],
+    note: "A test from the Lift Tracker website",
+  };
   const text = await tool(key, "propose_routine_change", change);
   ready = { key, change: { ...change, rev: Number(first[2]), send: true } };
-  return ["Nothing is sent yet. This makes the first lift of your first routine 10% lighter.", text];
+  return [`Nothing is sent yet. This gives the first lift of your first routine 30 seconds ${more ? "more" : "less"} rest.`, text];
 });
 run(at("send"), async (key, shown) => {
   if (!shown || shown.key !== key) throw new Error("The key changed. Tap Suggest a small change again.");
