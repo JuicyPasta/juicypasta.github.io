@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<!-- Made by Repkeep/connector/write_site.ts. Don't edit it here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WFS5QuE6ZvfawtvPBbdJOfY7WPy4kbQY8oqNimBxzmU='; style-src 'unsafe-inline'; connect-src https://qxnozafuvppaykbaacjn.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<meta name="connector" content="https://qxnozafuvppaykbaacjn.supabase.co/functions/v1/lift-tracker">
+<title>Let this AI app use Lift Tracker?</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f3f1e7;
+  --card: #fffefa;
+  --ink: #17211b;
+  --soft: #525c55;
+  --line: #dbd7c9;
+  --edge: #7c837a;
+  --accent: #1d6a45;
+  --on: #fff;
+  --bad: #a8281e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #101512;
+    --card: #19201c;
+    --ink: #ecefe6;
+    --soft: #a9b2a8;
+    --line: #2b352e;
+    --edge: #7a857b;
+    --accent: #8ed1a5;
+    --on: #0e1f15;
+    --bad: #f2b3ab;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+main {
+  max-width: 27rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  overflow-wrap: break-word;
+}
+h1 {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  margin: 0 0 .75rem;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 1.05rem;
+  margin: 1.75rem 0 .25rem;
+}
+p {
+  margin: 0 0 .75rem;
+}
+a {
+  color: var(--accent);
+}
+.soft {
+  color: var(--soft);
+  font-size: .94rem;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.1rem;
+  margin: 1.25rem 0;
+  text-align: center;
+}
+.card p {
+  margin: 0;
+}
+#code {
+  font: 600 2.4rem/1.2 ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.button,
+button {
+  display: block;
+  width: 100%;
+  min-height: 3.1rem;
+  padding: .7rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+button.quiet {
+  background: none;
+  color: var(--accent);
+  border-color: var(--edge);
+}
+button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+#qr {
+  width: 13rem;
+  max-width: 100%;
+  margin: .5rem auto 0;
+  background: #fff;
+  border-radius: 10px;
+  padding: .25rem;
+}
+#qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+details {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 1.5rem 0;
+}
+summary {
+  padding: .8rem 0;
+  cursor: pointer;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: .3rem;
+}
+input {
+  width: 100%;
+  min-height: 3rem;
+  padding: .6rem .75rem;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font: 1rem ui-monospace, Menlo, Consolas, monospace;
+}
+form button {
+  margin: .75rem 0 1rem;
+}
+.bad {
+  color: var(--bad);
+}
+.stack > * + * {
+  margin-top: .75rem;
+}
+pre {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 1rem 0;
+  font: .82rem/1.5 ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Let this AI app use Lift Tracker?</h1>
+  <p id="state" role="status" class="soft" hidden></p>
+  <noscript><p>This page needs JavaScript.</p></noscript>
+  <div id="ask" hidden>
+    <p id="who"></p>
+    <p>It can see your workouts, routines, goals and body measurements. It can suggest changes. The app asks you before anything new or harder goes into your plan.</p>
+    <p><b>Only say yes if you just added Lift Tracker to your own AI app.</b> <span id="to"></span></p>
+    <div class="card">
+      <p id="code"></p>
+      <p class="soft">Check that Lift Tracker shows this same code.</p>
+    </div>
+    <a class="button" id="open">Open Lift Tracker</a>
+    <div class="card">
+      <p>On a computer? Point the camera of your iPhone or iPad here.</p>
+      <div id="qr"></div>
+    </div>
+    <p id="waiting" role="status" class="soft">Waiting for Lift Tracker…</p>
+    <details>
+      <summary>Paste a key instead</summary>
+      <form id="paste">
+        <label for="key">Your key</label>
+        <p class="soft">In Lift Tracker: Settings, AI coach. Under “Give the key to a person instead”, tap Copy.</p>
+        <input id="key" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+        <button>Connect</button>
+        <p id="wrong" role="alert" class="bad" hidden></p>
+      </form>
+    </details>
+    <p class="soft"><a href="https://apps.apple.com/app/id6853399980">Don't have the app yet?</a></p>
+  </div>
+</main>
+<script>(() => {
+"use strict";
+// A QR code of a short text: bytes, error correction M, versions 1 to 10 (up to 213 bytes), as ISO/IEC 18004
+// has it. Returns rows of booleans, true for dark, without the quiet zone. Tested by reading it back with
+// another program's decoder (tests/qr_test.ts).
+function qr(text) {
+  const data = new TextEncoder().encode(text);
+  const ECC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26], BLOCKS = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+  const words = (v) => {
+    let bits = (16 * v + 128) * v + 64;
+    if (v > 1) {
+      const n = Math.floor(v / 7) + 2;
+      bits -= (25 * n - 10) * n - 55 + (v > 6 ? 36 : 0);
+    }
+    return bits >> 3;
+  };
+  let v = 1;
+  while (v <= 10 && 4 + (v < 10 ? 8 : 16) + data.length * 8 > (words(v) - ECC[v] * BLOCKS[v]) * 8) v++;
+  if (v > 10) throw new Error("too long for a code");
+
+  // The text as bits, filled up.
+  const room = words(v) - ECC[v] * BLOCKS[v], bits = [];
+  const put = (value, n) => {
+    for (let i = n - 1; i >= 0; i--) bits.push(value >> i & 1);
+  };
+  put(4, 4);
+  put(data.length, v < 10 ? 8 : 16);
+  for (const b of data) put(b, 8);
+  put(0, Math.min(4, room * 8 - bits.length));
+  put(0, (8 - bits.length % 8) % 8);
+  for (let pad = 0xec; bits.length < room * 8; pad ^= 0xec ^ 0x11) put(pad, 8);
+  const bytes = Array.from({ length: room }, (_, i) => parseInt(bits.slice(i * 8, i * 8 + 8).join(""), 2));
+
+  // Error correction: Reed-Solomon over GF(256) with 0x11d.
+  const times = (a, b) => {
+    let z = 0;
+    for (let i = 7; i >= 0; i--) z = z << 1 ^ (z >> 7) * 0x11d ^ (b >> i & 1) * a;
+    return z;
+  };
+  const divisor = Array(ECC[v]).fill(0);
+  divisor[ECC[v] - 1] = 1;
+  for (let i = 0, root = 1; i < ECC[v]; i++, root = times(root, 2)) {
+    for (let j = 0; j < ECC[v]; j++) divisor[j] = times(divisor[j], root) ^ (divisor[j + 1] || 0);
+  }
+  const short = BLOCKS[v] - words(v) % BLOCKS[v], each = Math.floor(words(v) / BLOCKS[v]) - ECC[v], blocks = [];
+  for (let i = 0, at = 0; i < BLOCKS[v]; i++) {
+    const own = bytes.slice(at, at += each + (i < short ? 0 : 1)), rest = Array(ECC[v]).fill(0);
+    for (const b of own) {
+      const f = b ^ rest.shift();
+      rest.push(0);
+      divisor.forEach((d, j) => rest[j] ^= times(d, f));
+    }
+    blocks.push([own, rest]);
+  }
+  const all = [];
+  for (let i = 0; i <= each; i++) for (const [own] of blocks) if (i < own.length) all.push(own[i]);
+  for (let i = 0; i < ECC[v]; i++) for (const [, rest] of blocks) all.push(rest[i]);
+
+  // What every code has: the three eyes, the dotted lines, the small eyes.
+  const size = v * 4 + 17, grid = Array.from({ length: size }, () => Array(size).fill(null));
+  const set = (x, y, dark) => {
+    if (x >= 0 && y >= 0 && x < size && y < size) grid[y][x] = !!dark;
+  };
+  const eye = (cx, cy, r, light) => {
+    for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) set(cx + x, cy + y, !light.includes(Math.max(Math.abs(x), Math.abs(y))));
+  };
+  for (let i = 0; i < size; i++) {
+    set(6, i, i % 2 === 0);
+    set(i, 6, i % 2 === 0);
+  }
+  for (const [x, y] of [[3, 3], [size - 4, 3], [3, size - 4]]) eye(x, y, 4, [2, 4]);
+  const spots = [];
+  if (v > 1) {
+    const n = Math.floor(v / 7) + 2, step = Math.floor((v * 8 + n * 3 + 5) / (n * 4 - 4)) * 2;
+    for (let i = 0, at = size - 7; i < n - 1; i++, at -= step) spots.unshift(at);
+    spots.unshift(6);
+  }
+  for (const x of spots) {
+    for (const y of spots) if (!(x === 6 && (y === 6 || y === size - 7) || x === size - 7 && y === 6)) eye(x, y, 2, [1]);
+  }
+  const check = (value, by, n, poly) => {
+    let r = value;
+    for (let i = 0; i < n; i++) r = r << 1 ^ (r >> by) * poly;
+    return value << n | r;
+  };
+  const format = (g, mask) => {
+    const f = check(mask, 9, 10, 0x537) ^ 0x5412, bit = (i) => f >> i & 1; // M is 0
+    const at = (x, y, i) => g[y][x] = !!bit(i);
+    for (let i = 0; i < 6; i++) at(8, i, i);
+    at(8, 7, 6);
+    at(8, 8, 7);
+    at(7, 8, 8);
+    for (let i = 9; i < 15; i++) at(14 - i, 8, i);
+    for (let i = 0; i < 8; i++) at(size - 1 - i, 8, i);
+    for (let i = 8; i < 15; i++) at(8, size - 15 + i, i);
+    g[size - 8][8] = true;
+  };
+  format(grid, 0);
+  if (v > 6) {
+    const f = check(v, 11, 12, 0x1f25);
+    for (let i = 0; i < 18; i++) {
+      const a = size - 11 + i % 3, b = Math.floor(i / 3);
+      set(a, b, f >> i & 1);
+      set(b, a, f >> i & 1);
+    }
+  }
+
+  // The bits, up and down in pairs of columns, from the right.
+  const own = grid.map((row) => row.map((x) => x !== null));
+  let i = 0;
+  for (let right = size - 1; right > 0; right -= 2) {
+    if (right === 6) right = 5;
+    for (let n = 0; n < size; n++) {
+      const y = (right + 1 & 2) === 0 ? size - 1 - n : n;
+      for (const x of [right, right - 1]) {
+        if (own[y][x]) continue;
+        grid[y][x] = !!(all[i >> 3] >> 7 - (i & 7) & 1);
+        i++;
+      }
+    }
+  }
+
+  // The mask that leaves the fewest patterns a camera trips over.
+  const MASKS = [
+    (x, y) => (x + y) % 2,
+    (_, y) => y % 2,
+    (x) => x % 3,
+    (x, y) => (x + y) % 3,
+    (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2,
+    (x, y) => x * y % 2 + x * y % 3,
+    (x, y) => (x * y % 2 + x * y % 3) % 2,
+    (x, y) => ((x + y) % 2 + x * y % 3) % 2,
+  ];
+  const cost = (g) => {
+    let sum = 0, dark = 0;
+    for (const rows of [g, g[0].map((_, x) => g.map((row) => row[x]))]) {
+      for (const row of rows) {
+        const line = row.map((x) => x ? "1" : "0").join("");
+        for (const run of line.match(/0{5,}|1{5,}/g) || []) sum += run.length - 2;
+        for (let n = 0; n + 11 <= size; n++) if (["10111010000", "00001011101"].includes(line.slice(n, n + 11))) sum += 40;
+      }
+    }
+    g.forEach((row, y) =>
+      row.forEach((x, n) => {
+        dark += x;
+        if (y && n && x === row[n - 1] && x === g[y - 1][n] && x === g[y - 1][n - 1]) sum += 3;
+      })
+    );
+    return sum + Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+  };
+  let best = null;
+  MASKS.forEach((mask, n) => {
+    const g = grid.map((row, y) => row.map((x, at) => own[y][at] ? x : x !== (mask(at, y) === 0)));
+    format(g, n);
+    const c = cost(g);
+    if (!best || c < best[0]) best = [c, g];
+  });
+  return best[1];
+}
+const base = document.querySelector("meta[name=connector]").content;
+const at = (id) => document.getElementById(id);
+const asked = new URLSearchParams(location.hash.slice(1)), request = asked.get("r"), page = asked.get("p");
+const began = Date.now();
+let timer = 0, busy = false, over = false, drawn = "";
+
+async function post(path, body) {
+  const r = await fetch(base + path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(15000),
+  });
+  return { status: r.status, body: await r.json() };
+}
+
+function end(text) {
+  over = true;
+  clearTimeout(timer);
+  at("ask").hidden = true;
+  at("state").hidden = false;
+  at("state").textContent = text;
+}
+
+function show(it) {
+  if (drawn === it.link) return;
+  drawn = it.link;
+  at("who").textContent = `${it.name || "An AI app"} is asking to read your workout log and suggest changes.`;
+  at("to").textContent = `After that you go back to ${it.to}.`;
+  at("code").textContent = it.code;
+  at("open").href = it.link;
+  const code = qr(it.link), n = code.length + 8;
+  const path = code.flatMap((row, y) => row.flatMap((dark, x) => dark ? [`M${x + 4} ${y + 4}h1v1h-1z`] : [])).join("");
+  at("qr").innerHTML =
+    `<svg viewBox="0 0 ${n} ${n}" role="img" aria-label="QR code that opens Lift Tracker" shape-rendering="crispEdges"><path d="${path}"/></svg>`;
+  at("ask").hidden = false;
+  at("state").hidden = true;
+}
+
+async function look() {
+  clearTimeout(timer);
+  if (over || busy) return;
+  busy = true;
+  try {
+    const { status, body } = await post("/connect/status", { request, page });
+    if (status !== 200) throw new Error("later");
+    at("waiting").textContent = "Waiting for Lift Tracker…";
+    if (body.state === "approved") {
+      end("Connected. Going back to your AI app…");
+      location.replace(body.go);
+    } else if (body.state === "gone") end("This took too long. Go back to your AI app and connect again.");
+    else show(body);
+  } catch {
+    const text = "There is no connection. Trying again…";
+    at("waiting").textContent = text;
+    if (!drawn) {
+      at("state").textContent = text;
+      at("state").hidden = false;
+    }
+  }
+  busy = false;
+  if (!over) timer = setTimeout(look, document.hidden || Date.now() - began > 90000 ? 5000 : 2000);
+}
+
+const WRONG = {
+  unknown_key: "This key doesn't work. Copy it again in Lift Tracker.",
+  slow_down: "Too many tries just now. Wait a minute and try again.",
+};
+at("paste").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const key = at("key").value.trim(), button = e.target.querySelector("button"), wrong = at("wrong");
+  wrong.hidden = true;
+  let text = /^rkc_[A-Za-z0-9_-]{43}$/.test(key) ? "" : "That isn't a key. One starts with rkc_ and has 43 characters after it.";
+  if (!text) {
+    button.disabled = true;
+    try {
+      const { status, body } = await post("/connect/key", { request, page, key });
+      if (status === 200) at("key").value = "";
+      else if (status === 404) end("This took too long. Go back to your AI app and connect again.");
+      else text = WRONG[body.error] || "That didn't work. Try again in a minute.";
+    } catch {
+      text = "There is no connection. Try again.";
+    }
+    button.disabled = false;
+    if (!text) look();
+  }
+  wrong.textContent = text;
+  wrong.hidden = !text;
+});
+
+// Back from the app: ask at once.
+document.addEventListener("visibilitychange", () => document.hidden || look());
+if (self !== top) end("Open this page in a window of its own.");
+else if (!request || !page) end("Go to your AI app and add Lift Tracker there. It opens this page.");
+else look();
+})();
+</script>
+</body>
+</html>

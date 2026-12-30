@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<!-- Made by Repkeep/connector/write_site.ts. Don't edit it here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-L+2fCj3iV2B6fHvhkkLjyVSDvmG3RqFSlCzpog1uMqU='; style-src 'unsafe-inline'; connect-src https://qxnozafuvppaykbaacjn.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<meta name="connector" content="https://qxnozafuvppaykbaacjn.supabase.co/functions/v1/lift-tracker">
+<title>Try your key: Lift Tracker</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f3f1e7;
+  --card: #fffefa;
+  --ink: #17211b;
+  --soft: #525c55;
+  --line: #dbd7c9;
+  --edge: #7c837a;
+  --accent: #1d6a45;
+  --on: #fff;
+  --bad: #a8281e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #101512;
+    --card: #19201c;
+    --ink: #ecefe6;
+    --soft: #a9b2a8;
+    --line: #2b352e;
+    --edge: #7a857b;
+    --accent: #8ed1a5;
+    --on: #0e1f15;
+    --bad: #f2b3ab;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+main {
+  max-width: 27rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  overflow-wrap: break-word;
+}
+h1 {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  margin: 0 0 .75rem;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 1.05rem;
+  margin: 1.75rem 0 .25rem;
+}
+p {
+  margin: 0 0 .75rem;
+}
+a {
+  color: var(--accent);
+}
+.soft {
+  color: var(--soft);
+  font-size: .94rem;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.1rem;
+  margin: 1.25rem 0;
+  text-align: center;
+}
+.card p {
+  margin: 0;
+}
+#code {
+  font: 600 2.4rem/1.2 ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.button,
+button {
+  display: block;
+  width: 100%;
+  min-height: 3.1rem;
+  padding: .7rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+button.quiet {
+  background: none;
+  color: var(--accent);
+  border-color: var(--edge);
+}
+button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+#qr {
+  width: 13rem;
+  max-width: 100%;
+  margin: .5rem auto 0;
+  background: #fff;
+  border-radius: 10px;
+  padding: .25rem;
+}
+#qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+details {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 1.5rem 0;
+}
+summary {
+  padding: .8rem 0;
+  cursor: pointer;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: .3rem;
+}
+input {
+  width: 100%;
+  min-height: 3rem;
+  padding: .6rem .75rem;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font: 1rem ui-monospace, Menlo, Consolas, monospace;
+}
+form button {
+  margin: .75rem 0 1rem;
+}
+.bad {
+  color: var(--bad);
+}
+.stack > * + * {
+  margin-top: .75rem;
+}
+pre {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 1rem 0;
+  font: .82rem/1.5 ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Try your key</h1>
+  <p>See what an AI app sees when it uses your key. The key is not saved. It is gone when you close this page.</p>
+  <noscript><p>This page needs JavaScript.</p></noscript>
+  <form id="form" class="stack">
+    <div>
+      <label for="key">Your key</label>
+      <p class="soft">In Lift Tracker: Settings, AI coach. Under “Give the key to a person instead”, tap Copy.</p>
+      <input id="key" type="password" autocomplete="off" autocapitalize="none" spellcheck="false">
+    </div>
+    <button type="submit" id="log">Read my log</button>
+    <button type="button" class="quiet" id="routines">Show my routines</button>
+    <button type="button" class="quiet" id="change">Suggest a small change</button>
+  </form>
+  <p id="say" role="status" class="soft" style="margin-top:1rem"></p>
+  <pre id="out" tabindex="0" hidden></pre>
+  <button type="button" id="send" hidden>Send it to the app</button>
+  <p class="soft" style="margin-top:1.5rem"><a href="https://apps.apple.com/app/id6853399980">Don't have the app yet?</a></p>
+</main>
+<script>(() => {
+"use strict";
+const base = document.querySelector("meta[name=connector]").content;
+const at = (id) => document.getElementById(id);
+const buttons = [...document.querySelectorAll("button")];
+let ready = null, n = 0; // ready: the change that was shown, for the key it was shown with
+
+async function tool(key, name, args = {}) {
+  let r;
+  try {
+    r = await fetch(base + "/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream", Authorization: "Bearer " + key },
+      body: JSON.stringify({ jsonrpc: "2.0", id: ++n, method: "tools/call", params: { name, arguments: args } }),
+      signal: AbortSignal.timeout(60000),
+    });
+  } catch {
+    throw new Error("There is no connection. Try again.");
+  }
+  if (r.status === 401) throw new Error("This key doesn't work. Copy it again in Lift Tracker.");
+  const result = (await r.json().catch(() => ({}))).result;
+  if (!result) throw new Error("That didn't work. Try again in a minute.");
+  if (result.isError) throw new Error(result.content[0].text);
+  return result.content[0].text;
+}
+
+function run(button, work) {
+  button.addEventListener("click", async (e) => {
+    e.preventDefault();
+    const key = at("key").value.trim(), sending = button.id === "send";
+    if (!/^rkc_[A-Za-z0-9_-]{43}$/.test(key)) {
+      at("say").textContent = "Paste your key first. One starts with rkc_ and has 43 characters after it.";
+      return at("key").focus();
+    }
+    const change = ready;
+    ready = null;
+    at("send").hidden = true;
+    if (!sending) at("out").hidden = true;
+    at("say").textContent = "Asking…";
+    buttons.forEach((b) => b.disabled = true);
+    try {
+      const [said, text] = await work(key, change);
+      at("say").textContent = said;
+      at("out").textContent = text;
+      at("out").hidden = false;
+      at("send").hidden = !ready;
+    } catch (e) {
+      at("say").textContent = e.message;
+    }
+    buttons.forEach((b) => b.disabled = false);
+  });
+}
+
+run(at("log"), async (key) => ["This is what your AI app reads.", await tool(key, "review")]);
+run(at("routines"), async (key) => ["These are your routines.", await tool(key, "routines")]);
+run(at("change"), async (key) => {
+  const first = /^«[^»]*» \(id (\S+), rev (\d+)\): /m.exec(await tool(key, "routines"));
+  if (!first) throw new Error("There is no routine yet. Make one in the app first.");
+  const change = { routine: first[1], edits: [{ lift: 1, weight: "-10%" }], note: "A test from the Lift Tracker website" };
+  const text = await tool(key, "propose_routine_change", change);
+  ready = { key, change: { ...change, rev: Number(first[2]), send: true } };
+  return ["Nothing is sent yet. This makes the first lift of your first routine 10% lighter.", text];
+});
+run(at("send"), async (key, shown) => {
+  if (!shown || shown.key !== key) throw new Error("The key changed. Tap Suggest a small change again.");
+  return ["Sent. Open Lift Tracker to see it.", await tool(key, "propose_routine_change", shown.change)];
+});
+})();
+</script>
+</body>
+</html>
