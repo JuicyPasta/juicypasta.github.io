@@ -51,7 +51,7 @@
 <li>Your finished workouts, with their sets, times, notes and whether you said something hurt.</li>
 <li>Your routines, folders, exercises and goals.</li>
 <li>The body measurements you track, with your entries, comments and goals for them.</li>
-<li>Your weight unit, bar and plates, your usual rest time, whether you want to be asked before a change, and the app's version.</li>
+<li>Your weight unit, bar and plates, your usual rest time, whether you want to be asked before a change, your clock's offset from UTC (so an evening workout lands on its own day), and the app's version.</li>
 </ul>
 <p>Your name, email address and device details are not sent, unless you wrote them into a note yourself. The copy isn't tied to an account, because there isn't one.</p>
 
@@ -62,7 +62,7 @@
 
 <h3>Where the copy is kept, and who else can read it</h3>
 <p>In a database in the United States, run for me by <a href="https://supabase.com/privacy">Supabase</a>. The copy is encrypted on its way there, but it is not locked against me: as the person who runs the server I am able to look at it. I do that only to fix a fault or stop abuse.</p>
-<p>The address your AI app talks to is a small program of mine on the same service. It passes each request on with your key and keeps no log of its own of what was asked or answered: its own log holds which kind of request it was, whether it worked and how long it took. While you are saying yes to a new AI app it holds your key, sealed, for up to ten minutes, and then deletes it.</p>
+<p>The address your AI app talks to is a small program of mine on the same service. It passes each request on with your key and keeps no log of its own of what was asked or answered: its own log holds which kind of request it was, whether it worked and how long it took. While you are saying yes to a new AI app it holds your key, sealed, for up to ten minutes, and then deletes it. So that one caller can't use up the sign-ins for everyone, it counts new sign-ins per network address for a few minutes. It keeps a scrambled number for that, not the address, and the number is gone within about twenty minutes.</p>
 <p>Like any web host, Supabase logs the visits to its servers, IP addresses included. That covers your device when it sends the copy, and your AI app's servers when they read it.</p>
 
 <h3>For how long</h3>
