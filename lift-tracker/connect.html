@@ -91,7 +91,7 @@
 <p>Anything that takes a remote MCP server and signs in with OAuth is built to work the same way: give it the address, and it sends you to the page with the code. I've only written out the two above.</p>
 
 <h2 id="key">Developer tools: the key in a header</h2>
-<p>Some tools take an address and a header and never open a sign-in page. For those, use your key. In Lift Tracker: Settings, AI coach, Copy key. Send it as a bearer token:</p>
+<p>Some tools take an address and a header and never open a sign-in page. For those, use your key. In Lift Tracker: Settings, AI coach, then "Copy" under "Give the key to a person instead". Send it as a bearer token:</p>
 <pre>Authorization: Bearer YOUR_KEY</pre>
 <p>In Claude Code that is one line:</p>
 <pre>claude mcp add --transport http lift-tracker https://qxnozafuvppaykbaacjn.supabase.co/functions/v1/lift-tracker/mcp --header "Authorization: Bearer YOUR_KEY"</pre>
