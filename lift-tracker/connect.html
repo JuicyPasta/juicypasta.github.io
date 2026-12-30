@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect your AI to Lift Tracker</title>
+<meta name="description" content="How to let your own AI read your Lift Tracker log and plan your training: turn on AI coach, add one address to Claude, ChatGPT or another assistant, and say yes in the app.">
+<!-- The app links this page at exactly this address, and the connector's own address sends a
+     browser here (Repkeep/docs/CONNECTOR.md). Don't move it. -->
+<link rel="canonical" href="https://juicypasta.github.io/lift-tracker/connect.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lift Tracker">
+<meta property="og:title" content="Connect your AI to Lift Tracker">
+<meta property="og:description" content="Turn on AI coach, add one address to your assistant, say yes in the app.">
+<meta property="og:url" content="https://juicypasta.github.io/lift-tracker/connect.html">
+<meta property="og:image" content="https://juicypasta.github.io/lift-tracker/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="lt">
+<header class="nav">
+<a class="brand" href="./"><img src="icon.svg" alt="" width="36" height="36">Lift Tracker</a>
+<nav class="links" aria-label="Site">
+<a href="connect.html" aria-current="page">Connect your AI</a>
+<a href="support.html">Support</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+</header>
+
+<main>
+<header class="top">
+<h1>Connect your AI to Lift Tracker</h1>
+<p>Three steps. You need Lift Tracker on your iPhone or iPad, and an AI app that can add a custom connector. Some call it a remote MCP server.</p>
+</header>
+
+<ol class="steps">
+<li>
+<h2>Turn on AI coach</h2>
+<p>In Lift Tracker, open Settings, then AI coach. It lists what gets sent and where it's kept. Read that, then turn it on.</p>
+</li>
+<li>
+<h2>Give your AI app this address</h2>
+<div class="address">
+<input id="address" type="text" readonly value="https://qxnozafuvppaykbaacjn.supabase.co/functions/v1/lift-tracker/mcp" aria-label="The Lift Tracker connector address" onfocus="this.select()">
+<button type="button" id="copy">Copy</button>
+</div>
+<p class="address-said" id="copied" role="status"></p>
+<p>Add it as a custom connector. The clicks for <a href="#claude">Claude</a> and <a href="#chatgpt">ChatGPT</a> are below.</p>
+</li>
+<li>
+<h2>Say yes in the app</h2>
+<p>Your AI app opens a page with a short code on it, like 7K4-M2Q. If you're on the device that has Lift Tracker, tap the button on that page. If you're at a computer, point that device's camera at the QR code.</p>
+<p>Lift Tracker opens, shows the same code and the name of the AI app, and asks whether to let it in. If the code matches and you started this yourself, say yes. The code lasts ten minutes.</p>
+</li>
+</ol>
+
+<p>That's all of it. Ask your AI "How did my week go?" to see that it worked.</p>
+
+<div class="card note">
+<p><strong>A code you didn't ask for?</strong> Say no. A yes lets whoever started the request read your log.</p>
+</div>
+
+<h2 id="claude">In Claude</h2>
+<p>From <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Anthropic's help page</a>, as it read on 2026-12-30. It says custom connectors are on every plan, with one custom connector on the free plan.</p>
+<ol>
+<li>Open <a href="https://claude.ai/customize/connectors">claude.ai/customize/connectors</a>.</li>
+<li>Click "+ Add", then "Add custom connector".</li>
+<li>Paste the address and click "Continue".</li>
+<li>Check the name it filled in. Under "Sign-in method" it should have picked "OAuth". Leave that and click "Add".</li>
+<li>When Claude sends you to the page with the code, do step 3 above. If no page opens, look on the connector's row for a button that connects or signs in.</li>
+<li>In a chat, click "+" at the lower left, then "Connectors", and switch Lift Tracker on.</li>
+</ol>
+<p>On a Team or Enterprise plan an owner has to add the connector before members can use it. Anthropic's page has those steps.</p>
+
+<h2 id="chatgpt">In ChatGPT</h2>
+<p>From <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">OpenAI's help page</a> and <a href="https://developers.openai.com/api/docs/guides/custom-mcp-server">its developer guide</a>, as they read on 2026-12-30. The help page lists this for Business, Enterprise and Edu workspaces, on the web only, and in a Business workspace only for admins and owners. If your Plugins page has no "Add custom MCP server", your account can't add one, and nothing on my side changes that.</p>
+<ol>
+<li>In a browser, open <a href="https://chatgpt.com/plugins">chatgpt.com/plugins</a>.</li>
+<li>Select the plus button, then "Add custom MCP server".</li>
+<li>Give it a name, such as Lift Tracker. Under "Connection", paste the address.</li>
+<li>For authentication, choose "OAuth".</li>
+<li>Read the risk warning, tick "I understand and want to continue", and select "Create as a plugin".</li>
+<li>Install the plugin it made. When ChatGPT sends you to the page with the code, do step 3 above. OpenAI's pages don't say at which of these steps that happens.</li>
+<li>In a new chat, type @ and pick the plugin.</li>
+</ol>
+
+<h2 id="others">Another assistant</h2>
+<p>Anything that takes a remote MCP server and signs in with OAuth is built to work the same way: give it the address, and it sends you to the page with the code. I've only written out the two above.</p>
+
+<h2 id="key">Developer tools: the key in a header</h2>
+<p>Some tools take an address and a header and never open a sign-in page. For those, use your key. In Lift Tracker: Settings, AI coach, Copy key. Send it as a bearer token:</p>
+<pre>Authorization: Bearer YOUR_KEY</pre>
+<p>In Claude Code that is one line:</p>
+<pre>claude mcp add --transport http lift-tracker https://qxnozafuvppaykbaacjn.supabase.co/functions/v1/lift-tracker/mcp --header "Authorization: Bearer YOUR_KEY"</pre>
+<p>Claude's "Add custom connector" window takes a key too: choose "API key" under "Sign-in method" and "Authorization: Bearer" under "Send as".</p>
+<p>The key opens your whole log to whoever holds it. Keep it out of chats, screenshots and anything you share.</p>
+
+<h2 id="ask">Things to ask</h2>
+<ul class="asks">
+<li>How did my week go?</li>
+<li>Make my squats 10% lighter this week.</li>
+<li>Swap deadlifts for goblet squats, 3 sets of 10 at 30 lb.</li>
+<li>Build me a three day routine. I have dumbbells and a bench.</li>
+<li>Set a goal: bench 185 lb for 5.</li>
+<li>Did I take the change you suggested?</li>
+</ul>
+<p>The connector tells your AI to show you a change before it sends one. Either way, the app has the last word: open Lift Tracker and the change is waiting there for your answer.</p>
+
+<h2 id="can">What your AI can and can't do</h2>
+<p>It can read:</p>
+<ul>
+<li>your finished workouts: every set planned and done, your notes, and whether you said something hurt</li>
+<li>your routines and exercises</li>
+<li>your goals, your body weight and any other measurements you track</li>
+<li>your units, bar and plates, so it can suggest weights you can load</li>
+</ul>
+<p>It can suggest:</p>
+<ul>
+<li>changes to a routine: weights, sets, reps, rest, notes, the order, a lift added or taken out</li>
+<li>a new routine, with new exercises if it needs them</li>
+<li>a goal for a lift or for your body, or taking one away</li>
+</ul>
+<p>It can't log a workout, change or delete one, or delete a routine. It can't touch a workout that is open.</p>
+<p>What it suggests reaches the app the next time you open it. The app shows each change line by line and asks: "Use it" or "No thanks". It says so when a change is a lot heavier than last time, or is about a lift where something hurt.</p>
+<p>If you choose "Change it and tell me" instead of "Ask me first", small changes to lifts you already do go through without the question, and you're told and can undo them. Anything new or much harder still waits for your yes.</p>
+<p>It is your AI, so it can be wrong in all the ways your AI can be wrong. That's what the question is for.</p>
+<p class="fine">Limits: 30 requests a minute and 1,000 a day for each key.</p>
+
+<h2 id="off">Turning it off</h2>
+<p>In Lift Tracker: Settings, AI coach, "Turn off and erase". The copy on my server is erased and the key stops working, for every AI app you let in. The log on your device isn't touched.</p>
+<p>Removing the connector in your AI app stops that app from asking. In Claude that is your connectors, the connector's three-dot menu, "Remove". It doesn't end the key the app was given. Only turning AI coach off does that, and turning it on again makes a new key.</p>
+<p>If Lift Tracker goes 180 days without reaching the server, the copy is erased and the key stops working by itself.</p>
+<p><a href="privacy.html#coach">What is sent, where it's kept and who can read it</a></p>
+</main>
+
+<footer>
+<p><a href="./">Lift Tracker</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy policy</a></p>
+<p>Lift Tracker is made by Jackson Darrow in New York City. It isn't affiliated with Anthropic or OpenAI. Claude and ChatGPT are their names, used here only to say where the address goes.</p>
+</footer>
+
+<script>
+// The Copy button. Without it the box still selects the whole address when tapped.
+(function () {
+  var box = document.getElementById('address');
+  var said = document.getElementById('copied');
+  document.getElementById('copy').addEventListener('click', function () {
+    var done = function () { said.textContent = 'Copied.'; };
+    var byHand = function () {
+      box.focus(); box.select();
+      try { if (document.execCommand('copy')) { done(); return; } } catch (e) {}
+      said.textContent = 'Select the address and copy it.';
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(box.value).then(done, byHand);
+    } else { byHand(); }
+  });
+})();
+</script>
+</body>
+</html>

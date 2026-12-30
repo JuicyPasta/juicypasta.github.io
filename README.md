@@ -31,6 +31,7 @@ Jetcalm's pages are written here, under `jetcalm/`, and [jetcalm.app](https://je
 - [Prefetch](https://juicypasta.github.io/prefetch/): offline reader for Hacker News (discontinued 2026-12-25)
 - [Wordspar](https://juicypasta.github.io/wordspar/): a trainer for word hunt games
 - [Both Halves](https://juicypasta.github.io/bothhalves/): cut a flatworm, grow two (coming soon; the App Store button goes in by hand on sale day, as Wordspar's did)
+- [Lift Tracker](https://juicypasta.github.io/lift-tracker/): a workout log your own AI can plan. [The guide](https://juicypasta.github.io/lift-tracker/connect.html) is linked from the app at that address, and `allow.html` and `try.html` there belong to the connector (Repkeep/connector), so don't restyle them. The old `repkeep/` pages only send visitors on.
 - [Shortlinks](https://juicypasta.github.io/shortlinks/): go/ links for Chrome
 - [DangoChains](https://dangochains.com/): Japanese word puzzle
 
