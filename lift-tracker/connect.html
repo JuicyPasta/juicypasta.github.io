@@ -48,7 +48,7 @@
 <button type="button" id="copy">Copy</button>
 </div>
 <p class="address-said" id="copied" role="status"></p>
-<p>Add it as a custom connector. The clicks for <a href="#claude">Claude</a> and <a href="#chatgpt">ChatGPT</a> are below.</p>
+<p>Add it as a custom connector. The clicks for <a href="#claude">Claude</a>, <a href="#chatgpt">ChatGPT</a> and <a href="#antigravity">Antigravity</a> are below.</p>
 </li>
 <li>
 <h2>Say yes in the app</h2>
@@ -87,8 +87,21 @@
 <li>In a new chat, type @ and pick the plugin.</li>
 </ol>
 
+<h2 id="antigravity">In Antigravity</h2>
+<p>Antigravity can use your key instead of the page with the code. The one-line way was tested on 2026-12-31. The clicks are from <a href="https://antigravity.google/docs/mcp">Google's help page</a>, as it read that day.</p>
+<ol>
+<li>In Lift Tracker, open the Connect tab and turn on coach access. Then "Give the key to a person", and send the key to your computer or copy it.</li>
+<li>In Antigravity, open Plugins, then "Installed", scroll to "MCP Servers" and click +. Then click "+ Custom".</li>
+<li>Paste the address above into "Server URL" and click "Continue".</li>
+<li>Name it lift-tracker. Click "+ Add extra header": the name is Authorization, the value is the word Bearer, a space, and your key.</li>
+<li>Click "Add", then ask "How did my week go?"</li>
+</ol>
+<p>In a terminal it is one line:</p>
+<pre>agy mcp add -H "Authorization: Bearer YOUR_KEY" lift-tracker https://qxnozafuvppaykbaacjn.supabase.co/functions/v1/lift-tracker/mcp</pre>
+<p>Keep your key to yourself, as <a href="#key">below</a>.</p>
+
 <h2 id="others">Another assistant</h2>
-<p>Anything that takes a remote MCP server and signs in with OAuth is built to work the same way: give it the address, and it sends you to the page with the code. I've only written out the two above.</p>
+<p>Anything that takes a remote MCP server and signs in with OAuth is built to work the same way: give it the address, and it sends you to the page with the code. I've only written out the ones above.</p>
 
 <h2 id="key">Developer tools: the key in a header</h2>
 <p>Some tools take an address and a header and never open a sign-in page. For those, use your key. In Lift Tracker: the Connect tab, "Give the key to a person", then "Copy". Send it as a bearer token:</p>
@@ -138,7 +151,7 @@
 
 <footer>
 <p><a href="./">Lift Tracker</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy policy</a></p>
-<p>Lift Tracker is made by Jackson Darrow in New York City. It isn't affiliated with Anthropic or OpenAI. Claude and ChatGPT are their names, used here only to say where the address goes.</p>
+<p>Lift Tracker is made by Jackson Darrow in New York City. It isn't affiliated with Anthropic, OpenAI or Google. Claude, ChatGPT and Antigravity are their names, used here only to say where the address goes.</p>
 </footer>
 
 <script>
