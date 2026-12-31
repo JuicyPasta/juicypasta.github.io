@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connect your AI to Lift Tracker</title>
-<meta name="description" content="How to let your own AI read your Lift Tracker log and plan your training: turn on AI coach, add one address to Claude, ChatGPT or another assistant, and say yes in the app.">
+<meta name="description" content="How to let your own AI read your Lift Tracker log and plan your training: turn on coach access, add one address to Claude, ChatGPT or another assistant, and say yes in the app.">
 <!-- The app links this page at exactly this address, and the connector's own address sends a
      browser here (Repkeep/docs/CONNECTOR.md). Don't move it. -->
 <link rel="canonical" href="https://juicypasta.github.io/lift-tracker/connect.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Lift Tracker">
 <meta property="og:title" content="Connect your AI to Lift Tracker">
-<meta property="og:description" content="Turn on AI coach, add one address to your assistant, say yes in the app.">
+<meta property="og:description" content="Turn on coach access, add one address to your assistant, say yes in the app.">
 <meta property="og:url" content="https://juicypasta.github.io/lift-tracker/connect.html">
 <meta property="og:image" content="https://juicypasta.github.io/lift-tracker/icon.png">
 <meta name="twitter:card" content="summary">
@@ -38,8 +38,8 @@
 
 <ol class="steps">
 <li>
-<h2>Turn on AI coach</h2>
-<p>In Lift Tracker, open Settings, then AI coach. It lists what gets sent and where it's kept. Read that, then turn it on.</p>
+<h2>Turn on coach access</h2>
+<p>In Lift Tracker, open the Connect tab. "See what is sent" lists what gets sent and where it's kept. Read that, then tap "Turn on coach access".</p>
 </li>
 <li>
 <h2>Give your AI app this address</h2>
@@ -91,7 +91,7 @@
 <p>Anything that takes a remote MCP server and signs in with OAuth is built to work the same way: give it the address, and it sends you to the page with the code. I've only written out the two above.</p>
 
 <h2 id="key">Developer tools: the key in a header</h2>
-<p>Some tools take an address and a header and never open a sign-in page. For those, use your key. In Lift Tracker: Settings, AI coach, then "Copy" under "Give the key to a person instead". Send it as a bearer token:</p>
+<p>Some tools take an address and a header and never open a sign-in page. For those, use your key. In Lift Tracker: the Connect tab, "Give the key to a person", then "Copy". Send it as a bearer token:</p>
 <pre>Authorization: Bearer YOUR_KEY</pre>
 <p>In Claude Code that is one line:</p>
 <pre>claude mcp add --transport http lift-tracker https://qxnozafuvppaykbaacjn.supabase.co/functions/v1/lift-tracker/mcp --header "Authorization: Bearer YOUR_KEY"</pre>
@@ -130,7 +130,7 @@
 <p class="fine">Limits: 30 requests a minute and 1,000 a day for each key.</p>
 
 <h2 id="off">Turning it off</h2>
-<p>In Lift Tracker: Settings, AI coach, "Turn off and erase". The copy on my server is erased and the key stops working, for every AI app you let in. The log on your device isn't touched.</p>
+<p>In Lift Tracker: the Connect tab, "Turn off and erase". The copy on my server is erased and the key stops working, for every AI app you let in. The log on your device isn't touched.</p>
 <p>Removing the connector in your AI app stops that app from asking. In Claude that is your connectors, the connector's three-dot menu, "Remove". It doesn't end the key the app was given. Only turning AI coach off does that, and turning it on again makes a new key.</p>
 <p>If Lift Tracker goes 180 days without reaching the server, the copy is erased and the key stops working by itself.</p>
 <p><a href="privacy.html#coach">What is sent, where it's kept and who can read it</a></p>
